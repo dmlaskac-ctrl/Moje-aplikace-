@@ -6,269 +6,1552 @@
   <meta name="theme-color" content="#0f172a" id="metaTheme" />
   <title>Moje Appka</title>
   <style>
-    :root { --bg:#0f172a; --s1:#1e293b; --s2:#334155; --tx:#f8fafc; --mu:#94a3b8; --ac:#38bdf8; --ok:#22c55e; --er:#ef4444; --bd:rgba(255,255,255,.12); }
-    body.light { --bg:#f1f5f9; --s1:#fff; --s2:#e2e8f0; --tx:#0f172a; --mu:#475569; --ac:#0284c7; --ok:#16a34a; --er:#dc2626; --bd:rgba(15,23,42,.14); }
-    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--tx); padding-bottom:70px; min-height:100vh; }
-    header { position:sticky; top:0; z-index:50; background:var(--s1); border-bottom:1px solid var(--bd); padding:10px 14px; display:flex; justify-content:space-between; align-items:center; }
-    .hdr-title { font-weight:700; font-size:1.05rem; cursor:pointer; } .hdr-right { display:flex; align-items:center; gap:8px; } #clk { font-variant-numeric:tabular-nums; font-weight:700; font-size:.95rem; }
-    button,input,select,textarea { font:inherit; color:var(--tx); } .btn { background:var(--s2); border:1px solid var(--bd); border-radius:10px; padding:8px 12px; cursor:pointer; } .btn-ac { background:var(--ac); color:#0f172a; border:none; font-weight:700; } .btn-ok { background:var(--ok); color:#fff; border:none; font-weight:700; } .btn-er { background:var(--er); color:#fff; border:none; font-weight:700; }
-    .icon-btn { background:transparent; border:none; font-size:1.2rem; line-height:1; padding:4px 8px; cursor:pointer; color:var(--tx); } main { max-width:720px; margin:0 auto; padding:12px; } .view { display:none; } .view.active { display:block; } .card { background:var(--s1); border:1px solid var(--bd); border-radius:14px; padding:12px; margin-bottom:12px; } .muted { color:var(--mu); font-size:.82rem; } .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .between { display:flex; justify-content:space-between; align-items:center; gap:8px; } .input { width:100%; background:var(--bg); border:1px solid var(--bd); border-radius:10px; padding:9px 11px; outline:none; }
-    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; } @media (min-width:640px) { .grid { grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:12px; } }
-    .tile { position:relative; aspect-ratio:1/1; background:var(--s1); border:1px solid var(--bd); border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:4px; padding:8px 6px; cursor:pointer; user-select:none; overflow:hidden; } .tile .ico { font-size:1.5rem; } .tile strong { font-size:.84rem; line-height:1.15; } .tile .muted { font-size:.7rem; line-height:1.15; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; } .tile.editing { border:1.5px dashed var(--ac); } .tile-ctrl { display:none; position:absolute; bottom:4px; left:4px; right:4px; justify-content:space-between; } .tile.editing .tile-ctrl { display:flex; } .tile-ctrl button { background:var(--s2); border:1px solid var(--bd); border-radius:6px; padding:2px 7px; font-size:.75rem; cursor:pointer; }
-    nav.bottom { position:fixed; bottom:0; left:0; right:0; background:var(--s1); border-top:1px solid var(--bd); display:flex; justify-content:space-around; padding:6px 0; z-index:50; } nav.bottom button { background:transparent; border:none; font-size:.75rem; display:flex; flex-direction:column; align-items:center; gap:2px; color:var(--mu); cursor:pointer; } nav.bottom button.active { color:var(--ac); font-weight:700; }
-    .chess-board { display:grid; grid-template-columns:repeat(8,1fr); width:100%; max-width:380px; aspect-ratio:1/1; margin:0 auto; border:2px solid var(--bd); } .sq { display:flex; align-items:center; justify-content:center; font-size:clamp(1.2rem,7vw,2.2rem); cursor:pointer; user-select:none; } .sq.l { background:#e2e8f0; color:#0f172a; } .sq.d { background:#64748b; color:#0f172a; } .sq.sel { outline:3px solid var(--ac); outline-offset:-3px; } .gomoku-board { display:grid; grid-template-columns:repeat(10,1fr); width:100%; max-width:360px; aspect-ratio:1/1; margin:0 auto; gap:2px; } .g-cell { background:var(--s2); border:1px solid var(--bd); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1.1rem; cursor:pointer; }
-    #alertOverlay { position:fixed; inset:0; background:rgba(15,23,42,.92); display:none; flex-direction:column; align-items:center; justify-content:center; gap:16px; z-index:200; color:#fff; text-align:center; padding:20px; } .hidden-yt { position:fixed; width:1px; height:1px; opacity:.01; pointer-events:none; bottom:0; left:0; } canvas { max-width:100%; border-radius:10px; background:#000; }
-    .hourly-strip { display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; }
-    .hour-pill { flex:0 0 auto; min-width:68px; background:var(--bg); border:1px solid var(--bd); border-radius:10px; padding:7px 6px; text-align:center; font-size:.78rem; }
-    .sq.hint { outline:3px dashed var(--ok); outline-offset:-3px; }
-    .sq.check { background:#fca5a5; outline:3px solid var(--er); outline-offset:-3px; }
+    :root {
+      --bg: #0f172a;
+      --s1: #1e293b;
+      --s2: #334155;
+      --tx: #f8fafc;
+      --mu: #94a3b8;
+      --ac: #38bdf8;
+      --ok: #22c55e;
+      --er: #ef4444;
+      --bd: rgba(255, 255, 255, 0.12);
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --s1: #ffffff;
+      --s2: #e2e8f0;
+      --tx: #0f172a;
+      --mu: #475569;
+      --ac: #0284c7;
+      --ok: #16a34a;
+      --er: #dc2626;
+      --bd: rgba(15, 23, 42, 0.14);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--tx);
+      padding-bottom: 72px;
+      min-height: 100vh;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--s1);
+      border-bottom: 1px solid var(--bd);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hdr-title { font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+    .hdr-right { display: flex; align-items: center; gap: 8px; }
+    #clk { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.95rem; }
+    button, input, select, textarea { font: inherit; color: var(--tx); }
+    .btn {
+      background: var(--s2);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    .btn-ac { background: var(--ac); color: #0f172a; border: none; font-weight: 700; }
+    .btn-ok { background: var(--ok); color: #fff; border: none; font-weight: 700; }
+    .btn-er { background: var(--er); color: #fff; border: none; font-weight: 700; }
+    .icon-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.2rem;
+      line-height: 1;
+      padding: 4px 8px;
+      cursor: pointer;
+      color: var(--tx);
+    }
+    main { max-width: 720px; margin: 0 auto; padding: 12px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .card {
+      background: var(--s1);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .muted { color: var(--mu); font-size: 0.82rem; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 9px 11px;
+      outline: none;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+    }
+    .tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: var(--s1);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      padding: 8px 6px;
+      cursor: pointer;
+      user-select: none;
+      overflow: hidden;
+    }
+    .tile .ico { font-size: 1.5rem; }
+    .tile strong { font-size: 0.84rem; line-height: 1.15; }
+    .tile .muted {
+      font-size: 0.7rem;
+      line-height: 1.15;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .tile.editing { border: 1.5px dashed var(--ac); }
+    .tile-ctrl {
+      display: none;
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      right: 4px;
+      justify-content: space-between;
+    }
+    .tile.editing .tile-ctrl { display: flex; }
+    .tile-ctrl button {
+      background: var(--s2);
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    nav.bottom {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--s1);
+      border-top: 1px solid var(--bd);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 0;
+      z-index: 50;
+    }
+    nav.bottom button {
+      background: transparent;
+      border: none;
+      font-size: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--mu);
+      cursor: pointer;
+    }
+    nav.bottom button.active { color: var(--ac); font-weight: 700; }
+    .hourly-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .hour-pill {
+      flex: 0 0 auto;
+      min-width: 68px;
+      background: var(--bg);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 7px 6px;
+      text-align: center;
+      font-size: 0.78rem;
+    }
+    .station-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--bd);
+    }
+    .station-row:last-child { border-bottom: none; }
+    .chess-board {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      border: 2px solid var(--bd);
+    }
+    .sq {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.2rem, 7vw, 2.2rem);
+      cursor: pointer;
+      user-select: none;
+    }
+    .sq.l { background: #e2e8f0; color: #0f172a; }
+    .sq.d { background: #64748b; color: #0f172a; }
+    .sq.sel { outline: 3px solid var(--ac); outline-offset: -3px; }
+    .sq.hint { outline: 3px dashed var(--ok); outline-offset: -3px; }
+    .sq.check { background: #fca5a5; outline: 3px solid var(--er); outline-offset: -3px; }
+    .gomoku-board {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      gap: 2px;
+    }
+    .g-cell {
+      background: var(--s2);
+      border: 1px solid var(--bd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    #alertOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 200;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    .hidden-yt {
+      position: fixed;
+      width: 1px; height: 1px;
+      opacity: 0.01;
+      pointer-events: none;
+      bottom: 0; left: 0;
+    }
+    canvas { max-width: 100%; border-radius: 10px; background: #000; }
   </style>
 </head>
 <body>
-<header><div class="hdr-title" onclick="go('home')">📱 Moje Appka</div><div class="hdr-right"><span id="clk">--:--:--</span><button class="icon-btn" id="btnThemeToggle" title="Přepnout vzhled">☀️</button></div></header>
+
+<header>
+  <div class="hdr-title" onclick="go('home')">📱 Moje Appka</div>
+  <div class="hdr-right">
+    <span id="clk">--:--:--</span>
+    <button class="icon-btn" id="btnThemeToggle" title="Přepnout vzhled">☀️</button>
+  </div>
+</header>
+
 <main>
   <section id="view-home" class="view active">
-    <div class="card" id="heroHolidayBox" style="cursor:pointer;" onclick="go('holidays')"><div class="between"><div><div id="hDate" style="font-weight:700;text-transform:capitalize;">—</div><div id="hToday" style="margin-top:4px;">Dnes má svátek: —</div><div id="hTmr" class="muted">Zítra má svátek: —</div></div><span style="font-size:1.4rem;">📅</span></div></div>
-    <div class="card" id="weatherCard" style="cursor:pointer;" onclick="go('weather')"><div class="between"><div><div class="muted">Měnín • <span id="wUpdated">Aktualizováno: —</span></div><div style="font-size:1.6rem;font-weight:700;margin:2px 0;" id="wTemp">-- °C</div><div class="muted" id="wDesc">Načítám počasí…</div><div class="row muted" style="margin-top:6px;gap:12px;"><span id="wFeel">Pocitově: -- °C</span><span id="wWind">Vítr: -- km/h</span><span id="wHum">Vlhkost: -- %</span></div></div><button class="btn" id="btnRefreshWeather" onclick="event.stopPropagation();loadWeather(true);" title="Obnovit počasí">↻</button></div></div>
-    <div class="between" style="margin:6px 2px 8px;"><span class="muted" style="font-weight:600;">Moduly</span><div class="row"><button class="btn" id="btnResetOrder" style="display:none;padding:4px 8px;font-size:.78rem;">↺ Výchozí</button><button id="btnReorder" class="icon-btn" title="Uspořádat dlaždice" aria-label="Uspořádat dlaždice">⋮</button></div></div><div class="grid" id="homeGrid"></div>
-  </section>
-  <section id="view-weather" class="view"><div class="between" style="margin-bottom:10px;"><strong>🌤️ Počasí — Měnín</strong><button class="btn" onclick="loadWeather(true)">↻ Obnovit</button></div><div class="card" id="wDetailNow">Načítám…</div><div class="card"><div style="font-weight:700;margin-bottom:6px;">Předpověď na 24 hodin</div><div class="hourly-strip" id="wHourlyList"><span class="muted">Načítám…</span></div></div><div class="card"><div style="font-weight:700;margin-bottom:6px;">Předpověď na 5 dní</div><div id="wDailyList" class="muted">Načítám…</div></div><button class="btn" onclick="go('home')">← Zpět domů</button></section>
-  <section id="view-holidays" class="view"><div class="card"><div class="between" style="margin-bottom:8px;"><strong>📅 České svátky</strong><button class="btn" onclick="go('home')">← Domů</button></div><input class="input" id="holSearch" placeholder="Hledat jméno nebo datum (např. Eva, 24.12.)" /><div class="between" style="margin-top:8px;"><button class="btn" onclick="shiftHolMonth(-1)">◀</button><strong id="holMonthLabel">—</strong><button class="btn" onclick="shiftHolMonth(1)">▶</button></div></div><div class="card" id="holList"></div></section>
-  <section id="view-timer" class="view"><div class="card" style="text-align:center;"><div class="between" style="margin-bottom:8px;"><strong>⏳ Minutka</strong><button class="btn" onclick="go('home')">← Domů</button></div><div id="timerDisplay" style="font-size:2.8rem;font-weight:700;font-variant-numeric:tabular-nums;margin:14px 0;">05:00</div><div class="row" style="justify-content:center;margin-bottom:10px;"><button class="btn" onclick="setTimerPreset(60)">1 min</button><button class="btn" onclick="setTimerPreset(180)">3 min</button><button class="btn" onclick="setTimerPreset(300)">5 min</button><button class="btn" onclick="setTimerPreset(600)">10 min</button><button class="btn" onclick="setTimerPreset(900)">15 min</button><button class="btn" onclick="setTimerPreset(1800)">30 min</button></div><div class="row" style="justify-content:center;margin-bottom:10px;"><input class="input" id="tMin" type="number" min="0" value="5" style="width:80px;" /> min <input class="input" id="tSec" type="number" min="0" max="59" value="0" style="width:80px;" /> s <button class="btn" onclick="applyCustomTimer()">Nastavit</button></div><div class="row" style="justify-content:center;"><button class="btn btn-ac" id="btnTimerToggle" onclick="toggleTimer()">▶ Start</button><button class="btn" onclick="resetTimer()">↺ Reset</button></div></div></section>
-  <section id="view-alarm" class="view"><div class="card"><div class="between" style="margin-bottom:8px;"><strong>⏰ Budík</strong><button class="btn" onclick="go('home')">← Domů</button></div><div class="row"><input class="input" type="time" id="alarmTime" style="flex:1;" /><input class="input" type="text" id="alarmLabel" placeholder="Popis" style="flex:2;" /><button class="btn btn-ac" onclick="addAlarm()">+ Přidat</button></div></div><div class="card" id="alarmList"></div></section>
-  <section id="view-radio" class="view"><div class="card"><div class="between" style="margin-bottom:8px;"><strong>📻 Rádio & Časovač vypnutí</strong><button class="btn" onclick="go('home')">← Domů</button></div><div class="row" style="margin-bottom:8px;"><select class="input" id="radioSelect" style="flex:1;"><option value="https://ice.actve.net/fm-evropa2-128">Evropa 2</option><option value="https://ice.actve.net/fm-frekvence1-128">Frekvence 1</option><option value="https://ice.abradio.cz/blanikcz128.mp3">Rádio Blaník</option><option value="https://ice.abradio.cz/impuls128.mp3">Rádio Impuls</option><option value="https://rozhlas.stream/radiozurnal_mp3_128.mp3">ČRo Radiožurnál</option></select><button class="btn btn-ok" onclick="playRadio()">▶</button><button class="btn btn-er" onclick="stopRadio()">■</button></div><div class="row"><span class="muted">Vypnout za:</span><button class="btn" onclick="setSleepTimer(15)">15 min</button><button class="btn" onclick="setSleepTimer(30)">30 min</button><button class="btn" onclick="setSleepTimer(60)">60 min</button><button class="btn" onclick="setSleepTimer(0)">Zrušit</button><span id="sleepStatus" class="muted"></span></div><audio id="radioAudio"></audio></div>
-    <div class="card"><strong>▶️ YouTube — jen zvuk (bez obrazu)</strong><div class="row" style="margin:8px 0;"><input class="input" id="ytQuery" placeholder="Název skladby nebo YouTube odkaz/ID" style="flex:1;" /><button class="btn btn-ac" onclick="searchYT()">Hledat</button></div><div id="ytNow" style="display:none;margin-bottom:8px;" class="card"><div class="row"><img id="ytThumb" src="" alt="" style="width:72px;height:54px;object-fit:cover;border-radius:6px;" /><div style="flex:1;"><div id="ytTitle" style="font-weight:700;font-size:.9rem;"></div><div class="row" style="margin-top:6px;"><button class="btn btn-er" onclick="stopYT()">■ Stop</button></div></div></div></div><div id="ytResults"></div><div id="ytHidden" class="hidden-yt"></div></div>
-    <div class="card"><strong>🌲 Zvuky přírody (offline)</strong><div class="row" style="margin-top:8px;"><button class="btn" onclick="toggleNoise('rain')">🌧️ Déšť</button><button class="btn" onclick="toggleNoise('waves')">🌊 Vlny</button><button class="btn btn-er" onclick="stopNoise()">■ Stop</button></div></div><div class="card"><strong>🎧 Spotify</strong><div class="muted" style="margin:4px 0 8px;">Otevři Spotify nebo vlož odkaz na playlist.</div><button class="btn btn-ok" onclick="window.open('https://open.spotify.com', '_blank')">Otevřít Spotify</button></div>
-  </section>
-  <section id="view-birthdays" class="view"><div class="card"><div class="between" style="margin-bottom:8px;"><strong>🎂 Narozeniny & Události</strong><button class="btn" onclick="go('home')">← Domů</button></div><div class="row" style="margin-bottom:6px;"><input class="input" id="bName" placeholder="Jméno / název události" style="flex:2;" /><select class="input" id="bType" style="flex:1;"><option value="bday">Narozeniny</option><option value="event">Událost</option></select></div><div class="row"><input class="input" id="bDate" type="date" style="flex:1;" /><input class="input" id="bNote" placeholder="Poznámka" style="flex:2;" /><button class="btn btn-ac" onclick="addBday()">+ Přidat</button></div><div class="row" style="margin-top:8px;"><label class="btn" style="cursor:pointer;">📥 Import .vcf / .ics <input type="file" accept=".vcf,.ics" style="display:none;" onchange="importContactsFile(event)" /></label></div></div><div class="card" id="bdayList"></div></section>
-  <section id="view-translator" class="view"><div class="card"><div class="between" style="margin-bottom:8px;"><strong>🌐 Překladač CZ ⇄ EN</strong><button class="btn" onclick="go('home')">← Domů</button></div><div class="row" style="margin-bottom:8px;"><select class="input" id="trDir" style="flex:1;"><option value="cs|en">Čeština → Angličtina</option><option value="en|cs">Angličtina → Čeština</option></select><button class="btn btn-ac" onclick="doTranslate()">Přeložit</button></div><textarea class="input" id="trIn" rows="3" placeholder="Zadej text k překladu..."></textarea><div class="card" style="margin-top:8px;min-height:48px;" id="trOut">Překlad se zobrazí zde.</div></div></section>
-  <section id="view-photo" class="view"><div class="card"><div class="between" style="margin-bottom:8px;"><strong>🖼️ Fotoeditor</strong><button class="btn" onclick="go('home')">← Domů</button></div><input type="file" accept="image/*" id="photoInput" class="input" /><div style="margin:10px 0;text-align:center;"><canvas id="photoCanvas"></canvas></div><div class="row muted"><label>Jas <input type="range" id="fBright" min="50" max="150" value="100" /></label><label>Kontrast <input type="range" id="fContrast" min="50" max="150" value="100" /></label><label>Sytost <input type="range" id="fSat" min="0" max="200" value="100" /></label><label>Černobílý <input type="checkbox" id="fGray" /></label></div><div class="row" style="margin-top:8px;"><button class="btn" onclick="rotatePhoto()">↻ 90°</button><button class="btn" onclick="resetPhoto()">↺ Reset</button><button class="btn btn-ac" onclick="downloadPhoto()">💾 Stáhnout</button></div></div></section>
-  <section id="view-games" class="view"><div class="card"><div class="between" style="margin-bottom:8px;"><strong>🎮 Hry</strong><button class="btn" onclick="go('home')">← Domů</button></div><div class="row"><button class="btn btn-ac" onclick="switchGame('gomoku')">⭕ Piškvorky</button><button class="btn btn-ac" onclick="switchGame('chess')">♟️ Šachy</button></div></div><div id="gameGomoku" class="card"><div class="between" style="margin-bottom:8px;"><span id="gStatus">Na tahu: ❌ Ty</span><button class="btn" onclick="initGomoku()">↺ Nová hra</button></div><div class="gomoku-board" id="gBoard"></div></div><div id="gameChess" class="card" style="display:none;"><div class="between" style="margin-bottom:8px;"><span id="cStatus">Na tahu: Bílý</span><div class="row"><button class="btn" onclick="hintChess()">💡 Nápověda</button><button class="btn" onclick="initChess()">↺ Nová</button></div></div><div class="chess-board" id="cBoard"></div></div></section>
-  <section id="view-www" class="view"><div class="card"><div class="between" style="margin-bottom:8px;"><strong>🌍 WWW Rychlý rozcestník</strong><button class="btn" onclick="go('home')">← Domů</button></div><div class="row" style="margin-bottom:10px;"><input class="input" id="wwwUrl" placeholder="https://www.seznam.cz" style="flex:1;" /><button class="btn btn-ac" onclick="openWWW()">Otevřít</button></div><div class="row"><a class="btn" href="https://www.seznam.cz" target="_blank" style="text-decoration:none;">Seznam</a><a class="btn" href="https://www.google.com" target="_blank" style="text-decoration:none;">Google</a><a class="btn" href="https://www.novinky.cz" target="_blank" style="text-decoration:none;">Novinky</a><a class="btn" href="https://cs.wikipedia.org" target="_blank" style="text-decoration:none;">Wikipedie</a></div></div></section>
-</main>
-<nav class="bottom"><button class="active" data-nav="home" onclick="go('home')"><span>🏠</span>Domů</button><button data-nav="radio" onclick="go('radio')"><span>📻</span>Rádio</button><button data-nav="timer" onclick="go('timer')"><span>⏳</span>Minutka</button><button data-nav="games" onclick="go('games')"><span>🎮</span>Hry</button></nav>
-<div id="alertOverlay"><h2 id="alertTitle">⏰ Čas vypršel!</h2><div class="row"><button class="btn btn-ok" onclick="snoozeTimer()">+1 min</button><button class="btn btn-er" onclick="dismissAlert()">Vypnout</button></div></div>
-<script>
-function safeGet(key,fallback=null){try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw)}catch{return fallback}}
-function safeSet(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch{}}
-const btnTheme=document.getElementById('btnThemeToggle');function applyTheme(t){const isLight=t==='light';document.body.classList.toggle('light',isLight);btnTheme.textContent=isLight?'🌙':'☀️';document.getElementById('metaTheme').setAttribute('content',isLight?'#f1f5f9':'#0f172a')}applyTheme(safeGet('moje_appka_theme','dark'));btnTheme.onclick=()=>{const next=document.body.classList.contains('light')?'dark':'light';safeSet('moje_appka_theme',next);applyTheme(next)};
-const holidays={"01-01":"Nový rok","01-02":"Karina","01-03":"Radmila","01-04":"Diana","01-05":"Dalimil","01-06":"Tři králové","01-07":"Vilma","01-08":"Čestmír","01-09":"Vladan","01-10":"Břetislav","01-11":"Bohdana","01-12":"Pravoslav","01-13":"Edita","01-14":"Radovan","01-15":"Alice","01-16":"Ctirad","01-17":"Drahoslav","01-18":"Vladislav","01-19":"Doubravka","01-20":"Ilona","01-21":"Běla","01-22":"Slavomír","01-23":"Zdeněk","01-24":"Milena","01-25":"Miloš","01-26":"Zora","01-27":"Ingrid","01-28":"Otýlie","01-29":"Zdislava","01-30":"Robin","01-31":"Marika","02-01":"Hynek","02-02":"Nela","02-03":"Blažej","02-04":"Jarmila","02-05":"Dobromila","02-06":"Vanda","02-07":"Veronika","02-08":"Milada","02-09":"Apolena","02-10":"Mojmír","02-11":"Božena","02-12":"Slavěna","02-13":"Věnceslav","02-14":"Valentýn","02-15":"Jiřina","02-16":"Ljuba","02-17":"Miloslava","02-18":"Gizela","02-19":"Patrik","02-20":"Oldřich","02-21":"Lenka","02-22":"Petr","02-23":"Svatopluk","02-24":"Matěj","02-25":"Liliana","02-26":"Dorota","02-27":"Alexandr","02-28":"Lumír","02-29":"Horymír","03-01":"Bedřich","03-02":"Anežka","03-03":"Kamil","03-04":"Stela","03-05":"Kazimír","03-06":"Miroslav","03-07":"Tomáš","03-08":"Gabriela","03-09":"Františka","03-10":"Viktorie","03-11":"Anděla","03-12":"Řehoř","03-13":"Růžena","03-14":"Rút / Matylda","03-15":"Ida","03-16":"Elena / Herbert","03-17":"Vlastimil","03-18":"Eduard","03-19":"Josef","03-20":"Světlana","03-21":"Radek","03-22":"Leona","03-23":"Ivona","03-24":"Gabriel","03-25":"Marián","03-26":"Emanuel","03-27":"Dita","03-28":"Soňa","03-29":"Taťána","03-30":"Arnošt","03-31":"Kvido","04-01":"Hugo","04-02":"Erika","04-03":"Richard","04-04":"Ivana","04-05":"Miroslava","04-06":"Vendula","04-07":"Heřman / Hermína","04-08":"Ema","04-09":"Dušan","04-10":"Darja","04-11":"Izabela","04-12":"Julius","04-13":"Aleš","04-14":"Vincenc","04-15":"Anastázie","04-16":"Irena","04-17":"Rudolf","04-18":"Valérie","04-19":"Rostislav","04-20":"Marcela","04-21":"Alexandra","04-22":"Evženie","04-23":"Vojtěch","04-24":"Jiří","04-25":"Marek","04-26":"Oto","04-27":"Jaroslav","04-28":"Vlastislav","04-29":"Robert","04-30":"Blahoslav","05-01":"Svátek práce","05-02":"Zikmund","05-03":"Alexej","05-04":"Květoslav","05-05":"Klaudie","05-06":"Radoslav","05-07":"Stanislav","05-08":"Den vítězství","05-09":"Ctibor","05-10":"Blažena","05-11":"Svatava","05-12":"Pankrác","05-13":"Servác","05-14":"Bonifác","05-15":"Žofie","05-16":"Přemysl","05-17":"Aneta","05-18":"Nataša","05-19":"Ivo","05-20":"Zbyšek","05-21":"Monika","05-22":"Emil","05-23":"Vladimír","05-24":"Jana","05-25":"Viola","05-26":"Filip","05-27":"Valdemar","05-28":"Vilém","05-29":"Maxmilián","05-30":"Ferdinand","05-31":"Kamila","06-01":"Laura","06-02":"Jarmil","06-03":"Tamara","06-04":"Dalibor","06-05":"Dobroslav","06-06":"Norbert","06-07":"Iveta / Slavoj","06-08":"Medard","06-09":"Stanislava","06-10":"Gita","06-11":"Bruno","06-12":"Antonie","06-13":"Antonín","06-14":"Roland","06-15":"Vít","06-16":"Zbyněk","06-17":"Adolf","06-18":"Milan","06-19":"Leoš","06-20":"Květa","06-21":"Alois","06-22":"Pavla","06-23":"Zdeňka","06-24":"Jan","06-25":"Ivan","06-26":"Adriana","06-27":"Ladislav","06-28":"Lubomír","06-29":"Petr a Pavel","06-30":"Šárka","07-01":"Jaroslava","07-02":"Patricie","07-03":"Radomír","07-04":"Prokop","07-05":"Cyril a Metoděj","07-06":"Jan Hus","07-07":"Bohuslava","07-08":"Nora","07-09":"Drahoslava","07-10":"Libuše / Amálie","07-11":"Olga","07-12":"Bořek","07-13":"Markéta","07-14":"Karolína","07-15":"Jindřich","07-16":"Luboš","07-17":"Martina","07-18":"Drahomíra","07-19":"Čeněk","07-20":"Ilja","07-21":"Vítězslav","07-22":"Magdaléna","07-23":"Libor","07-24":"Kristýna","07-25":"Jakub","07-26":"Anna","07-27":"Věroslav","07-28":"Viktor","07-29":"Marta","07-30":"Bořivoj","07-31":"Ignác","08-01":"Oskar","08-02":"Gustav","08-03":"Miluše","08-04":"Dominik","08-05":"Kristián","08-06":"Oldřiška","08-07":"Lada","08-08":"Soběslav","08-09":"Roman","08-10":"Vavřinec","08-11":"Zuzana","08-12":"Klára","08-13":"Alena","08-14":"Alan","08-15":"Hana","08-16":"Jáchym","08-17":"Petra","08-18":"Helena","08-19":"Ludvík","08-20":"Bernard","08-21":"Johana","08-22":"Bohuslav","08-23":"Sandra","08-24":"Bartoloměj","08-25":"Radim","08-26":"Luděk","08-27":"Otakar","08-28":"Augustýn","08-29":"Evelína","08-30":"Vladěna","08-31":"Pavlína","09-01":"Linda / Samuel","09-02":"Adéla","09-03":"Bronislav","09-04":"Jindřiška","09-05":"Boris","09-06":"Boleslav","09-07":"Regína","09-08":"Mariana","09-09":"Daniela","09-10":"Irma","09-11":"Denisa","09-12":"Marie","09-13":"Lubor","09-14":"Radka","09-15":"Jolana","09-16":"Ludmila","09-17":"Naděžda","09-18":"Kryštof","09-19":"Zita","09-20":"Oleg","09-21":"Matouš","09-22":"Darina","09-23":"Berta","09-24":"Jaromír","09-25":"Zlata","09-26":"Andrea","09-27":"Jonáš","09-28":"Václav","09-29":"Michal","09-30":"Jeroným","10-01":"Igor","10-02":"Olivie / Oliver","10-03":"Bohumil","10-04":"František","10-05":"Eliška","10-06":"Hanuš","10-07":"Justýna","10-08":"Věra","10-09":"Štefan / Sára","10-10":"Marina","10-11":"Andrej","10-12":"Marcel","10-13":"Renáta","10-14":"Agáta","10-15":"Tereza","10-16":"Havel","10-17":"Hedvika","10-18":"Lukáš","10-19":"Michaela","10-20":"Vendelín","10-21":"Brigita","10-22":"Sabina","10-23":"Teodor","10-24":"Nina","10-25":"Beáta","10-26":"Erik","10-27":"Šarlota / Zoe","10-28":"Vznik ČSR","10-29":"Silvie","10-30":"Tadeáš","10-31":"Štěpánka","11-01":"Felix","11-02":"Památka zesnulých","11-03":"Hubert","11-04":"Karel","11-05":"Miriam","11-06":"Liběna","11-07":"Saskie","11-08":"Bohumír","11-09":"Bohdan","11-10":"Evžen","11-11":"Martin","11-12":"Benedikt","11-13":"Tibor","11-14":"Sáva","11-15":"Leopold","11-16":"Otmar","11-17":"Mahulena","11-18":"Romana","11-19":"Alžběta","11-20":"Nikola","11-21":"Albert","11-22":"Cecílie","11-23":"Klement","11-24":"Emílie","11-25":"Kateřina","11-26":"Artur","11-27":"Xenie","11-28":"René","11-29":"Zina","11-30":"Ondřej","12-01":"Iva","12-02":"Blanka","12-03":"Svatoslav","12-04":"Barbora","12-05":"Jitka","12-06":"Mikuláš","12-07":"Benjamín","12-08":"Květoslava","12-09":"Vratislav","12-10":"Julie","12-11":"Dana","12-12":"Simona","12-13":"Lucie","12-14":"Lýdie","12-15":"Radana / Radan","12-16":"Albína","12-17":"Daniel","12-18":"Miloslav","12-19":"Ester","12-20":"Dagmar","12-21":"Natálie","12-22":"Šimon","12-23":"Vlasta","12-24":"Adam a Eva","12-25":"1. svátek vánoční","12-26":"Štěpán","12-27":"Žaneta","12-28":"Bohumila","12-29":"Judita","12-30":"David","12-31":"Silvestr"};
-function fmtKey(d){return String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function updateClockAndHolidays(){const now=new Date(),clk=document.getElementById('clk');if(clk)clk.textContent=now.toTimeString().slice(0,8);const hDate=document.getElementById('hDate');if(hDate)hDate.textContent=now.toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'});const tmr=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),hToday=document.getElementById('hToday'),hTmr=document.getElementById('hTmr');if(hToday)hToday.textContent='Dnes má svátek: '+(holidays[fmtKey(now)]||'—');if(hTmr)hTmr.textContent='Zítra má svátek: '+(holidays[fmtKey(tmr)]||'—');checkAlarms(now)}setInterval(updateClockAndHolidays,1000);
-function go(view){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));const target=document.getElementById('view-'+view);if(target)target.classList.add('active');document.querySelectorAll('nav.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.nav===view));if(view==='holidays')renderHolidays();if(view==='birthdays')renderBdays();if(view==='alarm')renderAlarms();window.scrollTo(0,0)}
-const defaultTiles=[{id:'alarm',ico:'⏰',title:'Budík',sub:'Správa budíků'},{id:'timer',ico:'⏳',title:'Minutka',sub:'Připravena'},{id:'radio',ico:'📻',title:'Rádio & Hudba',sub:'Stream + YT audio'},{id:'translator',ico:'🌐',title:'Překladač',sub:'CZ ⇄ EN'},{id:'birthdays',ico:'🎂',title:'Narozeniny',sub:'A události'},{id:'holidays',ico:'📅',title:'Svátky',sub:'Celý rok'},{id:'photo',ico:'🖼️',title:'Fotoeditor',sub:'Úprava fotek'},{id:'games',ico:'🎮',title:'Hry',sub:'Piškvorky & Šachy'},{id:'www',ico:'🌍',title:'WWW',sub:'Rozcestník'}];let tileOrder=safeGet('moje_appka_tile_order',defaultTiles.map(t=>t.id));if(!Array.isArray(tileOrder)||tileOrder.length!==defaultTiles.length)tileOrder=defaultTiles.map(t=>t.id);let editingOrder=false;
-function renderTiles(){const grid=document.getElementById('homeGrid');grid.innerHTML='';tileOrder.forEach((id,idx)=>{const t=defaultTiles.find(x=>x.id===id);if(!t)return;const el=document.createElement('div');el.className='tile'+(editingOrder?' editing':'');el.onclick=()=>{if(!editingOrder)go(t.id)};el.innerHTML=`<div class="ico">${t.ico}</div><strong>${t.title}</strong><div class="muted" id="tileSub-${t.id}">${t.sub}</div><div class="tile-ctrl"><button onclick="event.stopPropagation();moveTile(${idx}, -1)">◀</button><button onclick="event.stopPropagation();moveTile(${idx}, 1)">▶</button></div>`;grid.appendChild(el)});updateDynamicTileSubs()}
-function moveTile(idx,dir){const n=idx+dir;if(n<0||n>=tileOrder.length)return;[tileOrder[idx],tileOrder[n]]=[tileOrder[n],tileOrder[idx]];safeSet('moje_appka_tile_order',tileOrder);renderTiles()}
-const btnReorder=document.getElementById('btnReorder'),btnResetOrder=document.getElementById('btnResetOrder');btnReorder.onclick=()=>{editingOrder=!editingOrder;btnReorder.textContent=editingOrder?'✓':'⋮';btnReorder.title=editingOrder?'Hotovo':'Uspořádat dlaždice';btnReorder.setAttribute('aria-label',editingOrder?'Hotovo':'Uspořádat dlaždice');btnResetOrder.style.display=editingOrder?'inline-block':'none';renderTiles()};btnResetOrder.onclick=()=>{tileOrder=defaultTiles.map(t=>t.id);safeSet('moje_appka_tile_order',tileOrder);renderTiles()};
-const WEATHER_REFRESH_MS=15*60*1000;function applyWeatherUI(data,ts){if(!data||!data.current)return;const c=data.current;document.getElementById('wTemp').textContent=`${Math.round(c.temperature_2m)} °C`;document.getElementById('wFeel').textContent=`Pocitově: ${Math.round(c.apparent_temperature)} °C`;document.getElementById('wWind').textContent=`Vítr: ${Math.round(c.wind_speed_10m)} km/h`;document.getElementById('wHum').textContent=`Vlhkost: ${c.relative_humidity_2m} %`;const codes={0:'Jasno',1:'Skoro jasno',2:'Polojasno',3:'Zataženo',45:'Mlha',51:'Mrholení',61:'Déšť',71:'Sněžení',80:'Přeháňky',95:'Bouřka'};document.getElementById('wDesc').textContent=codes[c.weather_code]||'Oblačno';if(ts){const d=new Date(ts);document.getElementById('wUpdated').textContent='Aktualizováno: '+d.toTimeString().slice(0,5)}document.getElementById('wDetailNow').innerHTML=`<div style="font-size:2rem;font-weight:700;">${Math.round(c.temperature_2m)} °C</div><div>${codes[c.weather_code]||'Oblačno'}</div><div class="muted" style="margin-top:6px;">Pocitově: ${Math.round(c.apparent_temperature)} °C • Vítr: ${Math.round(c.wind_speed_10m)} km/h • Vlhkost: ${c.relative_humidity_2m} %</div>`;if(data.daily&&data.daily.time)document.getElementById('wDailyList').innerHTML=data.daily.time.slice(0,5).map((t,i)=>`<div class="between" style="padding:4px 0;border-bottom:1px solid var(--bd);"><span>${new Date(t).toLocaleDateString('cs-CZ',{weekday:'short',day:'numeric',month:'numeric'})}</span><span>${Math.round(data.daily.temperature_2m_min[i])}° / <strong>${Math.round(data.daily.temperature_2m_max[i])}°</strong></span></div>`).join('')}
-async function loadWeather(force=false){const cached=safeGet('moje_appka_weather',null),ts=safeGet('moje_appka_weather_ts',0);if(cached)applyWeatherUI(cached,ts);if(!force&&Date.now()-ts<WEATHER_REFRESH_MS)return;try{const url='https://api.open-meteo.com/v1/forecast?latitude=49.087&longitude=16.693&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Europe/Prague',res=await fetch(url),data=await res.json(),now=Date.now();safeSet('moje_appka_weather',data);safeSet('moje_appka_weather_ts',now);applyWeatherUI(data,now)}catch{}}loadWeather();setInterval(()=>{if(document.visibilityState==='visible')loadWeather()},WEATHER_REFRESH_MS);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadWeather()});
-let holMonth=new Date().getMonth();function shiftHolMonth(d){holMonth=(holMonth+d+12)%12;renderHolidays()}document.getElementById('holSearch').oninput=renderHolidays;function renderHolidays(){const q=document.getElementById('holSearch').value.trim().toLowerCase(),months=['Leden','Únor','Březen','Duben','Květen','Červen','Červenec','Srpen','Září','Říjen','Listopad','Prosinec'];document.getElementById('holMonthLabel').textContent=q?'Výsledky hledání':months[holMonth];const nowKey=fmtKey(new Date()),tmr=new Date();tmr.setDate(tmr.getDate()+1);const tmrKey=fmtKey(tmr),list=Object.entries(holidays).filter(([k,name])=>q?name.toLowerCase().includes(q)||k.includes(q):Number(k.slice(0,2))-1===holMonth);document.getElementById('holList').innerHTML=list.map(([k,name])=>{const [m,d]=k.split('-'),badge=k===nowKey?' <strong style="color:var(--ok)">(Dnes)</strong>':k===tmrKey?' <strong style="color:var(--ac)">(Zítra)</strong>':'';return `<div class="between" style="padding:6px 0;border-bottom:1px solid var(--bd);"><span>${Number(d)}. ${Number(m)}.</span><span>${name}${badge}</span></div>`}).join('')||'<div class="muted">Nic nenalezeno.</div>'}
-function playBeep(){try{const ctx=new(window.AudioContext||window.webkitAudioContext)(),osc=ctx.createOscillator();osc.type='sine';osc.frequency.value=880;osc.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.5)}catch{}if(navigator.vibrate)navigator.vibrate([200,100,200])}function showAlert(title){document.getElementById('alertTitle').textContent=title;document.getElementById('alertOverlay').style.display='flex';playBeep()}function dismissAlert(){document.getElementById('alertOverlay').style.display='none'}
-let timerRem=300,timerInt=null;function fmtTimer(s){const m=Math.floor(s/60),sec=s%60;return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')}function updateTimerUI(){document.getElementById('timerDisplay').textContent=fmtTimer(timerRem);const sub=document.getElementById('tileSub-timer');if(sub)sub.textContent=timerInt?fmtTimer(timerRem):'Připravena'}function setTimerPreset(s){clearInterval(timerInt);timerInt=null;timerRem=s;document.getElementById('btnTimerToggle').textContent='▶ Start';updateTimerUI()}function applyCustomTimer(){const m=Math.max(0,Number(document.getElementById('tMin').value||0)),s=Math.max(0,Number(document.getElementById('tSec').value||0));setTimerPreset(m*60+s)}function toggleTimer(){if(timerInt){clearInterval(timerInt);timerInt=null;document.getElementById('btnTimerToggle').textContent='▶ Start'}else if(timerRem>0){document.getElementById('btnTimerToggle').textContent='⏸ Pauza';timerInt=setInterval(()=>{timerRem--;if(timerRem<=0){timerRem=0;clearInterval(timerInt);timerInt=null;document.getElementById('btnTimerToggle').textContent='▶ Start';showAlert('⏳ Minutka vypršela!')}updateTimerUI()},1000)}updateTimerUI()}function resetTimer(){setTimerPreset(300)}function snoozeTimer(){dismissAlert();setTimerPreset(60);toggleTimer()}
-let alarms=safeGet('moje_appka_alarms',[]),lastAlarmMinute='';function addAlarm(){const time=document.getElementById('alarmTime').value;if(!time)return;alarms.push({time,label:document.getElementById('alarmLabel').value.trim()||'Budík',on:true});safeSet('moje_appka_alarms',alarms);renderAlarms()}function renderAlarms(){document.getElementById('alarmList').innerHTML=alarms.map((a,i)=>`<div class="between" style="padding:6px 0;border-bottom:1px solid var(--bd);"><div><strong>${a.time}</strong> <span class="muted">${a.label}</span></div><div class="row"><button class="btn" onclick="alarms[${i}].on=!alarms[${i}].on;safeSet('moje_appka_alarms',alarms);renderAlarms();">${a.on?'Zap':'Vyp'}</button><button class="btn btn-er" onclick="alarms.splice(${i},1);safeSet('moje_appka_alarms',alarms);renderAlarms();">×</button></div></div>`).join('')||'<div class="muted">Žádné budíky.</div>'}function checkAlarms(now){const hm=now.toTimeString().slice(0,5);if(hm===lastAlarmMinute)return;const hit=alarms.find(a=>a.on&&a.time===hm);if(hit){lastAlarmMinute=hm;showAlert('⏰ '+hit.label+' ('+hit.time+')')}}
-const rAudio=document.getElementById('radioAudio');let sleepInt=null,sleepEnd=0;function playRadio(){rAudio.src=document.getElementById('radioSelect').value;rAudio.play().catch(()=>{})}function stopRadio(){rAudio.pause();rAudio.src=''}function setSleepTimer(min){clearInterval(sleepInt);if(!min){document.getElementById('sleepStatus').textContent='';return}sleepEnd=Date.now()+min*60000;sleepInt=setInterval(()=>{const rem=Math.max(0,Math.round((sleepEnd-Date.now())/1000));if(rem<=0){clearInterval(sleepInt);stopRadio();stopYT();document.getElementById('sleepStatus').textContent='Vypnuto';return}document.getElementById('sleepStatus').textContent=fmtTimer(rem)},1000)}function extractYTId(str){const m=str.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(str)?str:null)}
-async function searchYT(){const q=document.getElementById('ytQuery').value.trim();if(!q)return;const direct=extractYTId(q);if(direct){playYT(direct,'YouTube skladba',`https://i.ytimg.com/vi/${direct}/hqdefault.jpg`);return}const box=document.getElementById('ytResults');box.innerHTML='<div class="muted">Vyhledávám…</div>';try{const r=await fetch(`https://pipedapi.kavin.rocks/search?q=${encodeURIComponent(q)}&filter=music_songs`),d=await r.json(),items=(d.items||[]).slice(0,6);box.innerHTML=items.map(it=>{const id=(it.url||'').split('v=')[1];if(!id)return'';return `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--bd);cursor:pointer;" onclick="playYT('${id}','${(it.title||'').replace(/'/g,'')}','${it.thumbnail||''}')"><img src="${it.thumbnail||''}" style="width:52px;height:40px;object-fit:cover;border-radius:4px;" /><div style="flex:1;font-size:.85rem;">${it.title}</div></div>`}).join('')||'<div class="muted">Nic nenalezeno — zkus vložit přímý odkaz z YouTube.</div>'}catch{box.innerHTML=`<div class="muted">API nedostupné. Zkus vložit přímý odkaz z YouTube nebo <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" style="color:var(--ac)">otevři hledání</a>.</div>`}}function playYT(id,title,thumb){document.getElementById('ytNow').style.display='block';document.getElementById('ytTitle').textContent=title;document.getElementById('ytThumb').src=thumb||`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;document.getElementById('ytHidden').innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" allow="autoplay"></iframe>`}function stopYT(){document.getElementById('ytNow').style.display='none';document.getElementById('ytHidden').innerHTML=''}
-let noiseCtx=null;function stopNoise(){if(noiseCtx){noiseCtx.close().catch(()=>{});noiseCtx=null}}function toggleNoise(type){stopNoise();noiseCtx=new(window.AudioContext||window.webkitAudioContext)();const buf=noiseCtx.createBuffer(1,noiseCtx.sampleRate*2,noiseCtx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;const src=noiseCtx.createBufferSource();src.buffer=buf;src.loop=true;const flt=noiseCtx.createBiquadFilter();flt.type='lowpass';flt.frequency.value=type==='rain'?900:350;const gain=noiseCtx.createGain();gain.gain.value=.12;src.connect(flt);flt.connect(gain);gain.connect(noiseCtx.destination);src.start()}
-let bdays=safeGet('moje_appka_bdays',[]);function daysUntil(dateStr){const [,m,d]=dateStr.split('-').map(Number);const now=new Date();now.setHours(0,0,0,0);let next=new Date(now.getFullYear(),m-1,d);if(next<now)next=new Date(now.getFullYear()+1,m-1,d);return Math.round((next-now)/86400000)}function addBday(){const name=document.getElementById('bName').value.trim(),date=document.getElementById('bDate').value;if(!name||!date)return;bdays.push({name,date,type:document.getElementById('bType').value,note:document.getElementById('bNote').value.trim()});safeSet('moje_appka_bdays',bdays);document.getElementById('bName').value='';renderBdays();updateDynamicTileSubs()}function exportICS(i){const b=bdays[i],dt=b.date.replace(/-/g,''),ics=`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:${b.name}\nDTSTART;VALUE=DATE:${dt}\n${b.type==='bday'?'RRULE:FREQ=YEARLY\n':''}DESCRIPTION:${b.note||''}\nEND:VEVENT\nEND:VCALENDAR`,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download=`${b.name}.ics`;a.click()}function importContactsFile(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{const txt=String(reader.result);if(file.name.endsWith('.vcf'))txt.split('BEGIN:VCARD').forEach(card=>{const fn=(card.match(/FN:(.+)/)||[])[1],bd=(card.match(/BDAY[^:]*:(\d{4}-?\d{2}-?\d{2})/)||[])[1];if(fn&&bd){const norm=bd.includes('-')?bd:`${bd.slice(0,4)}-${bd.slice(4,6)}-${bd.slice(6,8)}`;bdays.push({name:fn.trim(),date:norm,type:'bday',note:''})}});else txt.split('BEGIN:VEVENT').forEach(ev=>{const sm=(ev.match(/SUMMARY:(.+)/)||[])[1],dt=(ev.match(/DTSTART[^:]*:(\d{8})/)||[])[1];if(sm&&dt)bdays.push({name:sm.trim(),date:`${dt.slice(0,4)}-${dt.slice(4,6)}-${dt.slice(6,8)}`,type:'event',note:''})});safeSet('moje_appka_bdays',bdays);renderBdays();updateDynamicTileSubs()};reader.readAsText(file)}function renderBdays(){const sorted=bdays.map((b,i)=>({...b,i,left:daysUntil(b.date)})).sort((a,b)=>a.left-b.left);document.getElementById('bdayList').innerHTML=sorted.map(b=>`<div class="between" style="padding:6px 0;border-bottom:1px solid var(--bd);"><div><strong>${b.type==='bday'?'🎂':'📌'} ${b.name}</strong><div class="muted">${b.date} • za ${b.left} dní</div></div><div class="row"><button class="btn" onclick="exportICS(${b.i})">📅</button><button class="btn btn-er" onclick="bdays.splice(${b.i},1);safeSet('moje_appka_bdays',bdays);renderBdays();updateDynamicTileSubs();">×</button></div></div>`).join('')||'<div class="muted">Zatím žádné položky.</div>'}function updateDynamicTileSubs(){const sub=document.getElementById('tileSub-birthdays');if(!sub||!bdays.length)return;const closest=bdays.map(b=>({...b,left:daysUntil(b.date)})).sort((a,b)=>a.left-b.left)[0];sub.textContent=closest.left===0?`Dnes: ${closest.name}`:`${closest.name} (${closest.left} d)`}
-async function doTranslate(){const q=document.getElementById('trIn').value.trim();if(!q)return;const dir=document.getElementById('trDir').value;document.getElementById('trOut').textContent='Překládám…';try{const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${dir}`),d=await r.json();document.getElementById('trOut').textContent=d.responseData?.translatedText||'Chyba překladu.'}catch{document.getElementById('trOut').textContent='Bez připojení.'}}
-let loadedImg=null;const pCanvas=document.getElementById('photoCanvas'),pCtx=pCanvas.getContext('2d');document.getElementById('photoInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{loadedImg=img;drawPhoto()};img.src=URL.createObjectURL(f)};['fBright','fContrast','fGray'].forEach(id=>document.getElementById(id).oninput=drawPhoto);function drawPhoto(){if(!loadedImg)return;pCanvas.width=loadedImg.width;pCanvas.height=loadedImg.height;const b=document.getElementById('fBright').value,c=document.getElementById('fContrast').value,g=document.getElementById('fGray').checked?100:0;pCtx.filter=`brightness(${b}%) contrast(${c}%) grayscale(${g}%)`;pCtx.drawImage(loadedImg,0,0)}function downloadPhoto(){if(!loadedImg)return;const a=document.createElement('a');a.href=pCanvas.toDataURL('image/png');a.download='upraveno.png';a.click()}
-function switchGame(g){document.getElementById('gameGomoku').style.display=g==='gomoku'?'block':'none';document.getElementById('gameChess').style.display=g==='chess'?'block':'none'}let gGrid=[];function initGomoku(){gGrid=Array(100).fill('');document.getElementById('gStatus').textContent='Na tahu: ❌ Ty';const b=document.getElementById('gBoard');b.innerHTML='';for(let i=0;i<100;i++){const c=document.createElement('div');c.className='g-cell';c.onclick=()=>playGomoku(i);b.appendChild(c)}}function playGomoku(i){if(gGrid[i])return;gGrid[i]='X';renderGomoku();const empty=gGrid.map((v,idx)=>v===''?idx:-1).filter(x=>x>=0);if(empty.length){const ai=empty[Math.floor(Math.random()*empty.length)];gGrid[ai]='O';renderGomoku()}}function renderGomoku(){const cells=document.getElementById('gBoard').children;for(let i=0;i<100;i++)cells[i].textContent=gGrid[i]==='X'?'❌':gGrid[i]==='O'?'⭕':''}initGomoku();
-const initBoard=[['♜','♞','♝','♛','♚','♝','♞','♜'],['♟','♟','♟','♟','♟','♟','♟','♟'],['','','','','','','',''],['','','','','','','',''],['','','','','','','',''],['','','','','','','',''],['♙','♙','♙','♙','♙','♙','♙','♙'],['♖','♘','♗','♕','♔','♗','♘','♖']];let cState=[],cSel=null;function initChess(){cState=initBoard.map(r=>[...r]);cSel=null;renderChess()}function renderChess(){const b=document.getElementById('cBoard');b.innerHTML='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){const sq=document.createElement('div');sq.className='sq '+((r+c)%2?'d':'l')+(cSel&&cSel[0]===r&&cSel[1]===c?' sel':'');sq.textContent=cState[r][c];sq.onclick=()=>{if(!cSel){if(cState[r][c])cSel=[r,c]}else{if(cSel[0]!==r||cSel[1]!==c){cState[r][c]=cState[cSel[0]][cSel[1]];cState[cSel[0]][cSel[1]]=''}cSel=null}renderChess()};b.appendChild(sq)}}function hintChess(){alert('Tip: Ovládni střed šachovnice (e4, d4, e5, d5) a včas vyviň jezdce a střelce.')}initChess();
-function openWWW(){let u=document.getElementById('wwwUrl').value.trim();if(!u)return;if(!/^https?:\/\//.test(u))u='https://'+u;window.open(u,'_blank')}
+    <div class="card" id="heroHolidayBox" style="cursor:pointer;" onclick="go('holidays')">
+      <div class="between">
+        <div>
+          <div id="hDate" style="font-weight:700;text-transform:capitalize;">—</div>
+          <div id="hToday" style="margin-top:4px;">Dnes má svátek: —</div>
+          <div id="hTmr" class="muted">Zítra má svátek: —</div>
+        </div>
+        <span style="font-size:1.4rem;">📅</span>
+      </div>
+    </div>
 
-function weatherIcon(code){if(code===0)return'☀️';if(code<=2)return'⛅';if(code===3)return'☁️';if(code<=48)return'🌫️';if(code<=67)return'🌧️';if(code<=77)return'❄️';if(code>=95)return'⛈️';return'🌦️'}
-window.applyWeatherUI=function(data,ts){
-  if(!data||!data.current)return;
-  const c=data.current,codes={0:'Jasno',1:'Skoro jasno',2:'Polojasno',3:'Zataženo',45:'Mlha',51:'Mrholení',61:'Déšť',71:'Sněžení',80:'Přeháňky',95:'Bouřka'};
-  document.getElementById('wTemp').textContent=`${Math.round(c.temperature_2m)} °C`;
-  document.getElementById('wFeel').textContent=`Pocitově: ${Math.round(c.apparent_temperature)} °C`;
-  document.getElementById('wWind').textContent=`Vítr: ${Math.round(c.wind_speed_10m)} km/h`;
-  document.getElementById('wHum').textContent=`Vlhkost: ${c.relative_humidity_2m} %`;
-  document.getElementById('wDesc').textContent=codes[c.weather_code]||'Oblačno';
-  if(ts)document.getElementById('wUpdated').textContent='Aktualizováno: '+new Date(ts).toTimeString().slice(0,5);
-  document.getElementById('wDetailNow').innerHTML=`<div style="font-size:2rem;font-weight:700;">${weatherIcon(c.weather_code)} ${Math.round(c.temperature_2m)} °C</div><div>${codes[c.weather_code]||'Oblačno'}</div><div class="muted" style="margin-top:6px;">Pocitově: ${Math.round(c.apparent_temperature)} °C • Vítr: ${Math.round(c.wind_speed_10m)} km/h • Vlhkost: ${c.relative_humidity_2m} %</div>`;
-  if(data.hourly&&Array.isArray(data.hourly.time)){
-    const nowIso=new Date().toISOString().slice(0,13);
-    let startIdx=data.hourly.time.findIndex(t=>t.slice(0,13)>=nowIso);
-    if(startIdx<0)startIdx=0;
-    document.getElementById('wHourlyList').innerHTML=data.hourly.time.slice(startIdx,startIdx+24).map((t,i)=>{
-      const idx=startIdx+i,code=data.hourly.weather_code?data.hourly.weather_code[idx]:3;
-      return `<div class="hour-pill"><div class="muted">${t.slice(11,16)}</div><div style="font-size:1.1rem;margin:2px 0;">${weatherIcon(code)}</div><strong>${Math.round(data.hourly.temperature_2m[idx])} °C</strong></div>`;
+    <div class="card" id="weatherCard" style="cursor:pointer;" onclick="go('weather')">
+      <div class="between">
+        <div>
+          <div class="muted">Měnín • <span id="wUpdated">Aktualizováno: —</span></div>
+          <div style="font-size:1.6rem;font-weight:700;margin:2px 0;" id="wTemp">-- °C</div>
+          <div class="muted" id="wDesc">Načítám počasí…</div>
+          <div class="row muted" style="margin-top:6px;gap:12px;">
+            <span id="wFeel">Pocitově: -- °C</span>
+            <span id="wWind">Vítr: -- km/h</span>
+            <span id="wHum">Vlhkost: -- %</span>
+          </div>
+        </div>
+        <button class="btn" id="btnRefreshWeather" onclick="event.stopPropagation();loadWeather(true);" title="Obnovit počasí">↻</button>
+      </div>
+    </div>
+
+    <div class="between" style="margin:6px 2px 8px;">
+      <span class="muted" style="font-weight:600;">Moduly</span>
+      <div class="row">
+        <button class="btn" id="btnResetOrder" style="display:none;padding:4px 8px;font-size:0.78rem;">↺ Výchozí</button>
+        <button id="btnReorder" class="icon-btn" title="Uspořádat dlaždice" aria-label="Uspořádat dlaždice">⋮</button>
+      </div>
+    </div>
+
+    <div class="grid" id="homeGrid"></div>
+  </section>
+
+  <section id="view-weather" class="view">
+    <div class="between" style="margin-bottom:10px;">
+      <strong>🌤️ Počasí — Měnín</strong>
+      <button class="btn" onclick="loadWeather(true)">↻ Obnovit</button>
+    </div>
+    <div class="card" id="wDetailNow">Načítám…</div>
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:6px;">Předpověď na 24 hodin</div>
+      <div class="hourly-strip" id="wHourlyList"><span class="muted">Načítám…</span></div>
+    </div>
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:6px;">Předpověď na 5 dní</div>
+      <div id="wDailyList" class="muted">Načítám…</div>
+    </div>
+    <button class="btn" onclick="go('home')">← Zpět domů</button>
+  </section>
+
+  <section id="view-holidays" class="view">
+    <div class="card">
+      <div class="between" style="margin-bottom:8px;">
+        <strong>📅 České svátky</strong>
+        <button class="btn" onclick="go('home')">← Domů</button>
+      </div>
+      <input class="input" id="holSearch" placeholder="Hledat jméno nebo datum (např. Eva, 12-24)" />
+      <div class="between" style="margin-top:8px;">
+        <button class="btn" onclick="shiftHolMonth(-1)">◀</button>
+        <strong id="holMonthLabel">—</strong>
+        <button class="btn" onclick="shiftHolMonth(1)">▶</button>
+      </div>
+    </div>
+    <div class="card" id="holList"></div>
+  </section>
+
+  <section id="view-timer" class="view">
+    <div class="card" style="text-align:center;">
+      <div class="between" style="margin-bottom:8px;">
+        <strong>⏳ Minutka</strong>
+        <button class="btn" onclick="go('home')">← Domů</button>
+      </div>
+      <div id="timerDisplay" style="font-size:2.8rem;font-weight:700;font-variant-numeric:tabular-nums;margin:14px 0;">05:00</div>
+      <div class="row" style="justify-content:center;margin-bottom:10px;">
+        <button class="btn" onclick="setTimerPreset(60)">1 min</button>
+        <button class="btn" onclick="setTimerPreset(180)">3 min</button>
+        <button class="btn" onclick="setTimerPreset(300)">5 min</button>
+        <button class="btn" onclick="setTimerPreset(600)">10 min</button>
+        <button class="btn" onclick="setTimerPreset(900)">15 min</button>
+        <button class="btn" onclick="setTimerPreset(1800)">30 min</button>
+      </div>
+      <div class="row" style="justify-content:center;margin-bottom:10px;">
+        <input class="input" id="tMin" type="number" min="0" value="5" style="width:80px;" /> min
+        <input class="input" id="tSec" type="number" min="0" max="59" value="0" style="width:80px;" /> s
+        <button class="btn" onclick="applyCustomTimer()">Nastavit</button>
+      </div>
+      <div class="row" style="justify-content:center;">
+        <button class="btn btn-ac" id="btnTimerToggle" onclick="toggleTimer()">▶ Start</button>
+        <button class="btn" onclick="resetTimer()">↺ Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-alarm" class="view">
+    <div class="card">
+      <div class="between" style="margin-bottom:8px;">
+        <strong>⏰ Budík</strong>
+        <button class="btn" onclick="go('home')">← Domů</button>
+      </div>
+      <div class="row">
+        <input class="input" type="time" id="alarmTime" style="flex:1;" />
+        <input class="input" type="text" id="alarmLabel" placeholder="Popis" style="flex:2;" />
+        <button class="btn btn-ac" onclick="addAlarm()">+ Přidat</button>
+      </div>
+    </div>
+    <div class="card" id="alarmList"></div>
+  </section>
+
+  <section id="view-radio" class="view">
+    <div class="card">
+      <div class="between" style="margin-bottom:8px;">
+        <strong>📻 Rádio & Časovač vypnutí</strong>
+        <button class="btn" onclick="go('home')">← Domů</button>
+      </div>
+      <div class="row" style="margin-bottom:8px;">
+        <select class="input" id="radioSelect" style="flex:1;">
+          <option value="https://ice.actve.net/fm-evropa2-128">Evropa 2</option>
+          <option value="https://ice.actve.net/fm-frekvence1-128">Frekvence 1</option>
+          <option value="https://ice.abradio.cz/blanikcz128.mp3">Rádio Blaník</option>
+          <option value="https://ice.abradio.cz/impuls128.mp3">Rádio Impuls</option>
+          <option value="https://rozhlas.stream/radiozurnal_mp3_128.mp3">ČRo Radiožurnál</option>
+        </select>
+        <button class="btn btn-ok" onclick="playRadio()">▶</button>
+        <button class="btn btn-er" onclick="stopRadio()">■</button>
+      </div>
+      <div id="radioNowPlaying" class="muted" style="margin-bottom:8px;">Přehrává: —</div>
+      <div class="row">
+        <span class="muted">Vypnout za:</span>
+        <button class="btn" onclick="setSleepTimer(15)">15 min</button>
+        <button class="btn" onclick="setSleepTimer(30)">30 min</button>
+        <button class="btn" onclick="setSleepTimer(60)">60 min</button>
+        <button class="btn" onclick="setSleepTimer(0)">Zrušit</button>
+        <span id="sleepStatus" class="muted"></span>
+      </div>
+      <audio id="radioAudio"></audio>
+    </div>
+
+    <div class="card">
+      <strong>🔎 Hledat internetová rádia</strong>
+      <div class="row" style="margin:8px 0;">
+        <input class="input" id="radioSearchQuery" placeholder="Název nebo žánr (např. Beat, Jazz, Rock, ČRo)" style="flex:2;" onkeydown="if(event.key==='Enter')searchRadios();" />
+        <select class="input" id="radioCountry" style="width:110px;">
+          <option value="CZ" selected>CZ</option>
+          <option value="">Vše</option>
+          <option value="SK">SK</option>
+          <option value="DE">DE</option>
+          <option value="AT">AT</option>
+          <option value="GB">GB</option>
+          <option value="US">US</option>
+        </select>
+        <button class="btn btn-ac" onclick="searchRadios()">Hledat</button>
+      </div>
+      <div id="radioSearchStatus" class="muted" style="margin-bottom:6px;">Zadej dotaz nebo klikni na Hledat pro oblíbené stanice.</div>
+      <div id="radioSearchResults"></div>
+    </div>
+
+    <div class="card">
+      <strong>⭐ Oblíbená rádia</strong>
+      <div id="radioFavorites" style="margin-top:6px;"><span class="muted">Zatím žádné uložené stanice.</span></div>
+    </div>
+
+    <div class="card">
+      <strong>▶️ YouTube — jen zvuk (bez obrazu)</strong>
+      <div class="row" style="margin:8px 0;">
+        <input class="input" id="ytQuery" placeholder="Název skladby nebo YouTube odkaz/ID" style="flex:1;" />
+        <button class="btn btn-ac" onclick="searchYT()">Hledat</button>
+      </div>
+      <div id="ytNow" style="display:none;margin-bottom:8px;" class="card">
+        <div class="row">
+          <img id="ytThumb" src="" alt="" style="width:72px;height:54px;object-fit:cover;border-radius:6px;" />
+          <div style="flex:1;">
+            <div id="ytTitle" style="font-weight:700;font-size:0.9rem;"></div>
+            <div class="row" style="margin-top:6px;">
+              <button class="btn btn-er" onclick="stopYT()">■ Stop</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="ytResults"></div>
+      <div id="ytHidden" class="hidden-yt"></div>
+    </div>
+
+    <div class="card">
+      <strong>🌲 Zvuky přírody (offline)</strong>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn" onclick="toggleNoise('rain')">🌧️ Déšť</button>
+        <button class="btn" onclick="toggleNoise('waves')">🌊 Vlny</button>
+        <button class="btn btn-er" onclick="stopNoise()">■ Stop</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>🎧 Spotify</strong>
+      <div class="muted" style="margin:4px 0 8px;">Otevři Spotify v novém okně.</div>
+      <button class="btn btn-ok" onclick="window.open('https://open.spotify.com', '_blank')">Otevřít Spotify</button>
+    </div>
+  </section>
+
+  <section id="view-birthdays" class="view">
+    <div class="card">
+      <div class="between" style="margin-bottom:8px;">
+        <strong>🎂 Narozeniny & Události</strong>
+        <button class="btn" onclick="go('home')">← Domů</button>
+      </div>
+      <div class="row" style="margin-bottom:6px;">
+        <input class="input" id="bName" placeholder="Jméno / název události" style="flex:2;" />
+        <select class="input" id="bType" style="flex:1;">
+          <option value="bday">Narozeniny</option>
+          <option value="event">Událost</option>
+        </select>
+      </div>
+      <div class="row">
+        <input class="input" id="bDate" type="date" style="flex:1;" />
+        <input class="input" id="bNote" placeholder="Poznámka" style="flex:2;" />
+        <button class="btn btn-ac" onclick="addBday()">+ Přidat</button>
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <label class="btn" style="cursor:pointer;">
+          📥 Import .vcf / .ics
+          <input type="file" accept=".vcf,.ics" style="display:none;" onchange="importContactsFile(event)" />
+        </label>
+      </div>
+    </div>
+    <div class="card" id="bdayList"></div>
+  </section>
+
+  <section id="view-translator" class="view">
+    <div class="card">
+      <div class="between" style="margin-bottom:8px;">
+        <strong>🌐 Překladač CZ ⇄ EN</strong>
+        <button class="btn" onclick="go('home')">← Domů</button>
+      </div>
+      <div class="row" style="margin-bottom:8px;">
+        <select class="input" id="trDir" style="flex:1;">
+          <option value="cs|en">Čeština → Angličtina</option>
+          <option value="en|cs">Angličtina → Čeština</option>
+        </select>
+        <button class="btn btn-ac" onclick="doTranslate()">Přeložit</button>
+      </div>
+      <textarea class="input" id="trIn" rows="3" placeholder="Zadej text k překladu..."></textarea>
+      <div class="card" style="margin-top:8px;min-height:48px;" id="trOut">Překlad se zobrazí zde.</div>
+    </div>
+  </section>
+
+  <section id="view-photo" class="view">
+    <div class="card">
+      <div class="between" style="margin-bottom:8px;">
+        <strong>🖼️ Fotoeditor</strong>
+        <button class="btn" onclick="go('home')">← Domů</button>
+      </div>
+      <input type="file" accept="image/*" id="photoInput" class="input" />
+      <div style="margin:10px 0;text-align:center;">
+        <canvas id="photoCanvas"></canvas>
+      </div>
+      <div class="row muted">
+        <label>Jas <input type="range" id="fBright" min="50" max="150" value="100" /></label>
+        <label>Kontrast <input type="range" id="fContrast" min="50" max="150" value="100" /></label>
+        <label>Sytost <input type="range" id="fSat" min="0" max="200" value="100" /></label>
+        <label>Černobílý <input type="checkbox" id="fGray" /></label>
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn" onclick="rotatePhoto()">↻ 90°</button>
+        <button class="btn" onclick="resetPhoto()">↺ Reset</button>
+        <button class="btn btn-ac" onclick="downloadPhoto()">💾 Stáhnout</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-games" class="view">
+    <div class="card">
+      <div class="between" style="margin-bottom:8px;">
+        <strong>🎮 Hry</strong>
+        <button class="btn" onclick="go('home')">← Domů</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-ac" onclick="switchGame('gomoku')">⭕ Piškvorky</button>
+        <button class="btn btn-ac" onclick="switchGame('chess')">♟️ Šachy</button>
+      </div>
+    </div>
+    <div id="gameGomoku" class="card">
+      <div class="between" style="margin-bottom:8px;">
+        <span id="gStatus">Na tahu: ❌ Ty</span>
+        <button class="btn" onclick="initGomoku()">↺ Nová hra</button>
+      </div>
+      <div class="gomoku-board" id="gBoard"></div>
+    </div>
+    <div id="gameChess" class="card" style="display:none;">
+      <div class="between" style="margin-bottom:8px;">
+        <span id="cStatus">Na tahu: Bílý</span>
+        <div class="row">
+          <button class="btn" onclick="hintChess()">💡 Nápověda</button>
+          <button class="btn" onclick="initChess()">↺ Nová</button>
+        </div>
+      </div>
+      <div class="chess-board" id="cBoard"></div>
+    </div>
+  </section>
+
+  <section id="view-www" class="view">
+    <div class="card">
+      <div class="between" style="margin-bottom:8px;">
+        <strong>🌍 WWW Rychlý rozcestník</strong>
+        <button class="btn" onclick="go('home')">← Domů</button>
+      </div>
+      <div class="row" style="margin-bottom:10px;">
+        <input class="input" id="wwwUrl" placeholder="https://www.seznam.cz" style="flex:1;" />
+        <button class="btn btn-ac" onclick="openWWW()">Otevřít</button>
+      </div>
+      <div class="row">
+        <a class="btn" href="https://www.seznam.cz" target="_blank" style="text-decoration:none;">Seznam</a>
+        <a class="btn" href="https://www.google.com" target="_blank" style="text-decoration:none;">Google</a>
+        <a class="btn" href="https://www.novinky.cz" target="_blank" style="text-decoration:none;">Novinky</a>
+        <a class="btn" href="https://cs.wikipedia.org" target="_blank" style="text-decoration:none;">Wikipedie</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom">
+  <button class="active" data-nav="home" onclick="go('home')"><span>🏠</span>Domů</button>
+  <button data-nav="radio" onclick="go('radio')"><span>📻</span>Rádio</button>
+  <button data-nav="timer" onclick="go('timer')"><span>⏳</span>Minutka</button>
+  <button data-nav="games" onclick="go('games')"><span>🎮</span>Hry</button>
+</nav>
+
+<div id="alertOverlay">
+  <h2 id="alertTitle">⏰ Čas vypršel!</h2>
+  <div class="row">
+    <button class="btn btn-ok" onclick="snoozeTimer()">+1 min</button>
+    <button class="btn btn-er" onclick="dismissAlert()">Vypnout</button>
+  </div>
+</div>
+
+<script>
+  function safeGet(key, fallback = null) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch { return fallback; }
+  }
+  function safeSet(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+  }
+
+  const btnTheme = document.getElementById('btnThemeToggle');
+  function applyTheme(t) {
+    const isLight = t === 'light';
+    document.body.classList.toggle('light', isLight);
+    btnTheme.textContent = isLight ? '🌙' : '☀️';
+    document.getElementById('metaTheme').setAttribute('content', isLight ? '#f1f5f9' : '#0f172a');
+  }
+  applyTheme(safeGet('moje_appka_theme', 'dark'));
+  btnTheme.onclick = () => {
+    const next = document.body.classList.contains('light') ? 'dark' : 'light';
+    safeSet('moje_appka_theme', next);
+    applyTheme(next);
+  };
+
+  const holidays = {
+    "01-01":"Nový rok","01-02":"Karina","01-03":"Radmila","01-04":"Diana","01-05":"Dalimil","01-06":"Tři králové","01-07":"Vilma","01-08":"Čestmír","01-09":"Vladan","01-10":"Břetislav","01-11":"Bohdana","01-12":"Pravoslav","01-13":"Edita","01-14":"Radovan","01-15":"Alice","01-16":"Ctirad","01-17":"Drahoslav","01-18":"Vladislav","01-19":"Doubravka","01-20":"Ilona","01-21":"Běla","01-22":"Slavomír","01-23":"Zdeněk","01-24":"Milena","01-25":"Miloš","01-26":"Zora","01-27":"Ingrid","01-28":"Otýlie","01-29":"Zdislava","01-30":"Robin","01-31":"Marika",
+    "02-01":"Hynek","02-02":"Nela","02-03":"Blažej","02-04":"Jarmila","02-05":"Dobromila","02-06":"Vanda","02-07":"Veronika","02-08":"Milada","02-09":"Apolena","02-10":"Mojmír","02-11":"Božena","02-12":"Slavěna","02-13":"Věnceslav","02-14":"Valentýn","02-15":"Jiřina","02-16":"Ljuba","02-17":"Miloslava","02-18":"Gizela","02-19":"Patrik","02-20":"Oldřich","02-21":"Lenka","02-22":"Petr","02-23":"Svatopluk","02-24":"Matěj","02-25":"Liliana","02-26":"Dorota","02-27":"Alexandr","02-28":"Lumír","02-29":"Horymír",
+    "03-01":"Bedřich","03-02":"Anežka","03-03":"Kamil","03-04":"Stela","03-05":"Kazimír","03-06":"Miroslav","03-07":"Tomáš","03-08":"Gabriela","03-09":"Františka","03-10":"Viktorie","03-11":"Anděla","03-12":"Řehoř","03-13":"Růžena","03-14":"Rút / Matylda","03-15":"Ida","03-16":"Elena / Herbert","03-17":"Vlastimil","03-18":"Eduard","03-19":"Josef","03-20":"Světlana","03-21":"Radek","03-22":"Leona","03-23":"Ivona","03-24":"Gabriel","03-25":"Marián","03-26":"Emanuel","03-27":"Dita","03-28":"Soňa","03-29":"Taťána","03-30":"Arnošt","03-31":"Kvido",
+    "04-01":"Hugo","04-02":"Erika","04-03":"Richard","04-04":"Ivana","04-05":"Miroslava","04-06":"Vendula","04-07":"Heřman / Hermína","04-08":"Ema","04-09":"Dušan","04-10":"Darja","04-11":"Izabela","04-12":"Julius","04-13":"Aleš","04-14":"Vincenc","04-15":"Anastázie","04-16":"Irena","04-17":"Rudolf","04-18":"Valérie","04-19":"Rostislav","04-20":"Marcela","04-21":"Alexandra","04-22":"Evženie","04-23":"Vojtěch","04-24":"Jiří","04-25":"Marek","04-26":"Oto","04-27":"Jaroslav","04-28":"Vlastislav","04-29":"Robert","04-30":"Blahoslav",
+    "05-01":"Svátek práce","05-02":"Zikmund","05-03":"Alexej","05-04":"Květoslav","05-05":"Klaudie","05-06":"Radoslav","05-07":"Stanislav","05-08":"Den vítězství","05-09":"Ctibor","05-10":"Blažena","05-11":"Svatava","05-12":"Pankrác","05-13":"Servác","05-14":"Bonifác","05-15":"Žofie","05-16":"Přemysl","05-17":"Aneta","05-18":"Nataša","05-19":"Ivo","05-20":"Zbyšek","05-21":"Monika","05-22":"Emil","05-23":"Vladimír","05-24":"Jana","05-25":"Viola","05-26":"Filip","05-27":"Valdemar","05-28":"Vilém","05-29":"Maxmilián","05-30":"Ferdinand","05-31":"Kamila",
+    "06-01":"Laura","06-02":"Jarmil","06-03":"Tamara","06-04":"Dalibor","06-05":"Dobroslav","06-06":"Norbert","06-07":"Iveta / Slavoj","06-08":"Medard","06-09":"Stanislava","06-10":"Gita","06-11":"Bruno","06-12":"Antonie","06-13":"Antonín","06-14":"Roland","06-15":"Vít","06-16":"Zbyněk","06-17":"Adolf","06-18":"Milan","06-19":"Leoš","06-20":"Květa","06-21":"Alois","06-22":"Pavla","06-23":"Zdeňka","06-24":"Jan","06-25":"Ivan","06-26":"Adriana","06-27":"Ladislav","06-28":"Lubomír","06-29":"Petr a Pavel","06-30":"Šárka",
+    "07-01":"Jaroslava","07-02":"Patricie","07-03":"Radomír","07-04":"Prokop","07-05":"Cyril a Metoděj","07-06":"Jan Hus","07-07":"Bohuslava","07-08":"Nora","07-09":"Drahoslava","07-10":"Libuše / Amálie","07-11":"Olga","07-12":"Bořek","07-13":"Markéta","07-14":"Karolína","07-15":"Jindřich","07-16":"Luboš","07-17":"Martina","07-18":"Drahomíra","07-19":"Čeněk","07-20":"Ilja","07-21":"Vítězslav","07-22":"Magdaléna","07-23":"Libor","07-24":"Kristýna","07-25":"Jakub","07-26":"Anna","07-27":"Věroslav","07-28":"Viktor","07-29":"Marta","07-30":"Bořivoj","07-31":"Ignác",
+    "08-01":"Oskar","08-02":"Gustav","08-03":"Miluše","08-04":"Dominik","08-05":"Kristián","08-06":"Oldřiška","08-07":"Lada","08-08":"Soběslav","08-09":"Roman","08-10":"Vavřinec","08-11":"Zuzana","08-12":"Klára","08-13":"Alena","08-14":"Alan","08-15":"Hana","08-16":"Jáchym","08-17":"Petra","08-18":"Helena","08-19":"Ludvík","08-20":"Bernard","08-21":"Johana","08-22":"Bohuslav","08-23":"Sandra","08-24":"Bartoloměj","08-25":"Radim","08-26":"Luděk","08-27":"Otakar","08-28":"Augustýn","08-29":"Evelína","08-30":"Vladěna","08-31":"Pavlína",
+    "09-01":"Linda / Samuel","09-02":"Adéla","09-03":"Bronislav","09-04":"Jindřiška","09-05":"Boris","09-06":"Boleslav","09-07":"Regína","09-08":"Mariana","09-09":"Daniela","09-10":"Irma","09-11":"Denisa","09-12":"Marie","09-13":"Lubor","09-14":"Radka","09-15":"Jolana","09-16":"Ludmila","09-17":"Naděžda","09-18":"Kryštof","09-19":"Zita","09-20":"Oleg","09-21":"Matouš","09-22":"Darina","09-23":"Berta","09-24":"Jaromír","09-25":"Zlata","09-26":"Andrea","09-27":"Jonáš","09-28":"Václav","09-29":"Michal","09-30":"Jeroným",
+    "10-01":"Igor","10-02":"Olivie / Oliver","10-03":"Bohumil","10-04":"František","10-05":"Eliška","10-06":"Hanuš","10-07":"Justýna","10-08":"Věra","10-09":"Štefan / Sára","10-10":"Marina","10-11":"Andrej","10-12":"Marcel","10-13":"Renáta","10-14":"Agáta","10-15":"Tereza","10-16":"Havel","10-17":"Hedvika","10-18":"Lukáš","10-19":"Michaela","10-20":"Vendelín","10-21":"Brigita","10-22":"Sabina","10-23":"Teodor","10-24":"Nina","10-25":"Beáta","10-26":"Erik","10-27":"Šarlota / Zoe","10-28":"Vznik ČSR","10-29":"Silvie","10-30":"Tadeáš","10-31":"Štěpánka",
+    "11-01":"Felix","11-02":"Památka zesnulých","11-03":"Hubert","11-04":"Karel","11-05":"Miriam","11-06":"Liběna","11-07":"Saskie","11-08":"Bohumír","11-09":"Bohdan","11-10":"Evžen","11-11":"Martin","11-12":"Benedikt","11-13":"Tibor","11-14":"Sáva","11-15":"Leopold","11-16":"Otmar","11-17":"Mahulena","11-18":"Romana","11-19":"Alžběta","11-20":"Nikola","11-21":"Albert","11-22":"Cecílie","11-23":"Klement","11-24":"Emílie","11-25":"Kateřina","11-26":"Artur","11-27":"Xenie","11-28":"René","11-29":"Zina","11-30":"Ondřej",
+    "12-01":"Iva","12-02":"Blanka","12-03":"Svatoslav","12-04":"Barbora","12-05":"Jitka","12-06":"Mikuláš","12-07":"Benjamín","12-08":"Květoslava","12-09":"Vratislav","12-10":"Julie","12-11":"Dana","12-12":"Simona","12-13":"Lucie","12-14":"Lýdie","12-15":"Radana / Radan","12-16":"Albína","12-17":"Daniel","12-18":"Miloslav","12-19":"Ester","12-20":"Dagmar","12-21":"Natálie","12-22":"Šimon","12-23":"Vlasta","12-24":"Adam a Eva","12-25":"1. svátek vánoční","12-26":"Štěpán","12-27":"Žaneta","12-28":"Bohumila","12-29":"Judita","12-30":"David","12-31":"Silvestr"
+  };
+
+  function fmtKey(d) {
+    return String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function updateClockAndHolidays() {
+    const now = new Date();
+    const clk = document.getElementById('clk');
+    if (clk) clk.textContent = now.toTimeString().slice(0, 8);
+    const hDate = document.getElementById('hDate');
+    if (hDate) hDate.textContent = now.toLocaleDateString('cs-CZ', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    const tmr = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const hToday = document.getElementById('hToday');
+    const hTmr = document.getElementById('hTmr');
+    if (hToday) hToday.textContent = 'Dnes má svátek: ' + (holidays[fmtKey(now)] || '—');
+    if (hTmr) hTmr.textContent = 'Zítra má svátek: ' + (holidays[fmtKey(tmr)] || '—');
+    checkAlarms(now);
+  }
+  updateClockAndHolidays();
+  setInterval(updateClockAndHolidays, 1000);
+
+  function go(view) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    const target = document.getElementById('view-' + view);
+    if (target) target.classList.add('active');
+    document.querySelectorAll('nav.bottom button').forEach(b => {
+      b.classList.toggle('active', b.dataset.nav === view);
+    });
+    if (view === 'holidays') renderHolidays();
+    if (view === 'birthdays') renderBdays();
+    if (view === 'alarm') renderAlarms();
+    if (view === 'radio') renderRadioFavorites();
+    window.scrollTo(0, 0);
+  }
+
+  const defaultTiles = [
+    { id:'alarm', ico:'⏰', title:'Budík', sub:'Správa budíků' },
+    { id:'timer', ico:'⏳', title:'Minutka', sub:'Připravena' },
+    { id:'radio', ico:'📻', title:'Rádio & Hudba', sub:'Stream + YT audio' },
+    { id:'translator', ico:'🌐', title:'Překladač', sub:'CZ ⇄ EN' },
+    { id:'birthdays', ico:'🎂', title:'Narozeniny', sub:'A události' },
+    { id:'holidays', ico:'📅', title:'Svátky', sub:'Celý rok' },
+    { id:'photo', ico:'🖼️', title:'Fotoeditor', sub:'Úprava fotek' },
+    { id:'games', ico:'🎮', title:'Hry', sub:'Piškvorky & Šachy' },
+    { id:'www', ico:'🌍', title:'WWW', sub:'Rozcestník' }
+  ];
+  let tileOrder = safeGet('moje_appka_tile_order', defaultTiles.map(t => t.id));
+  if (!Array.isArray(tileOrder) || tileOrder.length !== defaultTiles.length) {
+    tileOrder = defaultTiles.map(t => t.id);
+  }
+  let editingOrder = false;
+
+  function renderTiles() {
+    const grid = document.getElementById('homeGrid');
+    grid.innerHTML = '';
+    tileOrder.forEach((id, idx) => {
+      const t = defaultTiles.find(x => x.id === id);
+      if (!t) return;
+      const el = document.createElement('div');
+      el.className = 'tile' + (editingOrder ? ' editing' : '');
+      el.onclick = () => { if (!editingOrder) go(t.id); };
+      el.innerHTML = `
+        <div class="ico">${t.ico}</div>
+        <strong>${t.title}</strong>
+        <div class="muted" id="tileSub-${t.id}">${t.sub}</div>
+        <div class="tile-ctrl">
+          <button onclick="event.stopPropagation();moveTile(${idx}, -1)">◀</button>
+          <button onclick="event.stopPropagation();moveTile(${idx}, 1)">▶</button>
+        </div>`;
+      grid.appendChild(el);
+    });
+    updateDynamicTileSubs();
+  }
+  function moveTile(idx, dir) {
+    const n = idx + dir;
+    if (n < 0 || n >= tileOrder.length) return;
+    [tileOrder[idx], tileOrder[n]] = [tileOrder[n], tileOrder[idx]];
+    safeSet('moje_appka_tile_order', tileOrder);
+    renderTiles();
+  }
+  const btnReorder = document.getElementById('btnReorder');
+  const btnResetOrder = document.getElementById('btnResetOrder');
+  btnReorder.onclick = () => {
+    editingOrder = !editingOrder;
+    btnReorder.textContent = editingOrder ? '✓' : '⋮';
+    btnReorder.title = editingOrder ? 'Hotovo' : 'Uspořádat dlaždice';
+    btnReorder.setAttribute('aria-label', editingOrder ? 'Hotovo' : 'Uspořádat dlaždice');
+    btnResetOrder.style.display = editingOrder ? 'inline-block' : 'none';
+    renderTiles();
+  };
+  btnResetOrder.onclick = () => {
+    tileOrder = defaultTiles.map(t => t.id);
+    safeSet('moje_appka_tile_order', tileOrder);
+    renderTiles();
+  };
+  renderTiles();
+
+  const WEATHER_REFRESH_MS = 15 * 60 * 1000;
+  function weatherIcon(code) {
+    if (code === 0) return '☀️';
+    if (code <= 2) return '⛅';
+    if (code === 3) return '☁️';
+    if (code <= 48) return '🌫️';
+    if (code <= 67) return '🌧️';
+    if (code <= 77) return '❄️';
+    if (code >= 95) return '⛈️';
+    return '🌦️';
+  }
+  function applyWeatherUI(data, ts) {
+    if (!data || !data.current) return;
+    const c = data.current;
+    document.getElementById('wTemp').textContent = `${Math.round(c.temperature_2m)} °C`;
+    document.getElementById('wFeel').textContent = `Pocitově: ${Math.round(c.apparent_temperature)} °C`;
+    document.getElementById('wWind').textContent = `Vítr: ${Math.round(c.wind_speed_10m)} km/h`;
+    document.getElementById('wHum').textContent = `Vlhkost: ${c.relative_humidity_2m} %`;
+    const codes = {0:'Jasno',1:'Skoro jasno',2:'Polojasno',3:'Zataženo',45:'Mlha',51:'Mrholení',61:'Déšť',71:'Sněžení',80:'Přeháňky',95:'Bouřka'};
+    document.getElementById('wDesc').textContent = codes[c.weather_code] || 'Oblačno';
+    if (ts) {
+      const d = new Date(ts);
+      document.getElementById('wUpdated').textContent = 'Aktualizováno: ' + d.toTimeString().slice(0, 5);
+    }
+    document.getElementById('wDetailNow').innerHTML = `
+      <div style="font-size:2rem;font-weight:700;">${weatherIcon(c.weather_code)} ${Math.round(c.temperature_2m)} °C</div>
+      <div>${codes[c.weather_code] || 'Oblačno'}</div>
+      <div class="muted" style="margin-top:6px;">Pocitově: ${Math.round(c.apparent_temperature)} °C • Vítr: ${Math.round(c.wind_speed_10m)} km/h • Vlhkost: ${c.relative_humidity_2m} %</div>`;
+    if (data.hourly && Array.isArray(data.hourly.time)) {
+      const nowIso = new Date().toISOString().slice(0, 13);
+      let startIdx = data.hourly.time.findIndex(t => t.slice(0, 13) >= nowIso);
+      if (startIdx < 0) startIdx = 0;
+      const sliceTimes = data.hourly.time.slice(startIdx, startIdx + 24);
+      document.getElementById('wHourlyList').innerHTML = sliceTimes.map((t, i) => {
+        const idx = startIdx + i;
+        const temp = Math.round(data.hourly.temperature_2m[idx]);
+        const code = data.hourly.weather_code ? data.hourly.weather_code[idx] : 3;
+        return `<div class="hour-pill">
+          <div class="muted">${t.slice(11, 16)}</div>
+          <div style="font-size:1.1rem;margin:2px 0;">${weatherIcon(code)}</div>
+          <strong>${temp} °C</strong>
+        </div>`;
+      }).join('');
+    }
+    if (data.daily && data.daily.time) {
+      document.getElementById('wDailyList').innerHTML = data.daily.time.slice(0, 5).map((t, i) =>
+        `<div class="between" style="padding:4px 0;border-bottom:1px solid var(--bd);">
+          <span>${new Date(t).toLocaleDateString('cs-CZ',{weekday:'short',day:'numeric',month:'numeric'})}</span>
+          <span>${Math.round(data.daily.temperature_2m_min[i])}° / <strong>${Math.round(data.daily.temperature_2m_max[i])}°</strong></span>
+        </div>`).join('');
+    }
+  }
+  async function loadWeather(force = false) {
+    const cached = safeGet('moje_appka_weather', null);
+    const ts = safeGet('moje_appka_weather_ts', 0);
+    if (cached) applyWeatherUI(cached, ts);
+    if (!force && Date.now() - ts < WEATHER_REFRESH_MS) return;
+    try {
+      const url = 'https://api.open-meteo.com/v1/forecast?latitude=49.087&longitude=16.693&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=Europe/Prague';
+      const res = await fetch(url);
+      const data = await res.json();
+      const now = Date.now();
+      safeSet('moje_appka_weather', data);
+      safeSet('moje_appka_weather_ts', now);
+      applyWeatherUI(data, now);
+    } catch {}
+  }
+  loadWeather();
+  setInterval(() => { if (document.visibilityState === 'visible') loadWeather(); }, WEATHER_REFRESH_MS);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadWeather(); });
+
+  let holMonth = new Date().getMonth();
+  function shiftHolMonth(d) {
+    holMonth = (holMonth + d + 12) % 12;
+    renderHolidays();
+  }
+  document.getElementById('holSearch').oninput = renderHolidays;
+  function renderHolidays() {
+    const q = document.getElementById('holSearch').value.trim().toLowerCase();
+    const months = ['Leden','Únor','Březen','Duben','Květen','Červen','Červenec','Srpen','Září','Říjen','Listopad','Prosinec'];
+    document.getElementById('holMonthLabel').textContent = q ? 'Výsledky hledání' : months[holMonth];
+    const nowKey = fmtKey(new Date());
+    const tmr = new Date(); tmr.setDate(tmr.getDate() + 1);
+    const tmrKey = fmtKey(tmr);
+    const list = Object.entries(holidays).filter(([k, name]) => {
+      if (q) return name.toLowerCase().includes(q) || k.includes(q);
+      return Number(k.slice(0, 2)) - 1 === holMonth;
+    });
+    document.getElementById('holList').innerHTML = list.map(([k, name]) => {
+      const [m, d] = k.split('-');
+      const badge = k === nowKey ? ' <strong style="color:var(--ok)">(Dnes)</strong>' : k === tmrKey ? ' <strong style="color:var(--ac)">(Zítra)</strong>' : '';
+      return `<div class="between" style="padding:6px 0;border-bottom:1px solid var(--bd);"><span>${Number(d)}. ${Number(m)}.</span><span>${name}${badge}</span></div>`;
+    }).join('') || '<div class="muted">Nic nenalezeno.</div>';
+  }
+
+  function playBeep() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = 880;
+      osc.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.5);
+    } catch {}
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+  }
+  function showAlert(title) {
+    document.getElementById('alertTitle').textContent = title;
+    document.getElementById('alertOverlay').style.display = 'flex';
+    playBeep();
+  }
+  function dismissAlert() { document.getElementById('alertOverlay').style.display = 'none'; }
+
+  let timerRem = 300, timerInt = null;
+  function fmtTimer(s) {
+    const m = Math.floor(s / 60), sec = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  function updateTimerUI() {
+    document.getElementById('timerDisplay').textContent = fmtTimer(timerRem);
+    const sub = document.getElementById('tileSub-timer');
+    if (sub) sub.textContent = timerInt ? fmtTimer(timerRem) : 'Připravena';
+  }
+  function setTimerPreset(s) {
+    clearInterval(timerInt); timerInt = null;
+    timerRem = s;
+    document.getElementById('btnTimerToggle').textContent = '▶ Start';
+    updateTimerUI();
+  }
+  function applyCustomTimer() {
+    const m = Math.max(0, Number(document.getElementById('tMin').value || 0));
+    const s = Math.max(0, Number(document.getElementById('tSec').value || 0));
+    setTimerPreset(m * 60 + s);
+  }
+  function toggleTimer() {
+    if (timerInt) {
+      clearInterval(timerInt); timerInt = null;
+      document.getElementById('btnTimerToggle').textContent = '▶ Start';
+    } else if (timerRem > 0) {
+      document.getElementById('btnTimerToggle').textContent = '⏸ Pauza';
+      timerInt = setInterval(() => {
+        timerRem--;
+        if (timerRem <= 0) {
+          timerRem = 0; clearInterval(timerInt); timerInt = null;
+          document.getElementById('btnTimerToggle').textContent = '▶ Start';
+          showAlert('⏳ Minutka vypršela!');
+        }
+        updateTimerUI();
+      }, 1000);
+    }
+    updateTimerUI();
+  }
+  function resetTimer() { setTimerPreset(300); }
+  function snoozeTimer() { dismissAlert(); setTimerPreset(60); toggleTimer(); }
+
+  let alarms = safeGet('moje_appka_alarms', []);
+  let lastAlarmMinute = '';
+  function addAlarm() {
+    const time = document.getElementById('alarmTime').value;
+    if (!time) return;
+    alarms.push({ time, label: document.getElementById('alarmLabel').value.trim() || 'Budík', on: true });
+    safeSet('moje_appka_alarms', alarms);
+    renderAlarms();
+  }
+  function renderAlarms() {
+    document.getElementById('alarmList').innerHTML = alarms.map((a, i) => `
+      <div class="between" style="padding:6px 0;border-bottom:1px solid var(--bd);">
+        <div><strong>${a.time}</strong> <span class="muted">${a.label}</span></div>
+        <div class="row">
+          <button class="btn" onclick="alarms[${i}].on=!alarms[${i}].on;safeSet('moje_appka_alarms',alarms);renderAlarms();">${a.on?'Zap':'Vyp'}</button>
+          <button class="btn btn-er" onclick="alarms.splice(${i},1);safeSet('moje_appka_alarms',alarms);renderAlarms();">×</button>
+        </div>
+      </div>`).join('') || '<div class="muted">Žádné budíky.</div>';
+  }
+  function checkAlarms(now) {
+    const hm = now.toTimeString().slice(0, 5);
+    if (hm === lastAlarmMinute) return;
+    const hit = alarms.find(a => a.on && a.time === hm);
+    if (hit) { lastAlarmMinute = hm; showAlert('⏰ ' + hit.label + ' (' + hit.time + ')'); }
+  }
+
+  const rAudio = document.getElementById('radioAudio');
+  let sleepInt = null, sleepEnd = 0;
+  let radioFavorites = safeGet('moje_appka_radio_favs', []);
+  let lastRadioSearch = [];
+  const RADIO_MIRRORS = [
+    'https://de1.api.radio-browser.info',
+    'https://fi1.api.radio-browser.info',
+    'https://nl1.api.radio-browser.info',
+    'https://at1.api.radio-browser.info'
+  ];
+
+  function playStationStream(url, name) {
+    if (!url) return;
+    stopNoise();
+    rAudio.src = url;
+    rAudio.play().catch(() => {});
+    document.getElementById('radioNowPlaying').textContent = 'Přehrává: ' + (name || url);
+  }
+  function playRadio() {
+    const sel = document.getElementById('radioSelect');
+    const name = sel.options[sel.selectedIndex]?.text || 'Rádio';
+    playStationStream(sel.value, name);
+  }
+  function stopRadio() {
+    rAudio.pause();
+    rAudio.src = '';
+    document.getElementById('radioNowPlaying').textContent = 'Přehrává: —';
+  }
+  function setSleepTimer(min) {
+    clearInterval(sleepInt);
+    if (!min) { document.getElementById('sleepStatus').textContent = ''; return; }
+    sleepEnd = Date.now() + min * 60000;
+    sleepInt = setInterval(() => {
+      const rem = Math.max(0, Math.round((sleepEnd - Date.now()) / 1000));
+      if (rem <= 0) { clearInterval(sleepInt); stopRadio(); stopYT(); document.getElementById('sleepStatus').textContent = 'Vypnuto'; return; }
+      document.getElementById('sleepStatus').textContent = fmtTimer(rem);
+    }, 1000);
+  }
+
+  function escapeAttr(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;');
+  }
+  function toggleRadioFavorite(station) {
+    const idx = radioFavorites.findIndex(x => x.url === station.url);
+    if (idx >= 0) radioFavorites.splice(idx, 1);
+    else radioFavorites.unshift({ name: station.name, url: station.url, country: station.country || '' });
+    safeSet('moje_appka_radio_favs', radioFavorites);
+    renderRadioFavorites();
+    renderRadioSearchResults(lastRadioSearch);
+  }
+  function renderRadioFavorites() {
+    const box = document.getElementById('radioFavorites');
+    if (!box) return;
+    if (!radioFavorites.length) {
+      box.innerHTML = '<span class="muted">Zatím žádné uložené stanice.</span>';
+      return;
+    }
+    box.innerHTML = radioFavorites.map((st, i) => `
+      <div class="station-row">
+        <div>
+          <strong>${escapeAttr(st.name)}</strong>
+          <div class="muted">${escapeAttr(st.country || 'Stream')}</div>
+        </div>
+        <div class="row">
+          <button class="btn btn-ok" onclick="playStationStream('${escapeAttr(st.url)}','${escapeAttr(st.name)}')">▶</button>
+          <button class="btn btn-er" onclick="radioFavorites.splice(${i},1);safeSet('moje_appka_radio_favs',radioFavorites);renderRadioFavorites();">×</button>
+        </div>
+      </div>`).join('');
+  }
+  function renderRadioSearchResults(stations) {
+    const box = document.getElementById('radioSearchResults');
+    if (!box) return;
+    if (!stations.length) {
+      box.innerHTML = '';
+      return;
+    }
+    box.innerHTML = stations.map((st, i) => {
+      const isFav = radioFavorites.some(f => f.url === st.url);
+      const meta = [st.countrycode, st.codec, st.bitrate ? st.bitrate + ' kbps' : ''].filter(Boolean).join(' • ');
+      return `
+        <div class="station-row">
+          <div style="min-width:0;flex:1;">
+            <strong style="word-break:break-word;">${escapeAttr(st.name)}</strong>
+            <div class="muted">${escapeAttr(meta || 'Internetové rádio')}</div>
+          </div>
+          <div class="row">
+            <button class="btn btn-ok" onclick="playStationStream(lastRadioSearch[${i}].streamUrl, lastRadioSearch[${i}].name)">▶</button>
+            <button class="btn" onclick="toggleRadioFavorite(lastRadioSearch[${i}])" title="Oblíbené">${isFav ? '★' : '☆'}</button>
+          </div>
+        </div>`;
     }).join('');
   }
-  if(data.daily&&data.daily.time)document.getElementById('wDailyList').innerHTML=data.daily.time.slice(0,5).map((t,i)=>`<div class="between" style="padding:4px 0;border-bottom:1px solid var(--bd);"><span>${new Date(t).toLocaleDateString('cs-CZ',{weekday:'short',day:'numeric',month:'numeric'})}</span><span>${Math.round(data.daily.temperature_2m_min[i])}° / <strong>${Math.round(data.daily.temperature_2m_max[i])}°</strong></span></div>`).join('');
-};
-window.loadWeather=async function(force=false){
-  const cached=safeGet('moje_appka_weather',null),ts=safeGet('moje_appka_weather_ts',0);
-  if(cached)applyWeatherUI(cached,ts);
-  if(!force&&cached?.hourly&&Date.now()-ts<WEATHER_REFRESH_MS)return;
-  try{
-    const url='https://api.open-meteo.com/v1/forecast?latitude=49.087&longitude=16.693&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=Europe/Prague';
-    const res=await fetch(url),data=await res.json(),now=Date.now();
-    safeSet('moje_appka_weather',data);safeSet('moje_appka_weather_ts',now);applyWeatherUI(data,now);
-  }catch{}
-};
-loadWeather();
+  async function searchRadios() {
+    const q = document.getElementById('radioSearchQuery').value.trim();
+    const cc = document.getElementById('radioCountry').value.trim();
+    const status = document.getElementById('radioSearchStatus');
+    const box = document.getElementById('radioSearchResults');
+    status.textContent = 'Vyhledávám stanice…';
+    box.innerHTML = '';
 
-var photoRot=0;
-window.drawPhoto=function(){
-  if(!loadedImg)return;
-  const swap=photoRot===90||photoRot===270;
-  pCanvas.width=swap?loadedImg.height:loadedImg.width;
-  pCanvas.height=swap?loadedImg.width:loadedImg.height;
-  const b=document.getElementById('fBright').value,c=document.getElementById('fContrast').value,s=document.getElementById('fSat').value,g=document.getElementById('fGray').checked?100:0;
-  pCtx.save();pCtx.filter=`brightness(${b}%) contrast(${c}%) saturate(${s}%) grayscale(${g}%)`;
-  pCtx.translate(pCanvas.width/2,pCanvas.height/2);pCtx.rotate(photoRot*Math.PI/180);
-  pCtx.drawImage(loadedImg,-loadedImg.width/2,-loadedImg.height/2);pCtx.restore();
-};
-['fBright','fContrast','fSat','fGray'].forEach(id=>document.getElementById(id).oninput=drawPhoto);
-window.rotatePhoto=function(){if(!loadedImg)return;photoRot=(photoRot+90)%360;drawPhoto()};
-window.resetPhoto=function(){
-  document.getElementById('fBright').value=100;document.getElementById('fContrast').value=100;
-  document.getElementById('fSat').value=100;document.getElementById('fGray').checked=false;
-  photoRot=0;drawPhoto();
-};
+    const params = new URLSearchParams({
+      limit: '20',
+      order: 'votes',
+      reverse: 'true',
+      hidebroken: 'true'
+    });
+    if (q) params.set('name', q);
+    if (cc) params.set('countrycode', cc);
 
-const G_SIZE=10;
-var gOver=false;
-function checkGomokuWin(mark){
-  const dirs=[[1,0],[0,1],[1,1],[1,-1]];
-  for(let r=0;r<G_SIZE;r++)for(let c=0;c<G_SIZE;c++){
-    if(gGrid[r*G_SIZE+c]!==mark)continue;
-    for(const [dr,dc] of dirs){
-      let cnt=1;
-      for(let k=1;k<5;k++){
-        const nr=r+dr*k,nc=c+dc*k;
-        if(nr<0||nr>=G_SIZE||nc<0||nc>=G_SIZE||gGrid[nr*G_SIZE+nc]!==mark)break;
-        cnt++;
+    let data = null;
+    for (const base of RADIO_MIRRORS) {
+      try {
+        const res = await fetch(`${base}/json/stations/search?${params.toString()}`);
+        if (!res.ok) continue;
+        const json = await res.json();
+        if (Array.isArray(json)) { data = json; break; }
+      } catch {}
+    }
+
+    if (!data) {
+      status.textContent = 'Nepodařilo se načíst seznam rádií (zkus znovu nebo použij předvolby).';
+      return;
+    }
+
+    lastRadioSearch = data
+      .filter(s => s && (s.url_resolved || s.url))
+      .map(s => ({
+        name: (s.name || 'Stanice').trim(),
+        url: s.url_resolved || s.url,
+        streamUrl: s.url_resolved || s.url,
+        countrycode: s.countrycode || '',
+        codec: s.codec || '',
+        bitrate: s.bitrate || 0
+      }));
+
+    if (!lastRadioSearch.length) {
+      status.textContent = 'Žádné stanice neodpovídají zadání.';
+      return;
+    }
+    status.textContent = `Nalezeno ${lastRadioSearch.length} stanic:`;
+    renderRadioSearchResults(lastRadioSearch);
+  }
+
+  function extractYTId(str) {
+    const m = str.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(str) ? str : null);
+  }
+  async function searchYT() {
+    const q = document.getElementById('ytQuery').value.trim();
+    if (!q) return;
+    const direct = extractYTId(q);
+    if (direct) { playYT(direct, 'YouTube skladba', `https://i.ytimg.com/vi/${direct}/hqdefault.jpg`); return; }
+    const box = document.getElementById('ytResults');
+    box.innerHTML = '<div class="muted">Vyhledávám…</div>';
+    try {
+      const r = await fetch(`https://pipedapi.kavin.rocks/search?q=${encodeURIComponent(q)}&filter=music_songs`);
+      const d = await r.json();
+      const items = (d.items || []).slice(0, 6);
+      box.innerHTML = items.map(it => {
+        const id = (it.url || '').split('v=')[1];
+        if (!id) return '';
+        return `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--bd);cursor:pointer;" onclick="playYT('${id}','${(it.title||'').replace(/'/g,'')}','${it.thumbnail||''}')">
+          <img src="${it.thumbnail||''}" style="width:52px;height:40px;object-fit:cover;border-radius:4px;" />
+          <div style="flex:1;font-size:0.85rem;">${it.title}</div>
+        </div>`;
+      }).join('') || '<div class="muted">Nic nenalezeno — zkus vložit přímý odkaz z YouTube.</div>';
+    } catch {
+      box.innerHTML = `<div class="muted">API nedostupné. Zkus vložit přímý odkaz z YouTube nebo <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" style="color:var(--ac)">otevři hledání</a>.</div>`;
+    }
+  }
+  function playYT(id, title, thumb) {
+    document.getElementById('ytNow').style.display = 'block';
+    document.getElementById('ytTitle').textContent = title;
+    document.getElementById('ytThumb').src = thumb || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+    document.getElementById('ytHidden').innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" allow="autoplay"></iframe>`;
+  }
+  function stopYT() {
+    document.getElementById('ytNow').style.display = 'none';
+    document.getElementById('ytHidden').innerHTML = '';
+  }
+
+  let noiseCtx = null;
+  function stopNoise() { if (noiseCtx) { noiseCtx.close().catch(()=>{}); noiseCtx = null; } }
+  function toggleNoise(type) {
+    stopNoise();
+    noiseCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const buf = noiseCtx.createBuffer(1, noiseCtx.sampleRate * 2, noiseCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    const src = noiseCtx.createBufferSource();
+    src.buffer = buf; src.loop = true;
+    const flt = noiseCtx.createBiquadFilter();
+    flt.type = 'lowpass';
+    flt.frequency.value = type === 'rain' ? 900 : 350;
+    const gain = noiseCtx.createGain();
+    gain.gain.value = 0.12;
+    src.connect(flt); flt.connect(gain); gain.connect(noiseCtx.destination);
+    src.start();
+  }
+
+  let bdays = safeGet('moje_appka_bdays', []);
+  function daysUntil(dateStr) {
+    const [, m, d] = dateStr.split('-').map(Number);
+    const now = new Date(); now.setHours(0,0,0,0);
+    let next = new Date(now.getFullYear(), m - 1, d);
+    if (next < now) next = new Date(now.getFullYear() + 1, m - 1, d);
+    return Math.round((next - now) / 86400000);
+  }
+  function addBday() {
+    const name = document.getElementById('bName').value.trim();
+    const date = document.getElementById('bDate').value;
+    if (!name || !date) return;
+    bdays.push({ name, date, type: document.getElementById('bType').value, note: document.getElementById('bNote').value.trim() });
+    safeSet('moje_appka_bdays', bdays);
+    document.getElementById('bName').value = '';
+    renderBdays(); updateDynamicTileSubs();
+  }
+  function exportICS(i) {
+    const b = bdays[i];
+    const dt = b.date.replace(/-/g, '');
+    const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:${b.name}\nDTSTART;VALUE=DATE:${dt}\n${b.type==='bday'?'RRULE:FREQ=YEARLY\n':''}DESCRIPTION:${b.note||''}\nEND:VEVENT\nEND:VCALENDAR`;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    a.download = `${b.name}.ics`; a.click();
+  }
+  function importContactsFile(e) {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const txt = String(reader.result);
+      if (file.name.endsWith('.vcf')) {
+        txt.split('BEGIN:VCARD').forEach(card => {
+          const fn = (card.match(/FN:(.+)/) || [])[1];
+          const bd = (card.match(/BDAY[^:]*:(\d{4}-?\d{2}-?\d{2})/) || [])[1];
+          if (fn && bd) {
+            const norm = bd.includes('-') ? bd : `${bd.slice(0,4)}-${bd.slice(4,6)}-${bd.slice(6,8)}`;
+            bdays.push({ name: fn.trim(), date: norm, type: 'bday', note: '' });
+          }
+        });
+      } else {
+        txt.split('BEGIN:VEVENT').forEach(ev => {
+          const sm = (ev.match(/SUMMARY:(.+)/) || [])[1];
+          const dt = (ev.match(/DTSTART[^:]*:(\d{8})/) || [])[1];
+          if (sm && dt) bdays.push({ name: sm.trim(), date: `${dt.slice(0,4)}-${dt.slice(4,6)}-${dt.slice(6,8)}`, type: 'event', note: '' });
+        });
       }
-      if(cnt>=5)return true;
-    }
-  }
-  return false;
-}
-function lineScore(idx,mark){
-  const r=Math.floor(idx/G_SIZE),c=idx%G_SIZE,dirs=[[1,0],[0,1],[1,1],[1,-1]];
-  let score=0;
-  for(const [dr,dc] of dirs){
-    let count=1,openEnds=0;
-    for(const sign of [-1,1])for(let k=1;k<5;k++){
-      const nr=r+dr*k*sign,nc=c+dc*k*sign;
-      if(nr<0||nr>=G_SIZE||nc<0||nc>=G_SIZE)break;
-      const v=gGrid[nr*G_SIZE+nc];
-      if(v===mark)count++;
-      else{if(v==='')openEnds++;break;}
-    }
-    if(count>=5)score+=100000;
-    else if(count===4)score+=openEnds?12000:2500;
-    else if(count===3)score+=openEnds===2?1600:openEnds===1?450:60;
-    else if(count===2)score+=openEnds===2?180:40;
-  }
-  return score;
-}
-function bestGomokuMove(){
-  const empty=gGrid.map((v,i)=>v===''?i:-1).filter(i=>i>=0);
-  if(!empty.length)return-1;
-  if(empty.length===G_SIZE*G_SIZE)return 44;
-  let bestIdx=empty[0],bestVal=-1;
-  for(const idx of empty){
-    const atk=lineScore(idx,'O'),def=lineScore(idx,'X');
-    const centerBonus=10-(Math.abs(Math.floor(idx/G_SIZE)-4.5)+Math.abs(idx%G_SIZE-4.5));
-    const total=atk*1.15+def*1.05+centerBonus;
-    if(total>bestVal){bestVal=total;bestIdx=idx;}
-  }
-  return bestIdx;
-}
-window.initGomoku=function(){
-  gGrid=Array(G_SIZE*G_SIZE).fill('');gOver=false;
-  document.getElementById('gStatus').textContent='Na tahu: ❌ Ty';
-  const board=document.getElementById('gBoard');board.innerHTML='';
-  for(let i=0;i<G_SIZE*G_SIZE;i++){const cell=document.createElement('div');cell.className='g-cell';cell.onclick=()=>playGomoku(i);board.appendChild(cell);}
-  renderGomoku();
-};
-window.playGomoku=function(i){
-  if(gOver||gGrid[i])return;
-  gGrid[i]='X';renderGomoku();
-  if(checkGomokuWin('X')){gOver=true;document.getElementById('gStatus').textContent='Vyhrál jsi! ❌';return;}
-  const ai=bestGomokuMove();
-  if(ai>=0){gGrid[ai]='O';renderGomoku();if(checkGomokuWin('O')){gOver=true;document.getElementById('gStatus').textContent='Vyhrála AI! ⭕';return;}}
-  document.getElementById('gStatus').textContent='Na tahu: ❌ Ty';
-};
-window.renderGomoku=function(){
-  const cells=document.getElementById('gBoard').children;
-  for(let i=0;i<G_SIZE*G_SIZE;i++)cells[i].textContent=gGrid[i]==='X'?'❌':gGrid[i]==='O'?'⭕':'';
-};
-initGomoku();
-
-var cTurn='w',cHints=[],cOver=false;
-const whitePieces=new Set(['♙','♖','♘','♗','♕','♔']),blackPieces=new Set(['♟','♜','♞','♝','♛','♚']);
-const pieceValue={'♙':1,'♟':1,'♘':3,'♞':3,'♗':3,'♝':3,'♖':5,'♜':5,'♕':9,'♛':9,'♔':0,'♚':0};
-function pieceColor(p){return whitePieces.has(p)?'w':blackPieces.has(p)?'b':null}
-function inBounds(r,c){return r>=0&&r<8&&c>=0&&c<8}
-function getPseudoMoves(board,r,c){
-  const p=board[r][c],col=pieceColor(p);if(!col)return[];
-  const moves=[],addRay=dirs=>{for(const [dr,dc] of dirs){let nr=r+dr,nc=c+dc;while(inBounds(nr,nc)){const target=board[nr][nc];if(!target)moves.push([nr,nc]);else{if(pieceColor(target)!==col)moves.push([nr,nc]);break;}nr+=dr;nc+=dc;}}};
-  if(p==='♙'||p==='♟'){
-    const dir=p==='♙'?-1:1,startRow=p==='♙'?6:1;
-    if(inBounds(r+dir,c)&&!board[r+dir][c]){moves.push([r+dir,c]);if(r===startRow&&!board[r+dir*2][c])moves.push([r+dir*2,c]);}
-    for(const dc of [-1,1]){const nr=r+dir,nc=c+dc;if(inBounds(nr,nc)&&board[nr][nc]&&pieceColor(board[nr][nc])!==col)moves.push([nr,nc]);}
-  }else if(p==='♖'||p==='♜')addRay([[1,0],[-1,0],[0,1],[0,-1]]);
-  else if(p==='♗'||p==='♝')addRay([[1,1],[1,-1],[-1,1],[-1,-1]]);
-  else if(p==='♕'||p==='♛')addRay([[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]);
-  else if(p==='♘'||p==='♞')for(const [dr,dc] of [[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]]){const nr=r+dr,nc=c+dc;if(inBounds(nr,nc)&&pieceColor(board[nr][nc])!==col)moves.push([nr,nc]);}
-  else if(p==='♔'||p==='♚')for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;const nr=r+dr,nc=c+dc;if(inBounds(nr,nc)&&pieceColor(board[nr][nc])!==col)moves.push([nr,nc]);}
-  return moves;
-}
-function findKing(board,col){const target=col==='w'?'♔':'♚';for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(board[r][c]===target)return[r,c];return null}
-function isKingInCheck(board,col){
-  const king=findKing(board,col);if(!king)return false;
-  const enemy=col==='w'?'b':'w';
-  for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(pieceColor(board[r][c])===enemy&&getPseudoMoves(board,r,c).some(([nr,nc])=>nr===king[0]&&nc===king[1]))return true;
-  return false;
-}
-function applyMoveBoard(board,fr,fc,tr,tc){
-  const next=board.map(row=>[...row]);let p=next[fr][fc];
-  if(p==='♙'&&tr===0)p='♕';if(p==='♟'&&tr===7)p='♛';
-  next[tr][tc]=p;next[fr][fc]='';return next;
-}
-function getLegalMoves(board,r,c){const col=pieceColor(board[r][c]);if(!col)return[];return getPseudoMoves(board,r,c).filter(([tr,tc])=>!isKingInCheck(applyMoveBoard(board,r,c,tr,tc),col))}
-function hasAnyLegalMove(board,col){for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(pieceColor(board[r][c])===col&&getLegalMoves(board,r,c).length)return true;return false}
-window.initChess=function(){cState=initBoard.map(row=>[...row]);cTurn='w';cSel=null;cHints=[];cOver=false;renderChess()};
-window.renderChess=function(){
-  const inCheck=isKingInCheck(cState,cTurn),hasMoves=hasAnyLegalMove(cState,cTurn),king=findKing(cState,cTurn),side=cTurn==='w'?'Bílý':'Černý',status=document.getElementById('cStatus');
-  if(!hasMoves){cOver=true;status.textContent=inCheck?`Šachmat! Vyhrál ${cTurn==='w'?'Černý':'Bílý'}`:'Pat (remíza)';}
-  else status.textContent=inCheck?`ŠACH! Na tahu: ${side}`:`Na tahu: ${side}`;
-  const board=document.getElementById('cBoard');board.innerHTML='';
-  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
-    const sq=document.createElement('div'),selected=cSel&&cSel[0]===r&&cSel[1]===c,hint=cHints.some(([hr,hc])=>hr===r&&hc===c),check=inCheck&&king&&king[0]===r&&king[1]===c;
-    sq.className='sq '+((r+c)%2?'d':'l')+(selected?' sel':'')+(hint?' hint':'')+(check?' check':'');
-    sq.textContent=cState[r][c];
-    sq.onclick=()=>{
-      if(cOver)return;
-      const p=cState[r][c];
-      if(cSel){const legal=getLegalMoves(cState,cSel[0],cSel[1]);if(legal.some(([tr,tc])=>tr===r&&tc===c)){cState=applyMoveBoard(cState,cSel[0],cSel[1],r,c);cTurn=cTurn==='w'?'b':'w';cSel=null;cHints=[];renderChess();return;}}
-      if(p&&pieceColor(p)===cTurn){cSel=[r,c];cHints=getLegalMoves(cState,r,c);}else{cSel=null;cHints=[];}
-      renderChess();
+      safeSet('moje_appka_bdays', bdays); renderBdays(); updateDynamicTileSubs();
     };
-    board.appendChild(sq);
+    reader.readAsText(file);
   }
-};
-window.hintChess=function(){
-  if(cOver)return;
-  let best=null,bestScore=-1;
-  for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(pieceColor(cState[r][c])===cTurn){
-    for(const [tr,tc] of getLegalMoves(cState,r,c)){
-      const next=applyMoveBoard(cState,r,c,tr,tc),capture=pieceValue[cState[tr][tc]]||0;
-      const check=isKingInCheck(next,cTurn==='w'?'b':'w')?4:0,score=capture*10+check+Math.random();
-      if(score>bestScore){bestScore=score;best={r,c,tr,tc};}
+  function renderBdays() {
+    const sorted = bdays.map((b, i) => ({ ...b, i, left: daysUntil(b.date) })).sort((a, b) => a.left - b.left);
+    document.getElementById('bdayList').innerHTML = sorted.map(b => `
+      <div class="between" style="padding:6px 0;border-bottom:1px solid var(--bd);">
+        <div><strong>${b.type==='bday'?'🎂':'📌'} ${b.name}</strong><div class="muted">${b.date} • za ${b.left} dní</div></div>
+        <div class="row">
+          <button class="btn" onclick="exportICS(${b.i})">📅</button>
+          <button class="btn btn-er" onclick="bdays.splice(${b.i},1);safeSet('moje_appka_bdays',bdays);renderBdays();updateDynamicTileSubs();">×</button>
+        </div>
+      </div>`).join('') || '<div class="muted">Zatím žádné položky.</div>';
+  }
+  function updateDynamicTileSubs() {
+    const sub = document.getElementById('tileSub-birthdays');
+    if (!sub || !bdays.length) return;
+    const closest = bdays.map(b => ({ ...b, left: daysUntil(b.date) })).sort((a, b) => a.left - b.left)[0];
+    sub.textContent = closest.left === 0 ? `Dnes: ${closest.name}` : `${closest.name} (${closest.left} d)`;
+  }
+
+  async function doTranslate() {
+    const q = document.getElementById('trIn').value.trim();
+    if (!q) return;
+    const dir = document.getElementById('trDir').value;
+    document.getElementById('trOut').textContent = 'Překládám…';
+    try {
+      const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${dir}`);
+      const d = await r.json();
+      document.getElementById('trOut').textContent = d.responseData?.translatedText || 'Chyba překladu.';
+    } catch { document.getElementById('trOut').textContent = 'Bez připojení.'; }
+  }
+
+  let loadedImg = null, photoRot = 0;
+  const pCanvas = document.getElementById('photoCanvas'), pCtx = pCanvas.getContext('2d');
+  document.getElementById('photoInput').onchange = (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const img = new Image();
+    img.onload = () => { loadedImg = img; photoRot = 0; drawPhoto(); };
+    img.src = URL.createObjectURL(f);
+  };
+  ['fBright','fContrast','fSat','fGray'].forEach(id => document.getElementById(id).oninput = drawPhoto);
+  function rotatePhoto() {
+    if (!loadedImg) return;
+    photoRot = (photoRot + 90) % 360;
+    drawPhoto();
+  }
+  function resetPhoto() {
+    document.getElementById('fBright').value = 100;
+    document.getElementById('fContrast').value = 100;
+    document.getElementById('fSat').value = 100;
+    document.getElementById('fGray').checked = false;
+    photoRot = 0;
+    drawPhoto();
+  }
+  function drawPhoto() {
+    if (!loadedImg) return;
+    const swap = photoRot === 90 || photoRot === 270;
+    pCanvas.width = swap ? loadedImg.height : loadedImg.width;
+    pCanvas.height = swap ? loadedImg.width : loadedImg.height;
+    const b = document.getElementById('fBright').value;
+    const c = document.getElementById('fContrast').value;
+    const s = document.getElementById('fSat').value;
+    const g = document.getElementById('fGray').checked ? 100 : 0;
+    pCtx.save();
+    pCtx.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%) grayscale(${g}%)`;
+    pCtx.translate(pCanvas.width / 2, pCanvas.height / 2);
+    pCtx.rotate((photoRot * Math.PI) / 180);
+    pCtx.drawImage(loadedImg, -loadedImg.width / 2, -loadedImg.height / 2);
+    pCtx.restore();
+  }
+  function downloadPhoto() {
+    if (!loadedImg) return;
+    const a = document.createElement('a'); a.href = pCanvas.toDataURL('image/png'); a.download = 'upraveno.png'; a.click();
+  }
+
+  function switchGame(g) {
+    document.getElementById('gameGomoku').style.display = g === 'gomoku' ? 'block' : 'none';
+    document.getElementById('gameChess').style.display = g === 'chess' ? 'block' : 'none';
+  }
+  let gGrid = [], gOver = false;
+  const G_SIZE = 10;
+  function initGomoku() {
+    gGrid = Array(G_SIZE * G_SIZE).fill('');
+    gOver = false;
+    document.getElementById('gStatus').textContent = 'Na tahu: ❌ Ty';
+    const b = document.getElementById('gBoard'); b.innerHTML = '';
+    for (let i = 0; i < G_SIZE * G_SIZE; i++) {
+      const c = document.createElement('div'); c.className = 'g-cell';
+      c.onclick = () => playGomoku(i);
+      b.appendChild(c);
     }
   }
-  if(best){cSel=[best.r,best.c];cHints=[[best.tr,best.tc]];renderChess();}
-};
-initChess();
-renderTiles();
-updateClockAndHolidays();
+  function checkGomokuWin(mark) {
+    const dirs = [[1,0],[0,1],[1,1],[1,-1]];
+    for (let r = 0; r < G_SIZE; r++) {
+      for (let c = 0; c < G_SIZE; c++) {
+        if (gGrid[r * G_SIZE + c] !== mark) continue;
+        for (const [dr, dc] of dirs) {
+          let cnt = 1;
+          for (let k = 1; k < 5; k++) {
+            const nr = r + dr * k, nc = c + dc * k;
+            if (nr < 0 || nr >= G_SIZE || nc < 0 || nc >= G_SIZE) break;
+            if (gGrid[nr * G_SIZE + nc] === mark) cnt++; else break;
+          }
+          if (cnt >= 5) return true;
+        }
+      }
+    }
+    return false;
+  }
+  function lineScore(idx, mark) {
+    const r = Math.floor(idx / G_SIZE), c = idx % G_SIZE;
+    const dirs = [[1,0],[0,1],[1,1],[1,-1]];
+    let score = 0;
+    for (const [dr, dc] of dirs) {
+      let count = 1, openEnds = 0;
+      for (const sgn of [-1, 1]) {
+        for (let k = 1; k < 5; k++) {
+          const nr = r + dr * k * sgn, nc = c + dc * k * sgn;
+          if (nr < 0 || nr >= G_SIZE || nc < 0 || nc >= G_SIZE) break;
+          const v = gGrid[nr * G_SIZE + nc];
+          if (v === mark) count++;
+          else { if (v === '') openEnds++; break; }
+        }
+      }
+      if (count >= 5) score += 100000;
+      else if (count === 4) score += openEnds > 0 ? 12000 : 2500;
+      else if (count === 3) score += openEnds === 2 ? 1600 : (openEnds === 1 ? 450 : 60);
+      else if (count === 2) score += openEnds === 2 ? 180 : 40;
+    }
+    return score;
+  }
+  function bestGomokuMove() {
+    const empty = gGrid.map((v, idx) => v === '' ? idx : -1).filter(x => x >= 0);
+    if (!empty.length) return -1;
+    if (empty.length === G_SIZE * G_SIZE) return 44;
+    let bestIdx = empty[0], bestVal = -1;
+    for (const idx of empty) {
+      const atk = lineScore(idx, 'O');
+      const def = lineScore(idx, 'X');
+      const centerBonus = 10 - (Math.abs(Math.floor(idx / G_SIZE) - 4.5) + Math.abs((idx % G_SIZE) - 4.5));
+      const total = atk * 1.15 + def * 1.05 + centerBonus;
+      if (total > bestVal) { bestVal = total; bestIdx = idx; }
+    }
+    return bestIdx;
+  }
+  function playGomoku(i) {
+    if (gOver || gGrid[i]) return;
+    gGrid[i] = 'X';
+    renderGomoku();
+    if (checkGomokuWin('X')) {
+      gOver = true;
+      document.getElementById('gStatus').textContent = 'Vyhrál jsi! ❌';
+      return;
+    }
+    const ai = bestGomokuMove();
+    if (ai >= 0) {
+      gGrid[ai] = 'O';
+      renderGomoku();
+      if (checkGomokuWin('O')) {
+        gOver = true;
+        document.getElementById('gStatus').textContent = 'Vyhrála AI! ⭕';
+        return;
+      }
+    }
+    document.getElementById('gStatus').textContent = 'Na tahu: ❌ Ty';
+  }
+  function renderGomoku() {
+    const cells = document.getElementById('gBoard').children;
+    for (let i = 0; i < G_SIZE * G_SIZE; i++) cells[i].textContent = gGrid[i] === 'X' ? '❌' : gGrid[i] === 'O' ? '⭕' : '';
+  }
+  initGomoku();
+
+  const initBoard = [
+    ['♜','♞','♝','♛','♚','♝','♞','♜'],
+    ['♟','♟','♟','♟','♟','♟','♟','♟'],
+    ['','','','','','','',''],['','','','','','','',''],
+    ['','','','','','','',''],['','','','','','','',''],
+    ['♙','♙','♙','♙','♙','♙','♙','♙'],
+    ['♖','♘','♗','♕','♔','♗','♘','♖']
+  ];
+  const whitePieces = new Set(['♙','♖','♘','♗','♕','♔']);
+  const blackPieces = new Set(['♟','♜','♞','♝','♛','♚']);
+  const pieceValue = { '♙':1,'♟':1,'♘':3,'♞':3,'♗':3,'♝':3,'♖':5,'♜':5,'♕':9,'♛':9,'♔':0,'♚':0 };
+  let cState = [], cTurn = 'w', cSel = null, cHints = [], cOver = false;
+
+  function pieceColor(p) {
+    if (whitePieces.has(p)) return 'w';
+    if (blackPieces.has(p)) return 'b';
+    return null;
+  }
+  function inBounds(r, c) { return r >= 0 && r < 8 && c >= 0 && c < 8; }
+
+  function getPseudoMoves(board, r, c) {
+    const p = board[r][c];
+    const col = pieceColor(p);
+    if (!col) return [];
+    const moves = [];
+    const addRay = (dirs) => {
+      for (const [dr, dc] of dirs) {
+        let nr = r + dr, nc = c + dc;
+        while (inBounds(nr, nc)) {
+          const t = board[nr][nc];
+          if (!t) moves.push([nr, nc]);
+          else {
+            if (pieceColor(t) !== col) moves.push([nr, nc]);
+            break;
+          }
+          nr += dr; nc += dc;
+        }
+      }
+    };
+    if (p === '♙' || p === '♟') {
+      const dir = p === '♙' ? -1 : 1;
+      const startRow = p === '♙' ? 6 : 1;
+      if (inBounds(r + dir, c) && !board[r + dir][c]) {
+        moves.push([r + dir, c]);
+        if (r === startRow && !board[r + dir * 2][c]) moves.push([r + dir * 2, c]);
+      }
+      for (const dc of [-1, 1]) {
+        const nr = r + dir, nc = c + dc;
+        if (inBounds(nr, nc) && board[nr][nc] && pieceColor(board[nr][nc]) !== col) {
+          moves.push([nr, nc]);
+        }
+      }
+    } else if (p === '♖' || p === '♜') {
+      addRay([[1,0],[-1,0],[0,1],[0,-1]]);
+    } else if (p === '♗' || p === '♝') {
+      addRay([[1,1],[1,-1],[-1,1],[-1,-1]]);
+    } else if (p === '♕' || p === '♛') {
+      addRay([[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]);
+    } else if (p === '♘' || p === '♞') {
+      for (const [dr, dc] of [[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]]) {
+        const nr = r + dr, nc = c + dc;
+        if (inBounds(nr, nc) && pieceColor(board[nr][nc]) !== col) moves.push([nr, nc]);
+      }
+    } else if (p === '♔' || p === '♚') {
+      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+        if (!dr && !dc) continue;
+        const nr = r + dr, nc = c + dc;
+        if (inBounds(nr, nc) && pieceColor(board[nr][nc]) !== col) moves.push([nr, nc]);
+      }
+    }
+    return moves;
+  }
+
+  function findKing(board, col) {
+    const target = col === 'w' ? '♔' : '♚';
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      if (board[r][c] === target) return [r, c];
+    }
+    return null;
+  }
+
+  function isKingInCheck(board, col) {
+    const kp = findKing(board, col);
+    if (!kp) return false;
+    const enemy = col === 'w' ? 'b' : 'w';
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      if (pieceColor(board[r][c]) !== enemy) continue;
+      const moves = getPseudoMoves(board, r, c);
+      if (moves.some(([nr, nc]) => nr === kp[0] && nc === kp[1])) return true;
+    }
+    return false;
+  }
+
+  function applyMoveBoard(board, fr, fc, tr, tc) {
+    const next = board.map(row => [...row]);
+    let p = next[fr][fc];
+    if (p === '♙' && tr === 0) p = '♕';
+    if (p === '♟' && tr === 7) p = '♛';
+    next[tr][tc] = p;
+    next[fr][fc] = '';
+    return next;
+  }
+
+  function getLegalMoves(board, r, c) {
+    const col = pieceColor(board[r][c]);
+    if (!col) return [];
+    return getPseudoMoves(board, r, c).filter(([tr, tc]) => {
+      const next = applyMoveBoard(board, r, c, tr, tc);
+      return !isKingInCheck(next, col);
+    });
+  }
+
+  function hasAnyLegalMove(board, col) {
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      if (pieceColor(board[r][c]) === col && getLegalMoves(board, r, c).length > 0) return true;
+    }
+    return false;
+  }
+
+  function initChess() {
+    cState = initBoard.map(r => [...r]);
+    cTurn = 'w';
+    cSel = null;
+    cHints = [];
+    cOver = false;
+    renderChess();
+  }
+
+  function renderChess() {
+    const inCheck = isKingInCheck(cState, cTurn);
+    const hasMoves = hasAnyLegalMove(cState, cTurn);
+    const kingPos = findKing(cState, cTurn);
+    const sideLabel = cTurn === 'w' ? 'Bílý' : 'Černý';
+    const statusEl = document.getElementById('cStatus');
+
+    if (!hasMoves) {
+      cOver = true;
+      statusEl.textContent = inCheck ? `Šachmat! Vyhrál ${cTurn === 'w' ? 'Černý' : 'Bílý'}` : 'Pat (remíza)';
+    } else if (inCheck) {
+      statusEl.textContent = `ŠACH! Na tahu: ${sideLabel}`;
+    } else {
+      statusEl.textContent = `Na tahu: ${sideLabel}`;
+    }
+
+    const b = document.getElementById('cBoard');
+    b.innerHTML = '';
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      const sq = document.createElement('div');
+      const isSel = cSel && cSel[0] === r && cSel[1] === c;
+      const isHint = cHints.some(([hr, hc]) => hr === r && hc === c);
+      const isCheck = inCheck && kingPos && kingPos[0] === r && kingPos[1] === c;
+      sq.className = 'sq ' + ((r + c) % 2 ? 'd' : 'l') +
+        (isSel ? ' sel' : '') + (isHint ? ' hint' : '') + (isCheck ? ' check' : '');
+      sq.textContent = cState[r][c];
+      sq.onclick = () => {
+        if (cOver) return;
+        const p = cState[r][c];
+        if (cSel) {
+          const legal = getLegalMoves(cState, cSel[0], cSel[1]);
+          if (legal.some(([tr, tc]) => tr === r && tc === c)) {
+            cState = applyMoveBoard(cState, cSel[0], cSel[1], r, c);
+            cTurn = cTurn === 'w' ? 'b' : 'w';
+            cSel = null;
+            cHints = [];
+            renderChess();
+            return;
+          }
+        }
+        if (p && pieceColor(p) === cTurn) {
+          cSel = [r, c];
+          cHints = getLegalMoves(cState, r, c);
+        } else {
+          cSel = null;
+          cHints = [];
+        }
+        renderChess();
+      };
+      b.appendChild(sq);
+    }
+  }
+
+  function hintChess() {
+    if (cOver) return;
+    let best = null, bestScore = -1;
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      if (pieceColor(cState[r][c]) !== cTurn) continue;
+      for (const [tr, tc] of getLegalMoves(cState, r, c)) {
+        const next = applyMoveBoard(cState, r, c, tr, tc);
+        const cap = pieceValue[cState[tr][tc]] || 0;
+        const givesCheck = isKingInCheck(next, cTurn === 'w' ? 'b' : 'w') ? 4 : 0;
+        const score = cap * 10 + givesCheck + Math.random();
+        if (score > bestScore) { bestScore = score; best = { r, c, tr, tc }; }
+      }
+    }
+    if (!best) return;
+    cSel = [best.r, best.c];
+    cHints = [[best.tr, best.tc]];
+    renderChess();
+  }
+  initChess();
+
+  function openWWW() {
+    let u = document.getElementById('wwwUrl').value.trim();
+    if (!u) return;
+    if (!/^https?:\/\//.test(u)) u = 'https://' + u;
+    window.open(u, '_blank');
+  }
 </script>
 </body>
 </html>
