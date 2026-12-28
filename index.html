@@ -663,7 +663,6 @@
     if (hTmr) hTmr.textContent = 'Zítra má svátek: ' + (holidays[fmtKey(tmr)] || '—');
     checkAlarms(now);
   }
-  updateClockAndHolidays();
   setInterval(updateClockAndHolidays, 1000);
 
   function go(view) {
@@ -696,6 +695,7 @@
     tileOrder = defaultTiles.map(t => t.id);
   }
   let editingOrder = false;
+  let bdays = safeGet('moje_appka_bdays', []);
 
   function renderTiles() {
     const grid = document.getElementById('homeGrid');
@@ -900,6 +900,7 @@
 
   let alarms = safeGet('moje_appka_alarms', []);
   let lastAlarmMinute = '';
+  updateClockAndHolidays();
   function addAlarm() {
     const time = document.getElementById('alarmTime').value;
     if (!time) return;
@@ -1124,7 +1125,6 @@
     src.start();
   }
 
-  let bdays = safeGet('moje_appka_bdays', []);
   function daysUntil(dateStr) {
     const [, m, d] = dateStr.split('-').map(Number);
     const now = new Date(); now.setHours(0,0,0,0);
