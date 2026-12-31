@@ -39,18 +39,9 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     min-height: 100%;
   }
-  body {
-    padding-bottom: 76px;
-  }
-  button, input, select {
-    font: inherit;
-    color: var(--tx);
-  }
-  .app-shell {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 12px;
-  }
+  body { padding-bottom: 76px; }
+  button, input, select { font: inherit; color: var(--tx); }
+  .app-shell { max-width: 1120px; margin: 0 auto; padding: 12px; }
   .card {
     background: var(--s1);
     border: 1px solid var(--bd);
@@ -58,23 +49,9 @@
     padding: 12px;
     margin-bottom: 12px;
   }
-  .row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .between {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .muted {
-    color: var(--mu);
-    font-size: 0.85rem;
-  }
+  .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .muted { color: var(--mu); font-size: 0.85rem; }
   .btn {
     background: var(--s2);
     border: 1px solid var(--bd);
@@ -101,11 +78,7 @@
     outline: none;
   }
   .input:focus { border-color: var(--ac); }
-  .layout-btn-active {
-    border-color: var(--ac);
-    color: var(--ac);
-    font-weight: 700;
-  }
+  .layout-btn-active { border-color: var(--ac); color: var(--ac); font-weight: 700; }
 
   /* Header */
   .topbar {
@@ -115,12 +88,7 @@
     padding: 12px;
     margin-bottom: 12px;
   }
-  .clock-big {
-    font-size: 1.75rem;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    line-height: 1.1;
-  }
+  .clock-big { font-size: 1.75rem; font-weight: 800; letter-spacing: 0.02em; line-height: 1.1; }
   .chip {
     background: var(--s2);
     border: 1px solid var(--bd);
@@ -164,13 +132,8 @@
   .tile-title { font-weight: 700; font-size: 0.98rem; }
   .tile-sub { color: var(--mu); font-size: 0.78rem; line-height: 1.3; }
 
-  body[data-layout="bento"] .tiles-grid {
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-  }
-  body[data-layout="compact"] .tiles-grid {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
+  body[data-layout="bento"] .tiles-grid { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); }
+  body[data-layout="compact"] .tiles-grid { grid-template-columns: 1fr; gap: 6px; }
   body[data-layout="compact"] .tile {
     flex-direction: row;
     align-items: center;
@@ -185,13 +148,8 @@
       gap: 14px;
       align-items: start;
     }
-    body[data-layout="split"] .app-sidebar {
-      position: sticky;
-      top: 12px;
-    }
-    body[data-layout="split"] .tiles-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    body[data-layout="split"] .app-sidebar { position: sticky; top: 12px; }
+    body[data-layout="split"] .tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   /* Views */
@@ -229,15 +187,10 @@
     margin-right: 4px;
   }
   .badge-warn { color: var(--wa); border-color: var(--wa); }
+  .badge-today { color: var(--ok); border-color: var(--ok); }
 
   /* Timer */
-  .timer-display {
-    font-size: 2.2rem;
-    font-weight: 800;
-    text-align: center;
-    letter-spacing: 0.04em;
-    margin: 8px 0;
-  }
+  .timer-display { font-size: 2.2rem; font-weight: 800; text-align: center; letter-spacing: 0.04em; margin: 8px 0; }
 
   /* Hangman */
   #gameHangman { padding: 10px; }
@@ -294,9 +247,7 @@
       gap: 6px;
     }
   }
-  body[data-layout="compact"] #gameHangman .hangman-svg {
-    height: clamp(92px, 17vh, 130px);
-  }
+  body[data-layout="compact"] #gameHangman .hangman-svg { height: clamp(92px, 17vh, 130px); }
 
   /* Chess */
   .chess-board {
@@ -385,11 +336,7 @@
     cursor: pointer;
     border-radius: 8px;
   }
-  .dock-btn.active {
-    color: var(--ac);
-    font-weight: 700;
-    background: var(--s2);
-  }
+  .dock-btn.active { color: var(--ac); font-weight: 700; background: var(--s2); }
   .dock-ico { font-size: 1.1rem; line-height: 1; }
 </style>
 </head>
@@ -399,10 +346,11 @@
   <header class="topbar">
     <div class="between">
       <div>
-        <div id="liveClock" class="clock-big">09:52:00</div>
+        <div id="liveClock" class="clock-big">13:53:00</div>
         <div id="liveDate" class="muted">Čtvrtek 31. prosince 2026</div>
       </div>
       <div class="row" style="gap:5px;">
+        <button type="button" class="btn btn-sm" title="Kdo má dnes svátek: Silvestr" onclick="toggleHeaderPanel('namePanel')">🎉</button>
         <button type="button" class="btn btn-sm" id="themeBtn" onclick="toggleTheme()">☀️</button>
         <button type="button" class="btn btn-sm" data-layout-btn="bento" onclick="setAppLayout('bento')">Bento</button>
         <button type="button" class="btn btn-sm" data-layout-btn="compact" onclick="setAppLayout('compact')">Kompaktní</button>
@@ -448,7 +396,7 @@
         </button>
         <button type="button" class="tile" onclick="openView('birthdays')">
           <span class="tile-title">🎂 Narozeniny &amp; Svátky</span>
-          <span class="tile-sub">Dnes: Silvestr</span>
+          <span class="tile-sub" id="tileBirthdaysSub">Dnes: Silvestr</span>
         </button>
         <button type="button" class="tile" onclick="openView('wisdom')">
           <span class="tile-title">🪷 Moudrost dne</span>
@@ -466,7 +414,7 @@
             <span class="muted">31. 12. 2026 • Silvestr</span>
           </div>
           <p class="muted" style="margin:6px 0 0;">
-            Klikni na dlaždici nebo spodní lištu. Vše se ukládá lokálně do prohlížeče (`localStorage`).
+            Klikni na dlaždici nebo spodní lištu. Vše se ukládá lokálně do prohlížeče (<code>localStorage</code>).
           </p>
         </div>
       </section>
@@ -536,6 +484,18 @@
             <button type="button" class="btn btn-ok" onclick="playRadio()">▶ Přehrát</button>
             <button type="button" class="btn" onclick="toggleCurrentRadioFavorite()">★</button>
           </div>
+
+          <div class="row" style="margin-bottom:8px;gap:6px;">
+            <input type="text" id="radioSearchInput" class="input" placeholder="Hledat rádio (např. Jazz, BBC, KEXP)…" style="flex:1;min-width:170px;" onkeydown="if(event.key==='Enter')searchOnlineRadios();" />
+            <select id="radioScopeSelect" class="input" onchange="searchOnlineRadios()">
+              <option value="CZ">Česko (CZ)</option>
+              <option value="ALL">Celý svět</option>
+            </select>
+            <button type="button" class="btn btn-ac btn-sm" onclick="searchOnlineRadios()">Hledat</button>
+          </div>
+          <div id="radioSearchStatus" class="muted" style="margin-bottom:4px;" aria-live="polite"></div>
+          <div id="radioSearchResults" style="max-height:210px;overflow:auto;margin-bottom:8px;"></div>
+
           <div id="radioNowPlaying" class="muted" style="margin-bottom:4px;">Přehrává: —</div>
           <div class="between" style="margin-bottom:8px;">
             <div id="radioTrackInfo" class="muted" style="color:var(--ac);font-weight:600;">Právě hraje: —</div>
@@ -717,9 +677,26 @@
       <!-- VIEW: BIRTHDAYS -->
       <section id="view-birthdays" class="view">
         <div class="card">
-          <strong>🎂 Narozeniny &amp; Svátky</strong>
-          <p class="muted" style="margin:6px 0;">Dnes (31. 12.) má svátek <strong>Silvestr</strong>. Zítra (1. 1.) je <strong>Nový rok</strong>.</p>
-          <p class="muted">Nejbližší svátky: 2. 1. Karina • 3. 1. Radmila • 4. 1. Diana • 5. 1. Dalimil.</p>
+          <div class="between" style="margin-bottom:8px;">
+            <strong>🎂 Narozeniny &amp; Svátky</strong>
+            <div class="row" style="gap:4px;">
+              <label class="btn btn-sm" style="cursor:pointer;">
+                📥 Import .vcf
+                <input type="file" id="vcfInput" accept=".vcf,text/vcard" style="display:none;" onchange="handleVcfImport(event)" />
+              </label>
+              <button type="button" class="btn btn-sm btn-er" onclick="clearBirthdayContacts()">Vymazat</button>
+            </div>
+          </div>
+          <p class="muted" style="margin:0 0 8px;">Dnes (31. 12.) má svátek <strong>Silvestr</strong>. Zítra (1. 1.) je <strong>Nový rok</strong>.</p>
+          <div id="vcfStatus" class="muted" style="color:var(--ac);margin-bottom:8px;" aria-live="polite"></div>
+
+          <div class="row" style="margin-bottom:8px;">
+            <input type="text" id="bdayNameInput" class="input" placeholder="Jméno" style="flex:1;min-width:130px;" />
+            <input type="date" id="bdayDateInput" class="input" />
+            <button type="button" class="btn btn-ac btn-sm" onclick="addBirthdayContact()">+ Přidat</button>
+          </div>
+
+          <div id="birthdayContactsList" class="muted">Zatím žádné importované narozeniny.</div>
         </div>
       </section>
 
@@ -772,7 +749,7 @@
 </nav>
 
 <script>
-// === Storage helpers ===
+// === Storage & Clipboard helpers ===
 function safeGet(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -854,6 +831,162 @@ function tickClock() {
 tickClock();
 setInterval(tickClock, 1000);
 
+// === Birthdays & .vcf Import ===
+const BDAYS_KEY = 'moje_appka_birthdays';
+let birthdayContacts = safeGet(BDAYS_KEY, []);
+if (!Array.isArray(birthdayContacts)) birthdayContacts = [];
+
+function parseVcfBirthdays(text) {
+  const unfolded = String(text || '').replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '');
+  const cards = unfolded.split(/END:VCARD/i);
+  const found = [];
+  for (const card of cards) {
+    if (!/BEGIN:VCARD/i.test(card)) continue;
+    const fnMatch = card.match(/^FN[^:]*:(.+)$/mi);
+    const nMatch = card.match(/^N[^:]*:(.+)$/mi);
+    const bdayMatch = card.match(/^BDAY[^:]*:(.+)$/mi);
+    if (!bdayMatch) continue;
+    let name = (fnMatch ? fnMatch[1] : '').trim();
+    if (!name && nMatch) {
+      const parts = nMatch[1].split(';').map(s => s.trim()).filter(Boolean);
+      name = [parts[1], parts[0]].filter(Boolean).join(' ');
+    }
+    if (!name) name = 'Kontakt';
+    const rawBday = bdayMatch[1].trim().replace(/[^0-9-]/g, '');
+    let mmdd = '';
+    const iso = rawBday.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    const compact = rawBday.match(/^(\d{4})(\d{2})(\d{2})/);
+    const noYear = rawBday.match(/^--(\d{2})-?(\d{2})/);
+    if (iso) mmdd = `${iso[2]}-${iso[3]}`;
+    else if (compact) mmdd = `${compact[2]}-${compact[3]}`;
+    else if (noYear) mmdd = `${noYear[1]}-${noYear[2]}`;
+    if (!mmdd) continue;
+    found.push({ name, mmdd, raw: rawBday });
+  }
+  return found;
+}
+function handleVcfImport(event) {
+  const file = event.target?.files?.[0];
+  const status = document.getElementById('vcfStatus');
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const imported = parseVcfBirthdays(String(reader.result || ''));
+    if (!imported.length) {
+      if (status) status.textContent = 'Ve souboru .vcf nebyly nalezeny žádné narozeniny (BDAY).';
+      return;
+    }
+    const existingKeys = new Set(birthdayContacts.map(c => `${c.name.toLowerCase()}::${c.mmdd}`));
+    let added = 0;
+    for (const item of imported) {
+      const key = `${item.name.toLowerCase()}::${item.mmdd}`;
+      if (!existingKeys.has(key)) {
+        existingKeys.add(key);
+        birthdayContacts.push(item);
+        added++;
+      }
+    }
+    safeSet(BDAYS_KEY, birthdayContacts);
+    renderBirthdayContacts();
+    if (status) status.textContent = `Importováno: ${added} nových narozenin (celkem ${birthdayContacts.length}).`;
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+function addBirthdayContact() {
+  const name = (document.getElementById('bdayNameInput')?.value || '').trim();
+  const dateVal = (document.getElementById('bdayDateInput')?.value || '').trim();
+  if (!name || !dateVal || dateVal.length < 10) return;
+  birthdayContacts.push({ name, mmdd: dateVal.slice(5, 10), raw: dateVal });
+  safeSet(BDAYS_KEY, birthdayContacts);
+  document.getElementById('bdayNameInput').value = '';
+  renderBirthdayContacts();
+}
+function deleteBirthdayContact(idx) {
+  birthdayContacts.splice(idx, 1);
+  safeSet(BDAYS_KEY, birthdayContacts);
+  renderBirthdayContacts();
+}
+function clearBirthdayContacts() {
+  birthdayContacts = [];
+  safeSet(BDAYS_KEY, birthdayContacts);
+  renderBirthdayContacts();
+}
+function getDaysUntilBirthday(mmdd) {
+  const m = String(mmdd || '').match(/^(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  const month = Number(m[1]) - 1;
+  const day = Number(m[2]);
+  if (month < 0 || month > 11 || day < 1 || day > 31) return null;
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let nextBday = new Date(now.getFullYear(), month, day);
+  if (nextBday.getMonth() !== month) nextBday = new Date(now.getFullYear(), 2, 1);
+  if (nextBday < todayStart) {
+    nextBday = new Date(now.getFullYear() + 1, month, day);
+    if (nextBday.getMonth() !== month) nextBday = new Date(now.getFullYear() + 1, 2, 1);
+  }
+  return Math.round((nextBday - todayStart) / 86400000);
+}
+function getBirthdayBadgeHtml(days) {
+  if (days === 0) return ' <span class="badge badge-today">Dnes</span>';
+  if (typeof days === 'number' && days > 0 && days <= 7) {
+    return ` <span class="badge badge-warn">Do 7 dnů (${days} d)</span>`;
+  }
+  return '';
+}
+function updateBirthdaysTileSubtitle(enriched) {
+  const sub = document.getElementById('tileBirthdaysSub');
+  if (!sub) return;
+  if (!Array.isArray(enriched) || !enriched.length) {
+    sub.textContent = 'Dnes: Silvestr';
+    return;
+  }
+  const nearest = enriched[0];
+  if (typeof nearest.days !== 'number') {
+    sub.textContent = 'Dnes: Silvestr';
+    return;
+  }
+  const name = escapeAttr(nearest.name || 'Kontakt');
+  if (nearest.days === 0) {
+    sub.innerHTML = `<span class="badge badge-today" style="margin:0 4px 0 0;">Dnes</span>${name}`;
+  } else if (nearest.days <= 7) {
+    sub.innerHTML = `<span class="badge badge-warn" style="margin:0 4px 0 0;">Do 7 dnů (${nearest.days} d)</span>${name}`;
+  } else {
+    const [mm, dd] = String(nearest.mmdd || '01-01').split('-');
+    sub.textContent = `Dnes: Silvestr • Brzy: ${name} (${Number(dd)}. ${Number(mm)}.)`;
+  }
+}
+function renderBirthdayContacts() {
+  const el = document.getElementById('birthdayContactsList');
+  if (!el) return;
+  if (!birthdayContacts.length) {
+    el.innerHTML = 'Zatím žádné importované narozeniny.';
+    updateBirthdaysTileSubtitle([]);
+    return;
+  }
+  const enriched = birthdayContacts.map((c, origIdx) => ({ ...c, origIdx, days: getDaysUntilBirthday(c.mmdd) }));
+  enriched.sort((a, b) => {
+    const da = typeof a.days === 'number' ? a.days : 9999;
+    const db = typeof b.days === 'number' ? b.days : 9999;
+    return da !== db ? da - db : a.mmdd.localeCompare(b.mmdd);
+  });
+  el.innerHTML = enriched.map(c => {
+    const [mm, dd] = String(c.mmdd || '01-01').split('-');
+    return `
+      <div class="between" style="padding:5px 0;border-bottom:1px solid var(--bd);gap:8px;">
+        <div style="min-width:0;">
+          <strong>${Number(dd)}. ${Number(mm)}.</strong> — ${escapeAttr(c.name)}
+          ${getBirthdayBadgeHtml(c.days)}
+        </div>
+        <button type="button" class="btn btn-sm btn-er" onclick="deleteBirthdayContact(${c.origIdx})">×</button>
+      </div>
+    `;
+  }).join('');
+  updateBirthdaysTileSubtitle(enriched);
+}
+renderBirthdayContacts();
+
 // === Wisdom Database & Favorites ===
 const WISDOM_DB = [
   { trad: 'indicke', label: 'Indické', quote: '„Yogaś citta-vṛtti-nirodhaḥ“', src: 'Jóga je zklidnění pohybů mysli. — Pataňdžali, Jógasútry I.2' },
@@ -866,22 +999,14 @@ const WISDOM_DB = [
   { trad: 'ceske', label: 'České', quote: '„Kdo chce kam, pomozme mu tam.“', src: 'České přísloví' }
 ];
 const WISDOM_FAVS_KEY = 'moje_appka_wisdom_favs';
-let wisdomTrad = 'all';
-let wisdomIndex = 0;
+let wisdomTrad = 'all', wisdomIndex = 0;
 let wisdomFavorites = safeGet(WISDOM_FAVS_KEY, []);
 if (!Array.isArray(wisdomFavorites)) wisdomFavorites = [];
 let wisdomFavTimer = null;
 
-function getWisdomPool() {
-  return wisdomTrad === 'all' ? WISDOM_DB : WISDOM_DB.filter(w => w.trad === wisdomTrad);
-}
-function getCurrentWisdomItem() {
-  const pool = getWisdomPool();
-  return pool[wisdomIndex % pool.length] || WISDOM_DB[0];
-}
-function getWisdomKey(item) {
-  return `${item?.trad || ''}::${item?.quote || ''}`;
-}
+function getWisdomPool() { return wisdomTrad === 'all' ? WISDOM_DB : WISDOM_DB.filter(w => w.trad === wisdomTrad); }
+function getCurrentWisdomItem() { const pool = getWisdomPool(); return pool[wisdomIndex % pool.length] || WISDOM_DB[0]; }
+function getWisdomKey(item) { return `${item?.trad || ''}::${item?.quote || ''}`; }
 function formatWisdomForClipboard(item) {
   const quote = String(item?.quote || '').trim();
   const src = String(item?.src || '').trim();
@@ -894,12 +1019,7 @@ function setWisdomFavStatus(msg) {
   if (!el) return;
   el.textContent = msg || '';
   if (wisdomFavTimer) { clearTimeout(wisdomFavTimer); wisdomFavTimer = null; }
-  if (msg) {
-    wisdomFavTimer = setTimeout(() => {
-      if (el.textContent === msg) el.textContent = '';
-      wisdomFavTimer = null;
-    }, 2200);
-  }
+  if (msg) wisdomFavTimer = setTimeout(() => { if (el.textContent === msg) el.textContent = ''; wisdomFavTimer = null; }, 2200);
 }
 function syncWisdomFavoriteButton() {
   const btn = document.getElementById('btnFavWisdom');
@@ -918,31 +1038,19 @@ function renderWisdom() {
   if (sub) sub.textContent = `${item.label} • ${item.quote.slice(0, 34)}…`;
   syncWisdomFavoriteButton();
 }
-function nextWisdom() {
-  const pool = getWisdomPool();
-  wisdomIndex = (wisdomIndex + 1) % pool.length;
-  renderWisdom();
-}
+function nextWisdom() { const pool = getWisdomPool(); wisdomIndex = (wisdomIndex + 1) % pool.length; renderWisdom(); }
 function setWisdomTradition(trad) {
-  if (!['all', 'keltske', 'cinske', 'indicke', 'ceske'].includes(trad)) return;
-  wisdomTrad = trad;
-  wisdomIndex = 0;
-  document.querySelectorAll('[data-wtrad]').forEach(btn => {
-    btn.classList.toggle('layout-btn-active', btn.getAttribute('data-wtrad') === trad);
-  });
+  wisdomTrad = trad; wisdomIndex = 0;
+  document.querySelectorAll('[data-wtrad]').forEach(btn => btn.classList.toggle('layout-btn-active', btn.getAttribute('data-wtrad') === trad));
   renderWisdom();
 }
 function toggleWisdomFavorite() {
   const item = getCurrentWisdomItem();
+  if (!item) return;
   const key = getWisdomKey(item);
   const idx = wisdomFavorites.findIndex(w => getWisdomKey(w) === key);
-  if (idx >= 0) {
-    wisdomFavorites.splice(idx, 1);
-    setWisdomFavStatus('Odebráno z oblíbených');
-  } else {
-    wisdomFavorites.unshift({ ...item });
-    setWisdomFavStatus('Uloženo do oblíbených');
-  }
+  if (idx >= 0) { wisdomFavorites.splice(idx, 1); setWisdomFavStatus('Odebráno z oblíbených'); }
+  else { wisdomFavorites.unshift({ ...item }); setWisdomFavStatus('Uloženo do oblíbených'); }
   safeSet(WISDOM_FAVS_KEY, wisdomFavorites);
   syncWisdomFavoriteButton();
   renderWisdomFavorites();
@@ -960,32 +1068,21 @@ function focusWisdomFavorite(idx) {
   if (!target) return;
   const poolIdx = WISDOM_DB.findIndex(w => getWisdomKey(w) === getWisdomKey(target));
   if (poolIdx < 0) return;
-  wisdomTrad = 'all';
-  wisdomIndex = poolIdx;
-  document.querySelectorAll('[data-wtrad]').forEach(btn => {
-    btn.classList.toggle('layout-btn-active', btn.getAttribute('data-wtrad') === 'all');
-  });
+  wisdomTrad = 'all'; wisdomIndex = poolIdx;
+  document.querySelectorAll('[data-wtrad]').forEach(btn => btn.classList.toggle('layout-btn-active', btn.getAttribute('data-wtrad') === 'all'));
   renderWisdom();
 }
 async function copyCurrentWisdom() {
   const btn = document.getElementById('btnCopyWisdom');
   const copied = await copyTextToClipboard(formatWisdomForClipboard(getCurrentWisdomItem()));
-  if (btn) {
-    const prev = btn.textContent;
-    btn.textContent = copied ? 'Zkopírováno ✓' : 'Chyba';
-    setTimeout(() => { btn.textContent = prev; }, 1400);
-  }
+  if (btn) { const prev = btn.textContent; btn.textContent = copied ? 'Zkopírováno ✓' : 'Chyba'; setTimeout(() => { btn.textContent = prev; }, 1400); }
   setWisdomFavStatus(copied ? 'Moudro zkopírováno do schránky' : 'Kopírování se nepodařilo');
 }
 async function copyWisdomFavorite(idx, btnEl) {
   const item = wisdomFavorites[idx];
   if (!item) return;
   const copied = await copyTextToClipboard(formatWisdomForClipboard(item));
-  if (btnEl) {
-    const prev = btnEl.textContent;
-    btnEl.textContent = copied ? '✓' : '!';
-    setTimeout(() => { btnEl.textContent = prev; }, 1400);
-  }
+  if (btnEl) { const prev = btnEl.textContent; btnEl.textContent = copied ? '✓' : '!'; setTimeout(() => { btnEl.textContent = prev; }, 1400); }
   setWisdomFavStatus(copied ? 'Oblíbené moudro zkopírováno' : 'Kopírování se nepodařilo');
 }
 function renderWisdomFavorites() {
@@ -993,10 +1090,7 @@ function renderWisdomFavorites() {
   const count = document.getElementById('wisdomFavCount');
   if (count) count.textContent = String(wisdomFavorites.length);
   if (!list) return;
-  if (!wisdomFavorites.length) {
-    list.innerHTML = 'Zatím žádná uložená moudra.';
-    return;
-  }
+  if (!wisdomFavorites.length) { list.innerHTML = 'Zatím žádná uložená moudra.'; return; }
   list.innerHTML = wisdomFavorites.map((item, idx) => `
     <div class="between" style="padding:6px 0;border-bottom:1px solid var(--bd);gap:8px;">
       <div style="min-width:0;">
@@ -1028,74 +1122,48 @@ const DEFAULT_WEB_LINKS = [
   { title: 'YouTube', url: 'https://www.youtube.com' }
 ];
 let webLinks = safeGet(WEB_LINKS_KEY, DEFAULT_WEB_LINKS.map(x => ({ ...x })));
-if (!Array.isArray(webLinks)) webLinks = DEFAULT_WEB_LINKS.map(x => ({ ...x }));
 
 function normalizeWebUrl(raw) {
   const trimmed = String(raw || '').trim();
   if (!trimmed) return '';
-  try {
-    const url = new URL(/^https?:\/\//i.test(trimmed) ? trimmed : 'https://' + trimmed);
-    return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
-  } catch { return ''; }
+  return /^https?:\/\//i.test(trimmed) ? trimmed : 'https://' + trimmed;
 }
 function searchWiki() {
   const q = document.getElementById('webSearchInput').value.trim();
-  if (!q) return;
-  window.open('https://cs.wikipedia.org/wiki/Special:Search?search=' + encodeURIComponent(q), '_blank', 'noopener,noreferrer');
+  if (q) window.open('https://cs.wikipedia.org/wiki/Special:Search?search=' + encodeURIComponent(q), '_blank', 'noopener,noreferrer');
 }
 function searchGoogle() {
   const q = document.getElementById('webSearchInput').value.trim();
-  if (!q) return;
-  window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener,noreferrer');
+  if (q) window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener,noreferrer');
 }
 function addWebLink() {
   const titleEl = document.getElementById('webTitleInput');
   const urlEl = document.getElementById('webUrlInput');
   const url = normalizeWebUrl(urlEl.value);
-  if (!url) {
-    urlEl.setCustomValidity('Zadej platnou HTTP nebo HTTPS adresu.');
-    urlEl.reportValidity();
-    return;
-  }
-  urlEl.setCustomValidity('');
+  if (!url) return;
   const title = titleEl.value.trim() || url.replace(/^https?:\/\//i, '');
   webLinks.unshift({ title, url });
   safeSet(WEB_LINKS_KEY, webLinks);
-  titleEl.value = '';
-  urlEl.value = '';
+  titleEl.value = ''; urlEl.value = '';
   renderWebLinks();
 }
-function deleteWebLink(idx) {
-  if (!Number.isInteger(idx) || idx < 0 || idx >= webLinks.length) return;
-  webLinks.splice(idx, 1);
-  safeSet(WEB_LINKS_KEY, webLinks);
-  renderWebLinks();
-}
-function resetWebLinks() {
-  webLinks = DEFAULT_WEB_LINKS.map(x => ({ ...x }));
-  safeSet(WEB_LINKS_KEY, webLinks);
-  renderWebLinks();
-}
+function deleteWebLink(idx) { webLinks.splice(idx, 1); safeSet(WEB_LINKS_KEY, webLinks); renderWebLinks(); }
+function resetWebLinks() { webLinks = DEFAULT_WEB_LINKS.map(x => ({ ...x })); safeSet(WEB_LINKS_KEY, webLinks); renderWebLinks(); }
 function renderWebLinks() {
   const el = document.getElementById('webLinksList');
   const sub = document.getElementById('tileWebSub');
   if (sub) sub.textContent = webLinks.length ? `${webLinks.length} uložených webů • YT audio` : 'Wikipedie, Mapy.cz, YT audio';
   if (!el) return;
-  const links = webLinks.map((item, idx) => ({ ...item, safeUrl: normalizeWebUrl(item?.url), idx }))
-    .filter(item => item.safeUrl && typeof item.title === 'string');
-  if (!links.length) {
-    el.innerHTML = '<div class="muted">Zatím žádné uložené weby.</div>';
-    return;
-  }
-  el.innerHTML = links.map(item => `
+  if (!webLinks.length) { el.innerHTML = '<div class="muted">Zatím žádné uložené weby.</div>'; return; }
+  el.innerHTML = webLinks.map((item, idx) => `
     <div class="between" style="padding:6px 0;border-bottom:1px solid var(--bd);gap:8px;">
       <div style="min-width:0;">
         <div style="font-weight:600;">${escapeAttr(item.title)}</div>
-        <div class="muted" style="word-break:break-all;">${escapeAttr(item.safeUrl)}</div>
+        <div class="muted" style="word-break:break-all;">${escapeAttr(item.url)}</div>
       </div>
       <div class="row" style="gap:4px;flex-shrink:0;">
-        <a class="btn btn-ok btn-sm" href="${escapeAttr(item.safeUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Otevřít</a>
-        <button type="button" class="btn btn-sm btn-er" onclick="deleteWebLink(${item.idx})">×</button>
+        <a class="btn btn-ok btn-sm" href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Otevřít</a>
+        <button type="button" class="btn btn-sm btn-er" onclick="deleteWebLink(${idx})">×</button>
       </div>
     </div>
   `).join('');
@@ -1111,7 +1179,7 @@ function playYtAudio() {
   const status = document.getElementById('ytAudioStatus');
   const wrap = document.getElementById('ytAudioFrameWrap');
   if (!id) { status.textContent = 'Neplatný YouTube odkaz nebo ID.'; return; }
-  wrap.innerHTML = `<iframe width="200" height="200" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" title="YouTube audio"></iframe>`;
+  wrap.innerHTML = `<iframe width="200" height="200" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
   status.textContent = `Hraje bez obrazu (ID: ${id})`;
 }
 function stopYtAudio() {
@@ -1122,101 +1190,51 @@ renderWebLinks();
 
 // === Alarms ===
 const DAY_NAMES = ['Ne','Po','Út','St','Čt','Pá','So'];
-let alarms = safeGet('moje_appka_alarms', [
-  { id: 1, time: '06:30', label: 'Ranní budík', days: [1,2,3,4,5], enabled: true, skipNext: false }
-]);
-let selectedAlarmDays = [1,2,3,4,5];
-let editingAlarmId = null;
-let lastSkippedAlarmId = null;
+let alarms = safeGet('moje_appka_alarms', [{ id: 1, time: '06:30', label: 'Ranní budík', days: [1,2,3,4,5], enabled: true, skipNext: false }]);
+let selectedAlarmDays = [1,2,3,4,5], editingAlarmId = null, lastSkippedAlarmId = null;
 
 function renderAlarmDayPicker() {
   const wrap = document.getElementById('alarmDaysPicker');
   if (!wrap) return;
-  wrap.innerHTML = [1,2,3,4,5,6,0].map(d =>
-    `<button type="button" class="day-btn ${selectedAlarmDays.includes(d) ? 'active' : ''}" onclick="toggleAlarmDay(${d})">${DAY_NAMES[d]}</button>`
-  ).join('');
+  wrap.innerHTML = [1,2,3,4,5,6,0].map(d => `<button type="button" class="day-btn ${selectedAlarmDays.includes(d) ? 'active' : ''}" onclick="toggleAlarmDay(${d})">${DAY_NAMES[d]}</button>`).join('');
 }
-function toggleAlarmDay(d) {
-  if (selectedAlarmDays.includes(d)) selectedAlarmDays = selectedAlarmDays.filter(x => x !== d);
-  else selectedAlarmDays.push(d);
-  renderAlarmDayPicker();
-}
-function setAlarmPreset(days) {
-  selectedAlarmDays = [...days];
-  renderAlarmDayPicker();
-}
+function toggleAlarmDay(d) { selectedAlarmDays = selectedAlarmDays.includes(d) ? selectedAlarmDays.filter(x => x !== d) : [...selectedAlarmDays, d]; renderAlarmDayPicker(); }
+function setAlarmPreset(days) { selectedAlarmDays = [...days]; renderAlarmDayPicker(); }
 function saveAlarm() {
   const time = document.getElementById('alarmTimeInput').value || '06:30';
   const label = document.getElementById('alarmLabelInput').value.trim() || 'Budík';
   const days = selectedAlarmDays.length ? [...selectedAlarmDays] : [0,1,2,3,4,5,6];
-  if (editingAlarmId !== null) {
-    const a = alarms.find(x => x.id === editingAlarmId);
-    if (a) { a.time = time; a.label = label; a.days = days; }
-    cancelAlarmEdit();
-  } else {
-    alarms.push({ id: Date.now(), time, label, days, enabled: true, skipNext: false });
-  }
-  safeSet('moje_appka_alarms', alarms);
-  renderAlarms();
+  if (editingAlarmId !== null) { const a = alarms.find(x => x.id === editingAlarmId); if (a) { a.time = time; a.label = label; a.days = days; } cancelAlarmEdit(); }
+  else alarms.push({ id: Date.now(), time, label, days, enabled: true, skipNext: false });
+  safeSet('moje_appka_alarms', alarms); renderAlarms();
 }
 function editAlarm(id) {
-  const a = alarms.find(x => x.id === id);
-  if (!a) return;
-  editingAlarmId = id;
-  document.getElementById('alarmTimeInput').value = a.time;
-  document.getElementById('alarmLabelInput').value = a.label;
-  selectedAlarmDays = [...a.days];
-  renderAlarmDayPicker();
-  document.getElementById('alarmSaveBtn').textContent = 'Uložit';
-  document.getElementById('alarmCancelEditBtn').style.display = 'inline-flex';
+  const a = alarms.find(x => x.id === id); if (!a) return;
+  editingAlarmId = id; document.getElementById('alarmTimeInput').value = a.time; document.getElementById('alarmLabelInput').value = a.label;
+  selectedAlarmDays = [...a.days]; renderAlarmDayPicker();
+  document.getElementById('alarmSaveBtn').textContent = 'Uložit'; document.getElementById('alarmCancelEditBtn').style.display = 'inline-flex';
 }
-function cancelAlarmEdit() {
-  editingAlarmId = null;
-  document.getElementById('alarmLabelInput').value = '';
-  document.getElementById('alarmSaveBtn').textContent = '+ Přidat';
-  document.getElementById('alarmCancelEditBtn').style.display = 'none';
-}
-function toggleAlarm(id) {
-  const a = alarms.find(x => x.id === id);
-  if (!a) return;
-  a.enabled = !a.enabled;
-  safeSet('moje_appka_alarms', alarms);
-  renderAlarms();
-}
+function cancelAlarmEdit() { editingAlarmId = null; document.getElementById('alarmLabelInput').value = ''; document.getElementById('alarmSaveBtn').textContent = '+ Přidat'; document.getElementById('alarmCancelEditBtn').style.display = 'none'; }
+function toggleAlarm(id) { const a = alarms.find(x => x.id === id); if (a) { a.enabled = !a.enabled; safeSet('moje_appka_alarms', alarms); renderAlarms(); } }
 function skipNextAlarm(id) {
-  const a = alarms.find(x => x.id === id);
-  if (!a) return;
-  a.skipNext = !a.skipNext;
-  lastSkippedAlarmId = a.skipNext ? id : null;
+  const a = alarms.find(x => x.id === id); if (!a) return;
+  a.skipNext = !a.skipNext; lastSkippedAlarmId = a.skipNext ? id : null;
   document.getElementById('btnUndoAlarm').style.display = lastSkippedAlarmId ? 'inline-flex' : 'none';
-  safeSet('moje_appka_alarms', alarms);
-  renderAlarms();
+  safeSet('moje_appka_alarms', alarms); renderAlarms();
 }
 function undoSkipAlarm() {
   if (!lastSkippedAlarmId) return;
-  const a = alarms.find(x => x.id === lastSkippedAlarmId);
-  if (a) a.skipNext = false;
-  lastSkippedAlarmId = null;
-  document.getElementById('btnUndoAlarm').style.display = 'none';
-  safeSet('moje_appka_alarms', alarms);
-  renderAlarms();
+  const a = alarms.find(x => x.id === lastSkippedAlarmId); if (a) a.skipNext = false;
+  lastSkippedAlarmId = null; document.getElementById('btnUndoAlarm').style.display = 'none';
+  safeSet('moje_appka_alarms', alarms); renderAlarms();
 }
-function deleteAlarm(id) {
-  alarms = alarms.filter(x => x.id !== id);
-  safeSet('moje_appka_alarms', alarms);
-  renderAlarms();
-}
+function deleteAlarm(id) { alarms = alarms.filter(x => x.id !== id); safeSet('moje_appka_alarms', alarms); renderAlarms(); }
 function getNextAlarmDiff(a) {
   if (!a.enabled) return null;
-  const [hh, mm] = a.time.split(':').map(Number);
-  const now = new Date();
-  let best = null;
+  const [hh, mm] = a.time.split(':').map(Number); const now = new Date(); let best = null;
   for (let i = 0; i < 8; i++) {
-    const d = new Date(now);
-    d.setDate(now.getDate() + i);
-    d.setHours(hh, mm, 0, 0);
-    if (d <= now) continue;
-    if (!a.days.includes(d.getDay())) continue;
+    const d = new Date(now); d.setDate(now.getDate() + i); d.setHours(hh, mm, 0, 0);
+    if (d <= now || !a.days.includes(d.getDay())) continue;
     if (a.skipNext && best === null) { best = 'skip'; continue; }
     return d - now;
   }
@@ -1224,122 +1242,77 @@ function getNextAlarmDiff(a) {
 }
 function formatCountdown(ms) {
   const totalMin = Math.max(1, Math.round(ms / 60000));
-  const h = Math.floor(totalMin / 60);
-  const m = totalMin % 60;
+  const h = Math.floor(totalMin / 60), m = totalMin % 60;
   return h > 0 ? `za ${h} h ${m} min` : `za ${m} min`;
 }
 function renderAlarms() {
-  const list = document.getElementById('alarmList');
-  if (!list) return;
-  if (!alarms.length) {
-    list.innerHTML = '<div class="muted">Žádné budíky.</div>';
-    document.getElementById('tileAlarmSub').textContent = 'Žádný aktivní budík';
-    return;
-  }
+  const list = document.getElementById('alarmList'); if (!list) return;
+  if (!alarms.length) { list.innerHTML = '<div class="muted">Žádné budíky.</div>'; document.getElementById('tileAlarmSub').textContent = 'Žádný aktivní budík'; return; }
   let soonest = null;
   list.innerHTML = alarms.map(a => {
     const diff = getNextAlarmDiff(a);
-    if (typeof diff === 'number' && (soonest === null || diff < soonest.diff)) {
-      soonest = { diff, time: a.time };
-    }
+    if (typeof diff === 'number' && (soonest === null || diff < soonest.diff)) soonest = { diff, time: a.time };
     const daysTxt = a.days.length === 7 ? 'Každý den' : a.days.map(d => DAY_NAMES[d]).join(', ');
-    return `
-      <div class="alarm-item">
-        <div class="between">
-          <div>
-            <span class="alarm-time" style="opacity:${a.enabled ? 1 : 0.45};">${a.time}</span>
-            <span class="muted"> • ${escapeAttr(a.label)}</span><br />
-            <span class="muted">${daysTxt}</span>
-            <div>
-              ${typeof diff === 'number' ? `<span class="badge">Příště ${formatCountdown(diff)}</span>` : ''}
-              ${a.skipNext ? `<span class="badge badge-warn">Příští přeskočeno</span>` : ''}
-            </div>
-          </div>
-          <div class="row" style="gap:4px;">
-            <button type="button" class="btn btn-sm ${a.enabled ? 'btn-ok' : ''}" onclick="toggleAlarm(${a.id})">${a.enabled ? 'Zap' : 'Vyp'}</button>
-            <button type="button" class="btn btn-sm" onclick="skipNextAlarm(${a.id})">Přeskočit</button>
-            <button type="button" class="btn btn-sm" onclick="editAlarm(${a.id})">Upravit</button>
-            <button type="button" class="btn btn-sm btn-er" onclick="deleteAlarm(${a.id})">×</button>
-          </div>
-        </div>
-      </div>`;
+    return `<div class="alarm-item"><div class="between"><div><span class="alarm-time" style="opacity:${a.enabled ? 1 : 0.45};">${a.time}</span><span class="muted"> • ${escapeAttr(a.label)}</span><br /><span class="muted">${daysTxt}</span><div>${typeof diff === 'number' ? `<span class="badge">Příště ${formatCountdown(diff)}</span>` : ''}${a.skipNext ? `<span class="badge badge-warn">Příští přeskočeno</span>` : ''}</div></div><div class="row" style="gap:4px;"><button type="button" class="btn btn-sm ${a.enabled ? 'btn-ok' : ''}" onclick="toggleAlarm(${a.id})">${a.enabled ? 'Zap' : 'Vyp'}</button><button type="button" class="btn btn-sm" onclick="skipNextAlarm(${a.id})">Přeskočit</button><button type="button" class="btn btn-sm" onclick="editAlarm(${a.id})">Upravit</button><button type="button" class="btn btn-sm btn-er" onclick="deleteAlarm(${a.id})">×</button></div></div></div>`;
   }).join('');
-  document.getElementById('tileAlarmSub').textContent = soonest
-    ? `${soonest.time} (${formatCountdown(soonest.diff)})`
-    : 'Vypnuto';
+  document.getElementById('tileAlarmSub').textContent = soonest ? `${soonest.time} (${formatCountdown(soonest.diff)})` : 'Vypnuto';
 }
-renderAlarmDayPicker();
-renderAlarms();
+renderAlarmDayPicker(); renderAlarms();
 
-// === Timer (Minutka) ===
-let timerTotalSec = 300;
-let timerInterval = null;
-function updateTimerUI() {
-  const m = Math.floor(timerTotalSec / 60);
-  const s = timerTotalSec % 60;
-  document.getElementById('timerDisplay').textContent =
-    String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-}
-function setTimerPreset(sec) {
-  pauseTimer();
-  timerTotalSec = sec;
-  document.getElementById('timerMin').value = Math.floor(sec / 60);
-  document.getElementById('timerSec').value = sec % 60;
-  document.getElementById('timerStatus').textContent = 'Připraveno';
-  updateTimerUI();
-}
-function applyCustomTimer() {
-  const m = Math.max(0, Number(document.getElementById('timerMin').value || 0));
-  const s = Math.max(0, Math.min(59, Number(document.getElementById('timerSec').value || 0)));
-  setTimerPreset(m * 60 + s);
-}
+// === Timer ===
+let timerTotalSec = 300, timerInterval = null;
+function updateTimerUI() { document.getElementById('timerDisplay').textContent = String(Math.floor(timerTotalSec / 60)).padStart(2, '0') + ':' + String(timerTotalSec % 60).padStart(2, '0'); }
+function setTimerPreset(sec) { pauseTimer(); timerTotalSec = sec; document.getElementById('timerMin').value = Math.floor(sec / 60); document.getElementById('timerSec').value = sec % 60; document.getElementById('timerStatus').textContent = 'Připraveno'; updateTimerUI(); }
+function applyCustomTimer() { setTimerPreset(Math.max(0, Number(document.getElementById('timerMin').value || 0)) * 60 + Math.max(0, Math.min(59, Number(document.getElementById('timerSec').value || 0)))); }
 function startTimer() {
   if (timerInterval || timerTotalSec <= 0) return;
   document.getElementById('timerStatus').textContent = 'Běží…';
-  timerInterval = setInterval(() => {
-    timerTotalSec--;
-    updateTimerUI();
-    if (timerTotalSec <= 0) {
-      pauseTimer();
-      document.getElementById('timerStatus').textContent = '⏰ Čas vypršel!';
-      try { new AudioContext().resume(); } catch {}
-    }
-  }, 1000);
+  timerInterval = setInterval(() => { timerTotalSec--; updateTimerUI(); if (timerTotalSec <= 0) { pauseTimer(); document.getElementById('timerStatus').textContent = '⏰ Čas vypršel!'; } }, 1000);
 }
-function pauseTimer() {
-  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
-  if (timerTotalSec > 0) document.getElementById('timerStatus').textContent = 'Pozastaveno';
-}
-function resetTimer() {
-  applyCustomTimer();
-}
+function pauseTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } if (timerTotalSec > 0) document.getElementById('timerStatus').textContent = 'Pozastaveno'; }
+function resetTimer() { applyCustomTimer(); }
 updateTimerUI();
 
-// === Radio ===
+// === Radio & Online Search ===
 const rAudio = new Audio();
-let radioMetaAbort = null;
-let currentRadioStation = null;
+let radioMetaAbort = null, currentRadioStation = null;
 const RADIO_HISTORY_KEY = 'moje_appka_radio_history';
 let radioTrackHistory = safeGet(RADIO_HISTORY_KEY, []);
 if (!Array.isArray(radioTrackHistory)) radioTrackHistory = [];
 let radioFavorites = safeGet('moje_appka_radio_favs', []);
-let lastRemovedRadioFav = null;
-let radioFavStatusTimer = null;
-let lastClearedRadioHistory = null;
-let radioHistoryStatusTimer = null;
+let lastRemovedRadioFav = null, radioFavStatusTimer = null, lastClearedRadioHistory = null, radioHistoryStatusTimer = null;
 
+async function searchOnlineRadios() {
+  const q = (document.getElementById('radioSearchInput')?.value || '').trim();
+  const scope = document.getElementById('radioScopeSelect')?.value || 'CZ';
+  const status = document.getElementById('radioSearchStatus');
+  const resultsEl = document.getElementById('radioSearchResults');
+  if (!status || !resultsEl) return;
+  status.textContent = 'Hledám stanice…'; resultsEl.innerHTML = '';
+  const params = new URLSearchParams({ limit: '20', hidebroken: 'true', order: 'votes', reverse: 'true' });
+  if (scope === 'CZ') params.set('countrycode', 'CZ');
+  if (q) params.set('name', q);
+  let stations = null;
+  for (const base of ['https://de1.api.radio-browser.info/json/stations/search', 'https://nl1.api.radio-browser.info/json/stations/search']) {
+    try { const res = await fetch(`${base}?${params.toString()}`); if (res.ok) { stations = await res.json(); break; } } catch {}
+  }
+  if (!Array.isArray(stations)) { status.textContent = 'Online katalog se nepodařilo načíst.'; return; }
+  if (!stations.length) { status.textContent = 'Žádná stanice neodpovídá hledání.'; return; }
+  status.textContent = `Nalezeno ${stations.length} stanic (${scope === 'CZ' ? 'Česko' : 'Svět'}):`;
+  resultsEl.innerHTML = stations.map(st => {
+    const name = String(st.name || 'Stanice').trim();
+    const url = String(st.url_resolved || st.url || '').trim();
+    if (!url) return '';
+    return `<div class="between" style="padding:5px 0;border-bottom:1px solid var(--bd);gap:8px;"><div style="min-width:0;"><div style="font-weight:600;word-break:break-word;">${escapeAttr(name)}</div><div class="muted">${escapeAttr(st.countrycode || st.country || '—')} • ${escapeAttr(st.codec || '')} ${st.bitrate ? st.bitrate + ' kbps' : ''}</div></div><div class="row" style="gap:4px;flex-shrink:0;"><button type="button" class="btn btn-ok btn-sm" onclick="playStationStream('${escapeAttr(url)}','${escapeAttr(name)}')">▶</button><button type="button" class="btn btn-sm" onclick="toggleRadioFavorite({name:'${escapeAttr(name)}',url:'${escapeAttr(url)}'})">★</button></div></div>`;
+  }).join('');
+}
 function isPlayableTrackTitle(title) {
   const raw = String(title || '').trim();
   const invalid = new Set(['—','načítám metadata…','stream neposílá metadata','nedostupné (CORS / bez tagů)']);
   return Boolean(raw) && !invalid.has(raw) && !raw.startsWith('Živě (');
 }
-function formatTrackTime(ts) {
-  const n = Number(ts);
-  if (!Number.isFinite(n) || n <= 0) return '—';
-  return new Date(n).toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' });
-}
+function formatTrackTime(ts) { const n = Number(ts); return Number.isFinite(n) && n > 0 ? new Date(n).toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' }) : '—'; }
 function persistRadioHistory() { safeSet(RADIO_HISTORY_KEY, radioTrackHistory.slice(0, 5)); }
-
 function setRadioTrackText(text) {
   document.getElementById('radioTrackInfo').textContent = 'Právě hraje: ' + (text || '—');
   document.getElementById('tileRadioSub').textContent = text && text !== '—' ? text : (currentRadioStation?.name || 'Připraveno');
@@ -1347,541 +1320,206 @@ function setRadioTrackText(text) {
 }
 function recordRadioTrack(title) {
   if (!isPlayableTrackTitle(title)) return;
-  const clean = title.trim();
-  const station = currentRadioStation?.name || '—';
-  const streamUrl = currentRadioStation?.url || '';
+  const clean = title.trim(), station = currentRadioStation?.name || '—', streamUrl = currentRadioStation?.url || '';
   if (radioTrackHistory[0]?.title === clean && radioTrackHistory[0]?.station === station) return;
   hideUndoRadioHistory();
   radioTrackHistory = [{ title: clean, station, streamUrl, at: Date.now() }, ...radioTrackHistory].slice(0, 5);
-  persistRadioHistory();
-  renderRadioHistory();
+  persistRadioHistory(); renderRadioHistory();
 }
-function clearRadioMetaWatchers() {
-  if (radioMetaAbort) { radioMetaAbort.abort(); radioMetaAbort = null; }
-}
+function clearRadioMetaWatchers() { if (radioMetaAbort) { radioMetaAbort.abort(); radioMetaAbort = null; } }
 async function startIcyMetadataReader(url) {
-  clearRadioMetaWatchers();
-  setRadioTrackText('načítám metadata…');
-  const controller = new AbortController();
-  radioMetaAbort = controller;
+  clearRadioMetaWatchers(); setRadioTrackText('načítám metadata…');
+  const controller = new AbortController(); radioMetaAbort = controller;
   try {
     const res = await fetch(url, { headers: { 'Icy-MetaData': '1' }, signal: controller.signal });
     const metaInt = Number(res.headers.get('icy-metaint') || 0);
     if (!res.ok || !metaInt || !res.body) { setRadioTrackText('stream neposílá metadata'); return; }
-    const reader = res.body.getReader();
-    let buffer = new Uint8Array(0);
-    const decoder = new TextDecoder('utf-8', { fatal: false });
+    const reader = res.body.getReader(); let buffer = new Uint8Array(0); const decoder = new TextDecoder('utf-8', { fatal: false });
     while (!controller.signal.aborted) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      const next = new Uint8Array(buffer.length + value.length);
-      next.set(buffer); next.set(value, buffer.length); buffer = next;
+      const { value, done } = await reader.read(); if (done) break;
+      const next = new Uint8Array(buffer.length + value.length); next.set(buffer); next.set(value, buffer.length); buffer = next;
       while (buffer.length >= metaInt + 1) {
-        const metaLen = buffer[metaInt] * 16;
-        if (buffer.length < metaInt + 1 + metaLen) break;
-        if (metaLen > 0) {
-          const m = decoder.decode(buffer.slice(metaInt + 1, metaInt + 1 + metaLen)).match(/StreamTitle='([^']*)'/);
-          if (m && m[1].trim()) setRadioTrackText(m[1].trim());
-        }
+        const metaLen = buffer[metaInt] * 16; if (buffer.length < metaInt + 1 + metaLen) break;
+        if (metaLen > 0) { const m = decoder.decode(buffer.slice(metaInt + 1, metaInt + 1 + metaLen)).match(/StreamTitle='([^']*)'/); if (m && m[1].trim()) setRadioTrackText(m[1].trim()); }
         buffer = buffer.slice(metaInt + 1 + metaLen);
       }
     }
-  } catch (err) {
-    if (err?.name !== 'AbortError') setRadioTrackText('nedostupné (CORS / bez tagů)');
-  }
+  } catch (err) { if (err?.name !== 'AbortError') setRadioTrackText('nedostupné (CORS / bez tagů)'); }
 }
-function playStationStream(url, name) {
-  if (!url) return;
-  currentRadioStation = { url, name };
-  rAudio.src = url;
-  rAudio.play().catch(() => {});
-  document.getElementById('radioNowPlaying').textContent = 'Přehrává: ' + (name || url);
-  startIcyMetadataReader(url);
-}
-function playRadio() {
-  const sel = document.getElementById('radioSelect');
-  playStationStream(sel.value, sel.options[sel.selectedIndex]?.text || 'Rádio');
-}
-function stopRadio() {
-  clearRadioMetaWatchers();
-  currentRadioStation = null;
-  rAudio.pause();
-  rAudio.src = '';
-  document.getElementById('radioNowPlaying').textContent = 'Přehrává: —';
-  setRadioTrackText('—');
-}
-function getCopyableTrackTitle() {
-  const raw = document.getElementById('radioTrackInfo').textContent.replace(/^Právě hraje:\s*/i, '').trim();
-  return isPlayableTrackTitle(raw) ? raw : '';
-}
-async function copyCurrentTrack() {
-  const btn = document.getElementById('btnCopyTrack');
-  const title = getCopyableTrackTitle();
-  if (!title) return;
-  try { await navigator.clipboard.writeText(title); } catch {}
-  const prev = btn.textContent;
-  btn.textContent = 'Zkopírováno ✓';
-  setTimeout(() => btn.textContent = prev, 1400);
-}
-function searchCurrentTrackOnYT() {
-  const t = getCopyableTrackTitle() || currentRadioStation?.name || '';
-  if (!t) return;
-  document.getElementById('ytQuery').value = t;
-  searchYT();
-}
-function searchTrackOnYT(title) {
-  document.getElementById('ytQuery').value = title;
-  searchYT();
-}
-function searchYT() {
-  const q = document.getElementById('ytQuery').value.trim();
-  if (!q) return;
-  window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(q), '_blank');
-}
+function playStationStream(url, name) { if (!url) return; currentRadioStation = { url, name }; rAudio.src = url; rAudio.play().catch(() => {}); document.getElementById('radioNowPlaying').textContent = 'Přehrává: ' + (name || url); startIcyMetadataReader(url); }
+function playRadio() { const sel = document.getElementById('radioSelect'); playStationStream(sel.value, sel.options[sel.selectedIndex]?.text || 'Rádio'); }
+function stopRadio() { clearRadioMetaWatchers(); currentRadioStation = null; rAudio.pause(); rAudio.src = ''; document.getElementById('radioNowPlaying').textContent = 'Přehrává: —'; setRadioTrackText('—'); }
+function getCopyableTrackTitle() { const raw = document.getElementById('radioTrackInfo').textContent.replace(/^Právě hraje:\s*/i, '').trim(); return isPlayableTrackTitle(raw) ? raw : ''; }
+async function copyCurrentTrack() { const btn = document.getElementById('btnCopyTrack'), title = getCopyableTrackTitle(); if (!title) return; const ok = await copyTextToClipboard(title); const prev = btn.textContent; btn.textContent = ok ? 'Zkopírováno ✓' : 'Chyba'; setTimeout(() => btn.textContent = prev, 1400); }
+function searchCurrentTrackOnYT() { const t = getCopyableTrackTitle() || currentRadioStation?.name || ''; if (!t) return; document.getElementById('ytQuery').value = t; searchYT(); }
+function searchTrackOnYT(title) { document.getElementById('ytQuery').value = title; searchYT(); }
+function searchYT() { const q = document.getElementById('ytQuery').value.trim(); if (q) window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(q), '_blank'); }
 function renderRadioHistory() {
-  const wrap = document.getElementById('radioHistoryWrap');
-  const list = document.getElementById('radioHistoryList');
+  const wrap = document.getElementById('radioHistoryWrap'), list = document.getElementById('radioHistoryList');
   if (!radioTrackHistory.length) { wrap.style.display = 'none'; list.innerHTML = ''; return; }
   wrap.style.display = 'block';
   list.innerHTML = radioTrackHistory.map((item, idx) => {
     const isFav = item.streamUrl ? radioFavorites.some(f => f.url === item.streamUrl) : false;
-    return `<div class="between" style="padding:3px 0;border-bottom:1px solid var(--bd);">
-      <span style="color:var(--tx);word-break:break-word;">
-        <span class="muted">${formatTrackTime(item.at)}</span> ${idx + 1}. ${escapeAttr(item.title)}
-        <span class="muted">(${escapeAttr(item.station || '—')})</span>
-      </span>
-      <div class="row" style="gap:4px;flex-shrink:0;">
-        ${item.streamUrl ? `<button type="button" class="btn btn-ok btn-sm" onclick="playStationStream('${escapeAttr(item.streamUrl)}','${escapeAttr(item.station)}')">▶</button>` : ''}
-        ${item.streamUrl ? `<button type="button" class="btn btn-sm" onclick="toggleHistoryStationFavorite(${idx})">${isFav ? '★' : '☆'}</button>` : ''}
-        <button type="button" class="btn btn-sm" onclick="searchTrackOnYT('${escapeAttr(item.title)}')">YT</button>
-      </div>
-    </div>`;
+    return `<div class="between" style="padding:3px 0;border-bottom:1px solid var(--bd);"><span style="color:var(--tx);word-break:break-word;"><span class="muted">${formatTrackTime(item.at)}</span> ${idx + 1}. ${escapeAttr(item.title)} <span class="muted">(${escapeAttr(item.station || '—')})</span></span><div class="row" style="gap:4px;flex-shrink:0;">${item.streamUrl ? `<button type="button" class="btn btn-ok btn-sm" onclick="playStationStream('${escapeAttr(item.streamUrl)}','${escapeAttr(item.station)}')">▶</button>` : ''}${item.streamUrl ? `<button type="button" class="btn btn-sm" onclick="toggleHistoryStationFavorite(${idx})">${isFav ? '★' : '☆'}</button>` : ''}<button type="button" class="btn btn-sm" onclick="searchTrackOnYT('${escapeAttr(item.title)}')">YT</button></div></div>`;
   }).join('');
 }
-function hideUndoRadioHistory() {
-  lastClearedRadioHistory = null;
-  document.getElementById('btnUndoRadioHistory').style.display = 'none';
-}
-function setRadioHistoryStatus(msg, undo = false) {
-  const el = document.getElementById('radioHistoryStatus');
-  el.textContent = msg || '';
-  if (radioHistoryStatusTimer) clearTimeout(radioHistoryStatusTimer);
-  if (msg) radioHistoryStatusTimer = setTimeout(() => { el.textContent = ''; hideUndoRadioHistory(); }, undo ? 6000 : 2400);
-}
-function clearRadioHistory() {
-  if (!radioTrackHistory.length) return;
-  lastClearedRadioHistory = radioTrackHistory.map(x => ({ ...x }));
-  radioTrackHistory = [];
-  persistRadioHistory();
-  renderRadioHistory();
-  document.getElementById('btnUndoRadioHistory').style.display = 'inline-flex';
-  setRadioHistoryStatus('Historie skladeb byla vymazána.', true);
-}
-function undoClearRadioHistory() {
-  if (!lastClearedRadioHistory?.length) return;
-  radioTrackHistory = [...lastClearedRadioHistory, ...radioTrackHistory].slice(0, 5);
-  persistRadioHistory();
-  hideUndoRadioHistory();
-  renderRadioHistory();
-  setRadioHistoryStatus('Historie obnovena.');
-}
-function hideUndoRadioFav() {
-  lastRemovedRadioFav = null;
-  document.getElementById('btnUndoRadioFav').style.display = 'none';
-}
-function setRadioFavStatus(msg, undo = false) {
-  const el = document.getElementById('radioFavStatus');
-  el.textContent = msg || '';
-  if (radioFavStatusTimer) clearTimeout(radioFavStatusTimer);
-  if (msg) radioFavStatusTimer = setTimeout(() => { el.textContent = ''; hideUndoRadioFav(); }, undo ? 6000 : 2400);
-}
+function hideUndoRadioHistory() { lastClearedRadioHistory = null; document.getElementById('btnUndoRadioHistory').style.display = 'none'; }
+function setRadioHistoryStatus(msg, undo = false) { const el = document.getElementById('radioHistoryStatus'); el.textContent = msg || ''; if (radioHistoryStatusTimer) clearTimeout(radioHistoryStatusTimer); if (msg) radioHistoryStatusTimer = setTimeout(() => { el.textContent = ''; hideUndoRadioHistory(); }, undo ? 6000 : 2400); }
+function clearRadioHistory() { if (!radioTrackHistory.length) return; lastClearedRadioHistory = radioTrackHistory.map(x => ({ ...x })); radioTrackHistory = []; persistRadioHistory(); renderRadioHistory(); document.getElementById('btnUndoRadioHistory').style.display = 'inline-flex'; setRadioHistoryStatus('Historie skladeb byla vymazána.', true); }
+function undoClearRadioHistory() { if (!lastClearedRadioHistory?.length) return; radioTrackHistory = [...lastClearedRadioHistory, ...radioTrackHistory].slice(0, 5); persistRadioHistory(); hideUndoRadioHistory(); renderRadioHistory(); setRadioHistoryStatus('Historie obnovena.'); }
+function hideUndoRadioFav() { lastRemovedRadioFav = null; document.getElementById('btnUndoRadioFav').style.display = 'none'; }
+function setRadioFavStatus(msg, undo = false) { const el = document.getElementById('radioFavStatus'); el.textContent = msg || ''; if (radioFavStatusTimer) clearTimeout(radioFavStatusTimer); if (msg) radioFavStatusTimer = setTimeout(() => { el.textContent = ''; hideUndoRadioFav(); }, undo ? 6000 : 2400); }
 function toggleRadioFavorite(station) {
   if (!station?.url) return;
   const idx = radioFavorites.findIndex(f => f.url === station.url);
-  if (idx >= 0) {
-    const [removed] = radioFavorites.splice(idx, 1);
-    lastRemovedRadioFav = { station: removed, index: idx };
-    document.getElementById('btnUndoRadioFav').style.display = 'inline-flex';
-    setRadioFavStatus(`Odebráno: ${station.name}`, true);
-  } else {
-    radioFavorites.unshift({ name: station.name, url: station.url });
-    hideUndoRadioFav();
-    setRadioFavStatus(`Uloženo: ${station.name}`);
-  }
-  safeSet('moje_appka_radio_favs', radioFavorites);
-  renderRadioFavorites();
-  renderRadioHistory();
+  if (idx >= 0) { const [removed] = radioFavorites.splice(idx, 1); lastRemovedRadioFav = { station: removed, index: idx }; document.getElementById('btnUndoRadioFav').style.display = 'inline-flex'; setRadioFavStatus(`Odebráno: ${station.name}`, true); }
+  else { radioFavorites.unshift({ name: station.name, url: station.url }); hideUndoRadioFav(); setRadioFavStatus(`Uloženo: ${station.name}`); }
+  safeSet('moje_appka_radio_favs', radioFavorites); renderRadioFavorites(); renderRadioHistory();
 }
-function toggleCurrentRadioFavorite() {
-  const sel = document.getElementById('radioSelect');
-  toggleRadioFavorite({ name: sel.options[sel.selectedIndex]?.text || 'Rádio', url: sel.value });
-}
-function toggleHistoryStationFavorite(idx) {
-  const item = radioTrackHistory[idx];
-  if (item?.streamUrl) toggleRadioFavorite({ name: item.station || 'Rádio', url: item.streamUrl });
-}
-function undoRemoveRadioFavorite() {
-  if (!lastRemovedRadioFav?.station?.url) return;
-  radioFavorites.splice(Math.min(lastRemovedRadioFav.index, radioFavorites.length), 0, lastRemovedRadioFav.station);
-  safeSet('moje_appka_radio_favs', radioFavorites);
-  const nm = lastRemovedRadioFav.station.name;
-  hideUndoRadioFav();
-  setRadioFavStatus(`Obnoveno: ${nm}`);
-  renderRadioFavorites();
-  renderRadioHistory();
-}
+function toggleCurrentRadioFavorite() { const sel = document.getElementById('radioSelect'); toggleRadioFavorite({ name: sel.options[sel.selectedIndex]?.text || 'Rádio', url: sel.value }); }
+function toggleHistoryStationFavorite(idx) { const item = radioTrackHistory[idx]; if (item?.streamUrl) toggleRadioFavorite({ name: item.station || 'Rádio', url: item.streamUrl }); }
+function undoRemoveRadioFavorite() { if (!lastRemovedRadioFav?.station?.url) return; radioFavorites.splice(Math.min(lastRemovedRadioFav.index, radioFavorites.length), 0, lastRemovedRadioFav.station); safeSet('moje_appka_radio_favs', radioFavorites); const nm = lastRemovedRadioFav.station.name; hideUndoRadioFav(); setRadioFavStatus(`Obnoveno: ${nm}`); renderRadioFavorites(); renderRadioHistory(); }
 function renderRadioFavorites() {
   const el = document.getElementById('radioFavoritesList');
   if (!radioFavorites.length) { el.innerHTML = '<div class="muted">Zatím žádné oblíbené stanice.</div>'; return; }
-  el.innerHTML = radioFavorites.map(f =>
-    `<div class="between" style="padding:3px 0;border-bottom:1px solid var(--bd);">
-      <span>${escapeAttr(f.name)}</span>
-      <div class="row" style="gap:4px;">
-        <button type="button" class="btn btn-ok btn-sm" onclick="playStationStream('${escapeAttr(f.url)}','${escapeAttr(f.name)}')">▶</button>
-        <button type="button" class="btn btn-sm" onclick="toggleRadioFavorite({name:'${escapeAttr(f.name)}',url:'${escapeAttr(f.url)}'})">×</button>
-      </div>
-    </div>`
-  ).join('');
+  el.innerHTML = radioFavorites.map(f => `<div class="between" style="padding:3px 0;border-bottom:1px solid var(--bd);"><span>${escapeAttr(f.name)}</span><div class="row" style="gap:4px;"><button type="button" class="btn btn-ok btn-sm" onclick="playStationStream('${escapeAttr(f.url)}','${escapeAttr(f.name)}')">▶</button><button type="button" class="btn btn-sm" onclick="toggleRadioFavorite({name:'${escapeAttr(f.name)}',url:'${escapeAttr(f.url)}'})">×</button></div></div>`).join('');
 }
-renderRadioFavorites();
-renderRadioHistory();
+renderRadioFavorites(); renderRadioHistory();
 
-// === Games Switcher ===
-function switchGame(g) {
-  document.getElementById('gameHangman').style.display = g === 'hangman' ? 'block' : 'none';
-  document.getElementById('gameChess').style.display = g === 'chess' ? 'block' : 'none';
-  document.getElementById('gameGomoku').style.display = g === 'gomoku' ? 'block' : 'none';
-}
-
-// === Hangman ===
+// === Games ===
+function switchGame(g) { document.getElementById('gameHangman').style.display = g === 'hangman' ? 'block' : 'none'; document.getElementById('gameChess').style.display = g === 'chess' ? 'block' : 'none'; document.getElementById('gameGomoku').style.display = g === 'gomoku' ? 'block' : 'none'; }
 const HANGMAN_WORDS = [
-  { word: 'DŮM', cat: 'Bydlení', hint: 'Místo, kde bydlíš', diff: 1 },
-  { word: 'PES', cat: 'Zvířata', hint: 'Nejlepší přítel člověka', diff: 1 },
-  { word: 'ŘEKA', cat: 'Příroda', hint: 'Tekoucí voda v krajině', diff: 2 },
-  { word: 'KNIHA', cat: 'Kultura', hint: 'Má stránky a obálku', diff: 2 },
-  { word: 'VLAK', cat: 'Doprava', hint: 'Jezdí po kolejích', diff: 3 },
-  { word: 'KOMPAS', cat: 'Cestování', hint: 'Ukazuje světové strany', diff: 4 },
-  { word: 'KNIHOVNA', cat: 'Místa', hint: 'Půjčovna příběhů', diff: 5 },
-  { word: 'ZRCADLO', cat: 'Domácnost', hint: 'Odráží obraz', diff: 5 },
-  { word: 'HOSPODAŘENÍ', cat: 'Ekonomika', hint: 'Správa majetku', diff: 6 },
-  { word: 'SOUVĚZDÍ', cat: 'Astronomie', hint: 'Skupina hvězd', diff: 7 },
-  { word: 'METAMORFÓZA', cat: 'Biologie', hint: 'Proměna tvaru', diff: 8 },
-  { word: 'KRYSTALIZACE', cat: 'Chemie', hint: 'Vznik mřížky', diff: 9 },
-  { word: 'CHRONOLOGIE', cat: 'Historie', hint: 'Uspořádání v čase', diff: 9 },
+  { word: 'DŮM', cat: 'Bydlení', hint: 'Místo, kde bydlíš', diff: 1 }, { word: 'PES', cat: 'Zvířata', hint: 'Nejlepší přítel člověka', diff: 1 },
+  { word: 'ŘEKA', cat: 'Příroda', hint: 'Tekoucí voda v krajině', diff: 2 }, { word: 'KNIHA', cat: 'Kultura', hint: 'Má stránky a obálku', diff: 2 },
+  { word: 'KOMPAS', cat: 'Cestování', hint: 'Ukazuje světové strany', diff: 4 }, { word: 'KNIHOVNA', cat: 'Místa', hint: 'Půjčovna příběhů', diff: 5 },
+  { word: 'SOUVĚZDÍ', cat: 'Astronomie', hint: 'Skupina hvězd', diff: 7 }, { word: 'METAMORFÓZA', cat: 'Biologie', hint: 'Proměna tvaru', diff: 8 },
   { word: 'SYNCHRONICITA', cat: 'Filozofie', hint: 'Smysluplný souběh jevů', diff: 10 }
 ];
 const CZ_ALPHABET = ['A','Á','B','C','Č','D','Ď','E','É','Ě','F','G','H','CH','I','Í','J','K','L','M','N','Ň','O','Ó','P','Q','R','Ř','S','Š','T','Ť','U','Ú','Ů','V','W','X','Y','Ý','Z','Ž'];
 const HANGMAN_PARTS = ['hp-head','hp-body','hp-larm','hp-rarm','hp-lleg','hp-rleg'];
 let hEntry = null, hGuessed = new Set(), hWrong = 0, hMaxWrong = 6, hOver = false;
-
-function tokenizeWord(w) {
-  const t = [];
-  for (let i = 0; i < w.length; i++) {
-    if (w[i] === 'C' && w[i+1] === 'H') { t.push('CH'); i++; } else t.push(w[i]);
-  }
-  return t;
-}
+function tokenizeWord(w) { const t = []; for (let i = 0; i < w.length; i++) { if (w[i] === 'C' && w[i+1] === 'H') { t.push('CH'); i++; } else t.push(w[i]); } return t; }
 function initHangman() {
   const diff = Number(document.getElementById('hDiff').value || 5);
   hMaxWrong = diff <= 2 ? 9 : diff <= 4 ? 8 : diff <= 6 ? 7 : diff <= 8 ? 6 : 5;
   const pool = HANGMAN_WORDS.filter(w => Math.abs(w.diff - diff) <= 2);
-  const c = pool.length ? pool : HANGMAN_WORDS;
-  hEntry = c[Math.floor(Math.random() * c.length)];
+  hEntry = (pool.length ? pool : HANGMAN_WORDS)[Math.floor(Math.random() * (pool.length ? pool.length : HANGMAN_WORDS.length))];
   hGuessed = new Set(); hWrong = 0; hOver = false;
   document.getElementById('hCategory').textContent = `Kategorie: ${hEntry.cat} • Obtížnost ${diff}/10`;
-  document.getElementById('hHint').textContent = '';
-  renderHangman();
+  document.getElementById('hHint').textContent = ''; renderHangman();
 }
-function revealHangmanHint() {
-  if (hEntry) document.getElementById('hHint').textContent = `Nápověda: ${hEntry.hint}`;
-}
+function revealHangmanHint() { if (hEntry) document.getElementById('hHint').textContent = `Nápověda: ${hEntry.hint}`; }
 function guessHangman(ch) {
-  if (hOver || hGuessed.has(ch)) return;
-  hGuessed.add(ch);
-  const tokens = tokenizeWord(hEntry.word);
-  if (!tokens.includes(ch)) hWrong++;
-  const won = tokens.every(t => hGuessed.has(t));
-  const lost = hWrong >= hMaxWrong;
+  if (hOver || hGuessed.has(ch)) return; hGuessed.add(ch);
+  const tokens = tokenizeWord(hEntry.word); if (!tokens.includes(ch)) hWrong++;
+  const won = tokens.every(t => hGuessed.has(t)), lost = hWrong >= hMaxWrong;
   if (won || lost) { hOver = true; tokens.forEach(t => hGuessed.add(t)); }
   renderHangman(won, lost);
 }
 function renderHangman(won = false, lost = false) {
   const tokens = tokenizeWord(hEntry.word);
-  const st = document.getElementById('hStatus');
-  st.textContent = won ? `Výhra! ${hEntry.word}` : lost ? `Konec — bylo to ${hEntry.word}` : `Oběšenec • Zbývá: ${hMaxWrong - hWrong}`;
+  document.getElementById('hStatus').textContent = won ? `Výhra! ${hEntry.word}` : lost ? `Konec — bylo to ${hEntry.word}` : `Oběšenec • Zbývá: ${hMaxWrong - hWrong}`;
   const vis = Math.min(HANGMAN_PARTS.length, Math.round((hWrong / hMaxWrong) * HANGMAN_PARTS.length));
   HANGMAN_PARTS.forEach((id, i) => document.getElementById(id).style.display = i < vis ? 'block' : 'none');
   document.getElementById('hWord').innerHTML = tokens.map(t => `<span class="hangman-slot">${hGuessed.has(t) ? t : '&nbsp;'}</span>`).join('');
-  document.getElementById('hKeys').innerHTML = CZ_ALPHABET.map(ch => {
-    const used = hGuessed.has(ch);
-    const cls = used ? (tokens.includes(ch) ? 'hit' : 'miss') : '';
-    return `<button type="button" class="hangman-key ${cls}" ${used || hOver ? 'disabled' : ''} onclick="guessHangman('${ch}')">${ch}</button>`;
-  }).join('');
+  document.getElementById('hKeys').innerHTML = CZ_ALPHABET.map(ch => `<button type="button" class="hangman-key ${hGuessed.has(ch) ? (tokens.includes(ch) ? 'hit' : 'miss') : ''}" ${hGuessed.has(ch) || hOver ? 'disabled' : ''} onclick="guessHangman('${ch}')">${ch}</button>`).join('');
 }
 initHangman();
 
-// === Chess (simplified with AI 1–5) ===
 const CHESS_GLYPHS = { r:'♜',n:'♞',b:'♝',q:'♛',k:'♚',p:'♟', R:'♖',N:'♘',B:'♗',Q:'♕',K:'♔',P:'♙' };
 const PIECE_VAL = { p:1,n:3,b:3,r:5,q:9,k:100 };
 let chessBoard = [], chessTurn = 'w', chessSel = null, chessHist = [], chessLast = null;
 function initChess() {
-  chessBoard = [
-    ['r','n','b','q','k','b','n','r'],
-    ['p','p','p','p','p','p','p','p'],
-    ['','','','','','','',''],
-    ['','','','','','','',''],
-    ['','','','','','','',''],
-    ['','','','','','','',''],
-    ['P','P','P','P','P','P','P','P'],
-    ['R','N','B','Q','K','B','N','R']
-  ];
-  chessTurn = 'w'; chessSel = null; chessHist = []; chessLast = null;
-  renderChess();
+  chessBoard = [['r','n','b','q','k','b','n','r'],['p','p','p','p','p','p','p','p'],['','','','','','','',''],['','','','','','','',''],['','','','','','','',''],['','','','','','','',''],['P','P','P','P','P','P','P','P'],['R','N','B','Q','K','B','N','R']];
+  chessTurn = 'w'; chessSel = null; chessHist = []; chessLast = null; renderChess();
 }
 function isWhite(p) { return p && p === p.toUpperCase(); }
 function canChessMove(b, r1, c1, r2, c2) {
-  const p = b[r1][c1]; if (!p) return false;
-  const w = isWhite(p), t = b[r2][c2];
-  if (t && isWhite(t) === w) return false;
-  const dr = r2 - r1, dc = c2 - c1, ar = Math.abs(dr), ac = Math.abs(dc);
-  const type = p.toLowerCase();
-  if (type === 'p') {
-    const dir = w ? -1 : 1, start = w ? 6 : 1;
-    if (dc === 0 && !t && dr === dir) return true;
-    if (dc === 0 && !t && r1 === start && dr === 2*dir && !b[r1+dir][c1]) return true;
-    if (ac === 1 && dr === dir && t) return true;
-    return false;
-  }
+  const p = b[r1][c1]; if (!p) return false; const w = isWhite(p), t = b[r2][c2]; if (t && isWhite(t) === w) return false;
+  const dr = r2 - r1, dc = c2 - c1, ar = Math.abs(dr), ac = Math.abs(dc), type = p.toLowerCase();
+  if (type === 'p') { const dir = w ? -1 : 1, start = w ? 6 : 1; if (dc === 0 && !t && dr === dir) return true; if (dc === 0 && !t && r1 === start && dr === 2*dir && !b[r1+dir][c1]) return true; return ac === 1 && dr === dir && Boolean(t); }
   if (type === 'n') return (ar===2&&ac===1)||(ar===1&&ac===2);
   if (type === 'k') return ar<=1 && ac<=1;
-  const stepOk = (sr, sc) => {
-    let r = r1 + sr, c = c1 + sc;
-    while (r !== r2 || c !== c2) { if (b[r][c]) return false; r += sr; c += sc; }
-    return true;
-  };
+  const stepOk = (sr, sc) => { for (let r=r1+sr,c=c1+sc; r!==r2||c!==c2; r+=sr,c+=sc) if (b[r][c]) return false; return true; };
   if (type === 'r' && (dr===0||dc===0)) return stepOk(Math.sign(dr), Math.sign(dc));
   if (type === 'b' && ar===ac) return stepOk(Math.sign(dr), Math.sign(dc));
   if (type === 'q' && (dr===0||dc===0||ar===ac)) return stepOk(Math.sign(dr), Math.sign(dc));
   return false;
 }
 function clickChessSq(r, c) {
-  if (chessTurn !== 'w') return;
-  const p = chessBoard[r][c];
+  if (chessTurn !== 'w') return; const p = chessBoard[r][c];
   if (chessSel) {
     if (canChessMove(chessBoard, chessSel.r, chessSel.c, r, c)) {
-      chessHist.push(chessBoard.map(row => [...row]));
-      chessBoard[r][c] = chessBoard[chessSel.r][chessSel.c];
-      chessBoard[chessSel.r][chessSel.c] = '';
+      chessHist.push(chessBoard.map(row => [...row])); chessBoard[r][c] = chessBoard[chessSel.r][chessSel.c]; chessBoard[chessSel.r][chessSel.c] = '';
       if (chessBoard[r][c] === 'P' && r === 0) chessBoard[r][c] = 'Q';
-      chessLast = `${r},${c}`; chessSel = null; chessTurn = 'b';
-      renderChess();
-      setTimeout(chessAIMove, 260);
-      return;
+      chessLast = `${r},${c}`; chessSel = null; chessTurn = 'b'; renderChess(); setTimeout(chessAIMove, 260); return;
     }
     chessSel = p && isWhite(p) ? {r,c} : null;
-  } else if (p && isWhite(p)) {
-    chessSel = {r,c};
-  }
+  } else if (p && isWhite(p)) chessSel = {r,c};
   renderChess();
 }
 function chessAIMove() {
   const moves = [];
-  for (let r1=0;r1<8;r1++) for (let c1=0;c1<8;c1++) {
-    const p = chessBoard[r1][c1];
-    if (!p || isWhite(p)) continue;
-    for (let r2=0;r2<8;r2++) for (let c2=0;c2<8;c2++) {
-      if (canChessMove(chessBoard, r1, c1, r2, c2)) {
-        const cap = chessBoard[r2][c2];
-        const score = (cap ? PIECE_VAL[cap.toLowerCase()] : 0) + Math.random() * (0.8 / Number(document.getElementById('chessAI').value));
-        moves.push({r1,c1,r2,c2,score});
-      }
-    }
-  }
+  for (let r1=0;r1<8;r1++) for (let c1=0;c1<8;c1++) { const p = chessBoard[r1][c1]; if (!p || isWhite(p)) continue; for (let r2=0;r2<8;r2++) for (let c2=0;c2<8;c2++) if (canChessMove(chessBoard, r1, c1, r2, c2)) { const cap = chessBoard[r2][c2]; moves.push({r1,c1,r2,c2,score:(cap?PIECE_VAL[cap.toLowerCase()]:0)+Math.random()*(0.8/Number(document.getElementById('chessAI').value))}); } }
   if (!moves.length) { document.getElementById('chessStatus').textContent = 'Konec hry!'; return; }
-  moves.sort((a,b) => b.score - a.score);
-  const mv = moves[0];
-  chessBoard[mv.r2][mv.c2] = chessBoard[mv.r1][mv.c1];
-  chessBoard[mv.r1][mv.c1] = '';
+  moves.sort((a,b) => b.score - a.score); const mv = moves[0];
+  chessBoard[mv.r2][mv.c2] = chessBoard[mv.r1][mv.c1]; chessBoard[mv.r1][mv.c1] = '';
   if (chessBoard[mv.r2][mv.c2] === 'p' && mv.r2 === 7) chessBoard[mv.r2][mv.c2] = 'q';
-  chessLast = `${mv.r2},${mv.c2}`;
-  chessTurn = 'w';
-  renderChess();
+  chessLast = `${mv.r2},${mv.c2}`; chessTurn = 'w'; renderChess();
 }
-function undoChess() {
-  if (!chessHist.length) return;
-  chessBoard = chessHist.pop();
-  chessTurn = 'w'; chessSel = null;
-  renderChess();
-}
+function undoChess() { if (!chessHist.length) return; chessBoard = chessHist.pop(); chessTurn = 'w'; chessSel = null; renderChess(); }
 function renderChess() {
   document.getElementById('chessStatus').textContent = `Šachy • Na tahu: ${chessTurn === 'w' ? 'Bílý' : 'Černý (AI)'}`;
-  const el = document.getElementById('chessBoard');
   let html = '';
-  for (let r=0;r<8;r++) for (let c=0;c<8;c++) {
-    const cls = ((r+c)%2===0?'light':'dark') + (chessSel && chessSel.r===r && chessSel.c===c ? ' sel' : '') + (chessLast === `${r},${c}` ? ' last' : '');
-    html += `<div class="chess-sq ${cls}" onclick="clickChessSq(${r},${c})">${CHESS_GLYPHS[chessBoard[r][c]] || ''}</div>`;
-  }
-  el.innerHTML = html;
+  for (let r=0;r<8;r++) for (let c=0;c<8;c++) html += `<div class="chess-sq ${((r+c)%2===0?'light':'dark')+(chessSel&&chessSel.r===r&&chessSel.c===c?' sel':'')+(chessLast===`${r},${c}`?' last':'')}" onclick="clickChessSq(${r},${c})">${CHESS_GLYPHS[chessBoard[r][c]]||''}</div>`;
+  document.getElementById('chessBoard').innerHTML = html;
 }
 initChess();
 
-// === Gomoku / Tic-tac-toe ===
 let gSize = 11, gWinLen = 5, gBoard = [], gOver = false;
-function initGomoku() {
-  gSize = Number(document.getElementById('gomokuMode').value || 11);
-  gWinLen = gSize === 3 ? 3 : 5;
-  gBoard = Array.from({length: gSize}, () => Array(gSize).fill(''));
-  gOver = false;
-  document.getElementById('gomokuStatus').textContent = `Piškvorky ${gSize}×${gSize} • Na tahu: X`;
-  renderGomoku();
-}
+function initGomoku() { gSize = Number(document.getElementById('gomokuMode').value || 11); gWinLen = gSize === 3 ? 3 : 5; gBoard = Array.from({length:gSize},()=>Array(gSize).fill('')); gOver = false; document.getElementById('gomokuStatus').textContent = `Piškvorky ${gSize}×${gSize} • Na tahu: X`; renderGomoku(); }
 function checkGomokuWin(sym) {
-  const dirs = [[1,0],[0,1],[1,1],[1,-1]];
-  for (let r=0;r<gSize;r++) for (let c=0;c<gSize;c++) {
-    if (gBoard[r][c] !== sym) continue;
-    for (const [dr,dc] of dirs) {
-      let ok = true;
-      for (let k=1;k<gWinLen;k++) {
-        const nr = r+dr*k, nc = c+dc*k;
-        if (nr<0||nc<0||nr>=gSize||nc>=gSize||gBoard[nr][nc]!==sym) { ok = false; break; }
-      }
-      if (ok) return true;
-    }
-  }
+  for (let r=0;r<gSize;r++) for (let c=0;c<gSize;c++) if (gBoard[r][c]===sym) for (const [dr,dc] of [[1,0],[0,1],[1,1],[1,-1]]) { let ok=true; for (let k=1;k<gWinLen;k++){const nr=r+dr*k,nc=c+dc*k; if(nr<0||nc<0||nr>=gSize||nc>=gSize||gBoard[nr][nc]!==sym){ok=false;break;}} if(ok) return true; }
   return false;
 }
-function clickGomoku(r, c) {
-  if (gOver || gBoard[r][c]) return;
-  gBoard[r][c] = 'X';
-  if (checkGomokuWin('X')) { gOver = true; document.getElementById('gomokuStatus').textContent = 'Vyhrál jsi! 🎉'; renderGomoku(); return; }
-  renderGomoku();
-  setTimeout(gomokuAIMove, 180);
-}
+function clickGomoku(r,c) { if (gOver||gBoard[r][c]) return; gBoard[r][c]='X'; if (checkGomokuWin('X')){gOver=true;document.getElementById('gomokuStatus').textContent='Vyhrál jsi! 🎉';renderGomoku();return;} renderGomoku(); setTimeout(gomokuAIMove,180); }
 function gomokuAIMove() {
-  if (gOver) return;
-  const empty = [];
-  for (let r=0;r<gSize;r++) for (let c=0;c<gSize;c++) if (!gBoard[r][c]) empty.push({r,c});
-  if (!empty.length) { gOver = true; document.getElementById('gomokuStatus').textContent = 'Remíza!'; return; }
-  const aiLvl = Number(document.getElementById('gomokuAI').value || 3);
-  let best = empty[Math.floor(Math.random()*empty.length)], bestScore = -1;
-  if (aiLvl >= 2) {
-    for (const cell of empty) {
-      let score = Math.random();
-      for (const sym of ['O','X']) {
-        gBoard[cell.r][cell.c] = sym;
-        if (checkGomokuWin(sym)) score += sym === 'O' ? 1000 : 800;
-        gBoard[cell.r][cell.c] = '';
-      }
-      for (const [dr,dc] of [[1,0],[0,1],[1,1],[1,-1]]) {
-        const nr=cell.r+dr, nc=cell.c+dc;
-        if (nr>=0&&nc>=0&&nr<gSize&&nc<gSize&&gBoard[nr][nc]) score += 1.5;
-      }
-      if (score > bestScore) { bestScore = score; best = cell; }
-    }
-  }
-  gBoard[best.r][best.c] = 'O';
-  if (checkGomokuWin('O')) { gOver = true; document.getElementById('gomokuStatus').textContent = 'Vyhrála AI (O)'; }
-  renderGomoku();
+  if (gOver) return; const empty=[]; for(let r=0;r<gSize;r++)for(let c=0;c<gSize;c++)if(!gBoard[r][c])empty.push({r,c});
+  if (!empty.length){gOver=true;document.getElementById('gomokuStatus').textContent='Remíza!';return;}
+  const aiLvl = Number(document.getElementById('gomokuAI').value||3); let best=empty[Math.floor(Math.random()*empty.length)], bestScore=-1;
+  if (aiLvl>=2) for (const cell of empty) { let score=Math.random(); for(const sym of['O','X']){gBoard[cell.r][cell.c]=sym;if(checkGomokuWin(sym))score+=sym==='O'?1000:800;gBoard[cell.r][cell.c]='';} if(score>bestScore){bestScore=score;best=cell;} }
+  gBoard[best.r][best.c]='O'; if(checkGomokuWin('O')){gOver=true;document.getElementById('gomokuStatus').textContent='Vyhrála AI (O)';} renderGomoku();
 }
-function renderGomoku() {
-  const el = document.getElementById('gomokuBoard');
-  el.style.gridTemplateColumns = `repeat(${gSize}, 1fr)`;
-  el.innerHTML = gBoard.map((row, r) => row.map((v, c) =>
-    `<button type="button" class="gomoku-cell ${v.toLowerCase()}" style="font-size:${gSize===3?'2.2rem':'1rem'};" onclick="clickGomoku(${r},${c})">${v}</button>`
-  ).join('')).join('');
-}
+function renderGomoku() { const el=document.getElementById('gomokuBoard'); el.style.gridTemplateColumns=`repeat(${gSize},1fr)`; el.innerHTML=gBoard.map((row,r)=>row.map((v,c)=>`<button type="button" class="gomoku-cell ${v.toLowerCase()}" style="font-size:${gSize===3?'2.2rem':'1rem'};" onclick="clickGomoku(${r},${c})">${v}</button>`).join('')).join(''); }
 initGomoku();
 
 // === Photo Editor ===
-const pCanvas = document.getElementById('photoCanvas');
-const pCtx = pCanvas.getContext('2d');
-let pImg = null, pRot = 0, pFlip = 1, pDraw = false, pDrawing = false;
-let pOverlays = []; // {type:'stroke'|'sticker', ...}
-
+const pCanvas = document.getElementById('photoCanvas'), pCtx = pCanvas.getContext('2d');
+let pImg = null, pRot = 0, pFlip = 1, pDraw = false, pDrawing = false, pOverlays = [], lastPt = null;
 function loadDemoPhoto() {
-  const c = document.createElement('canvas');
-  c.width = 520; c.height = 320;
-  const ctx = c.getContext('2d');
-  const g = ctx.createLinearGradient(0, 0, 520, 320);
-  g.addColorStop(0, '#1d4ed8'); g.addColorStop(1, '#0ea5e9');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, 520, 320);
-  ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(410, 80, 40, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.moveTo(0,320); ctx.lineTo(150,180); ctx.lineTo(290,260); ctx.lineTo(420,170); ctx.lineTo(520,240); ctx.lineTo(520,320); ctx.fill();
-  const img = new Image();
-  img.onload = () => { pImg = img; pOverlays = []; renderPhoto(); };
-  img.src = c.toDataURL();
+  const c = document.createElement('canvas'); c.width = 520; c.height = 320; const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0,0,520,320); g.addColorStop(0,'#1d4ed8'); g.addColorStop(1,'#0ea5e9'); ctx.fillStyle = g; ctx.fillRect(0,0,520,320);
+  ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(410,80,40,0,Math.PI*2); ctx.fill();
+  const img = new Image(); img.onload = () => { pImg = img; pOverlays = []; renderPhoto(); }; img.src = c.toDataURL();
 }
-function handlePhotoUpload(e) {
-  const file = e.target.files?.[0];
-  if (!file) return;
-  const img = new Image();
-  img.onload = () => { pImg = img; pOverlays = []; renderPhoto(); };
-  img.src = URL.createObjectURL(file);
-}
+function handlePhotoUpload(e) { const file = e.target.files?.[0]; if (!file) return; const img = new Image(); img.onload = () => { pImg = img; pOverlays = []; renderPhoto(); }; img.src = URL.createObjectURL(file); }
 function renderPhoto() {
-  const b = document.getElementById('fBright').value;
-  const ct = document.getElementById('fContrast').value;
-  const s = document.getElementById('fSat').value;
-  const sp = document.getElementById('fSepia').value;
-  pCtx.save();
-  pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
-  pCtx.filter = `brightness(${b}%) contrast(${ct}%) saturate(${s}%) sepia(${sp}%)`;
-  if (pImg) {
-    pCtx.translate(pCanvas.width/2, pCanvas.height/2);
-    pCtx.rotate(pRot * Math.PI / 180);
-    pCtx.scale(pFlip, 1);
-    const scale = Math.min(pCanvas.width / pImg.width, pCanvas.height / pImg.height);
-    const w = pImg.width * scale, h = pImg.height * scale;
-    pCtx.drawImage(pImg, -w/2, -h/2, w, h);
-  }
+  pCtx.save(); pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);
+  pCtx.filter = `brightness(${document.getElementById('fBright').value}%) contrast(${document.getElementById('fContrast').value}%) saturate(${document.getElementById('fSat').value}%) sepia(${document.getElementById('fSepia').value}%)`;
+  if (pImg) { pCtx.translate(pCanvas.width/2,pCanvas.height/2); pCtx.rotate(pRot*Math.PI/180); pCtx.scale(pFlip,1); const scale = Math.min(pCanvas.width/pImg.width,pCanvas.height/pImg.height); pCtx.drawImage(pImg,-pImg.width*scale/2,-pImg.height*scale/2,pImg.width*scale,pImg.height*scale); }
   pCtx.restore();
-  for (const ov of pOverlays) {
-    if (ov.type === 'sticker') {
-      pCtx.font = '42px sans-serif';
-      pCtx.fillText(ov.text, ov.x, ov.y);
-    } else if (ov.type === 'line') {
-      pCtx.strokeStyle = ov.color; pCtx.lineWidth = 4; pCtx.lineCap = 'round';
-      pCtx.beginPath(); pCtx.moveTo(ov.x1, ov.y1); pCtx.lineTo(ov.x2, ov.y2); pCtx.stroke();
-    }
-  }
+  for (const ov of pOverlays) { if (ov.type==='sticker'){pCtx.font='42px sans-serif';pCtx.fillText(ov.text,ov.x,ov.y);} else if(ov.type==='line'){pCtx.strokeStyle=ov.color;pCtx.lineWidth=4;pCtx.lineCap='round';pCtx.beginPath();pCtx.moveTo(ov.x1,ov.y1);pCtx.lineTo(ov.x2,ov.y2);pCtx.stroke();} }
 }
 function rotatePhoto() { pRot = (pRot + 90) % 360; renderPhoto(); }
 function flipPhoto() { pFlip *= -1; renderPhoto(); }
-function togglePhotoDraw() {
-  pDraw = !pDraw;
-  document.getElementById('drawToggleBtn').textContent = `✏️ Kreslit: ${pDraw ? 'Zap' : 'Vyp'}`;
-}
-function addPhotoSticker(emoji) {
-  pOverlays.push({ type: 'sticker', text: emoji, x: 40 + Math.random()*380, y: 60 + Math.random()*200 });
-  renderPhoto();
-}
-function resetPhoto() {
-  pRot = 0; pFlip = 1; pOverlays = [];
-  document.getElementById('fBright').value = 100;
-  document.getElementById('fContrast').value = 100;
-  document.getElementById('fSat').value = 100;
-  document.getElementById('fSepia').value = 0;
-  renderPhoto();
-}
-function downloadPhoto() {
-  const a = document.createElement('a');
-  a.download = 'upravena-fotka.png';
-  a.href = pCanvas.toDataURL('image/png');
-  a.click();
-}
-let lastPt = null;
-function getCanvasPt(e) {
-  const r = pCanvas.getBoundingClientRect();
-  return { x: (e.clientX - r.left) * (pCanvas.width / r.width), y: (e.clientY - r.top) * (pCanvas.height / r.height) };
-}
-pCanvas.addEventListener('pointerdown', e => { if (!pDraw) return; pDrawing = true; lastPt = getCanvasPt(e); });
-pCanvas.addEventListener('pointermove', e => {
-  if (!pDraw || !pDrawing || !lastPt) return;
-  const pt = getCanvasPt(e);
-  pOverlays.push({ type: 'line', color: document.getElementById('drawColor').value, x1: lastPt.x, y1: lastPt.y, x2: pt.x, y2: pt.y });
-  lastPt = pt; renderPhoto();
-});
-window.addEventListener('pointerup', () => { pDrawing = false; lastPt = null; });
+function togglePhotoDraw() { pDraw = !pDraw; document.getElementById('drawToggleBtn').textContent = `✏️ Kreslit: ${pDraw ? 'Zap' : 'Vyp'}`; }
+function addPhotoSticker(emoji) { pOverlays.push({type:'sticker',text:emoji,x:40+Math.random()*380,y:60+Math.random()*200}); renderPhoto(); }
+function resetPhoto() { pRot=0; pFlip=1; pOverlays=[]; ['fBright','fContrast','fSat'].forEach(id=>document.getElementById(id).value=100); document.getElementById('fSepia').value=0; renderPhoto(); }
+function downloadPhoto() { const a=document.createElement('a'); a.download='upravena-fotka.png'; a.href=pCanvas.toDataURL('image/png'); a.click(); }
+function getCanvasPt(e) { const r=pCanvas.getBoundingClientRect(); return {x:(e.clientX-r.left)*(pCanvas.width/r.width),y:(e.clientY-r.top)*(pCanvas.height/r.height)}; }
+pCanvas.addEventListener('pointerdown', e => { if (!pDraw) return; pDrawing=true; lastPt=getCanvasPt(e); });
+pCanvas.addEventListener('pointermove', e => { if (!pDraw||!pDrawing||!lastPt) return; const pt=getCanvasPt(e); pOverlays.push({type:'line',color:document.getElementById('drawColor').value,x1:lastPt.x,y1:lastPt.y,x2:pt.x,y2:pt.y}); lastPt=pt; renderPhoto(); });
+window.addEventListener('pointerup', () => { pDrawing=false; lastPt=null; });
 loadDemoPhoto();
 </script>
 </body>
