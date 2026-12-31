@@ -575,19 +575,28 @@
   <section id="view-www" class="view">
     <div class="card">
       <div class="between" style="margin-bottom:8px;">
-        <strong>🌍 WWW Rychlý rozcestník</strong>
+        <strong>🌍 WWW — Zprávy & odkazy</strong>
         <button class="btn" onclick="go('home')">← Domů</button>
       </div>
       <div class="row" style="margin-bottom:10px;">
-        <input class="input" id="wwwUrl" placeholder="https://www.seznam.cz" style="flex:1;" />
+        <input class="input" id="wwwUrl" placeholder="https://www.idnes.cz" style="flex:1;" />
         <button class="btn btn-ac" onclick="openWWW()">Otevřít</button>
       </div>
       <div class="row">
-        <a class="btn" href="https://www.seznam.cz" target="_blank" style="text-decoration:none;">Seznam</a>
-        <a class="btn" href="https://www.google.com" target="_blank" style="text-decoration:none;">Google</a>
-        <a class="btn" href="https://www.novinky.cz" target="_blank" style="text-decoration:none;">Novinky</a>
-        <a class="btn" href="https://cs.wikipedia.org" target="_blank" style="text-decoration:none;">Wikipedie</a>
+        <a class="btn" href="https://www.idnes.cz" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">iDNES.cz</a>
+        <a class="btn" href="https://zpravy.aktualne.cz" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Aktuálně.cz</a>
+        <a class="btn" href="https://www.echo24.cz" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Echo24.cz</a>
+        <a class="btn" href="https://cs.wikipedia.org" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Wikipedie</a>
       </div>
+    </div>
+
+    <div class="card">
+      <div class="between" style="margin-bottom:8px;">
+        <strong>📰 Hlavní zprávy (Česko & svět)</strong>
+        <button class="btn" onclick="loadWorldNews(true)">↻ Načíst</button>
+      </div>
+      <div id="newsStatus" class="muted" style="margin-bottom:6px;">Zdroje: iDNES.cz, Aktuálně.cz, Echo24.cz</div>
+      <div id="newsFeedList"></div>
     </div>
   </section>
 </main>
@@ -676,6 +685,7 @@
     if (view === 'birthdays') renderBdays();
     if (view === 'alarm') renderAlarms();
     if (view === 'radio') renderRadioFavorites();
+    if (view === 'www') loadWorldNews(false);
     window.scrollTo(0, 0);
   }
 
@@ -1546,11 +1556,56 @@
   }
   initChess();
 
+  const FALLBACK_NEWS = [
+    { source: 'Aktuálně.cz', title: 'Trump řeší s poradci další kroky vůči Íránu, ve hře jsou nové údery', url: 'https://zpravy.aktualne.cz/zahranici/a-co-dal-trump-resi-s-poradci-dalsi-kroky-vuci-iranu-ve-hre-jsou-nove-udery/r~aaa2964e3d0b979509c3e27544b068d8/', date: '31. 12. 2026' },
+    { source: 'Aktuálně.cz', title: 'Průšvih, a bude hůř. Začne to padat jak na běžícím páse, popsal expert digitální hrozbu', url: 'https://zpravy.aktualne.cz/domaci/prusvih-a-bude-hur-zacne-to-padat-jak-na-bezicim-pase-popsal-expert-digitalni-hrozbu/r~aaa2900a09aff832bcdfbab3662a0dd7/', date: '30. 12. 2026' },
+    { source: 'Echo24.cz', title: 'Archiv a přehled zpráv Týdeníku Echo 2026', url: 'https://tydenik.echo24.cz/archiv/2026', date: '12/2026' },
+    { source: 'iDNES.cz', title: 'Hlavní zpravodajství z domova a ze světa', url: 'https://www.idnes.cz', date: 'Aktuálně' }
+  ];
+  const NEWS_FEEDS = [
+    { source: 'iDNES.cz', url: 'https://servis.idnes.cz/rss.aspx?c=zpravodaj' },
+    { source: 'Aktuálně.cz', url: 'https://zpravy.aktualne.cz/rss/' },
+    { source: 'Echo24.cz', url: 'https://www.echo24.cz/rss' }
+  ];
+  function renderNewsList(items, note) {
+    document.getElementById('newsStatus').textContent = note;
+    document.getElementById('newsFeedList').innerHTML = items.slice(0, 12).map(it => `
+      <div class="news-item">
+        <div class="muted">${escapeAttr(it.source)}${it.date ? ' • ' + escapeAttr(it.date) : ''}</div>
+        <a href="${escapeAttr(it.url)}" target="_blank" rel="noopener noreferrer">${escapeAttr(it.title)}</a>
+      </div>`).join('');
+  }
+  async function loadWorldNews(force = false) {
+    const cached = safeGet('moje_appka_news_cache', null);
+    const ts = safeGet('moje_appka_news_ts', 0);
+    if (cached && cached.length) renderNewsList(cached, 'Zobrazeny uložené titulky (iDNES.cz, Aktuálně.cz, Echo24.cz)');
+    if (!force && Date.now() - ts < 15 * 60 * 1000) return;
+
+    const collected = [];
+    for (const feed of NEWS_FEEDS) {
+      try {
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`);
+        if (!res.ok) continue;
+        const json = await res.json();
+        (json.items || []).slice(0, 4).forEach(it => {
+          if (it.title && it.link) collected.push({ source: feed.source, title: it.title.trim(), url: it.link, date: (it.pubDate || '').slice(0, 16) });
+        });
+      } catch {}
+    }
+    if (collected.length) {
+      safeSet('moje_appka_news_cache', collected);
+      safeSet('moje_appka_news_ts', Date.now());
+      renderNewsList(collected, 'Aktuální RSS titulky (iDNES.cz, Aktuálně.cz, Echo24.cz)');
+    } else if (!cached) {
+      renderNewsList(FALLBACK_NEWS, 'RSS proxy nedostupné — přehled zpráv z Česka a světa');
+    }
+  }
+
   function openWWW() {
     let u = document.getElementById('wwwUrl').value.trim();
     if (!u) return;
     if (!/^https?:\/\//.test(u)) u = 'https://' + u;
-    window.open(u, '_blank');
+    window.open(u, '_blank', 'noopener,noreferrer');
   }
 </script>
 </body>
