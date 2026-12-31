@@ -359,7 +359,7 @@
     touch-action: none;
   }
 
-  /* Bottom dock */
+  /* Bottom dock (6 items) */
   .bottom-dock {
     position: fixed;
     left: 0;
@@ -368,7 +368,7 @@
     background: var(--s1);
     border-top: 1px solid var(--bd);
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     z-index: 50;
   }
@@ -380,7 +380,7 @@
     flex-direction: column;
     align-items: center;
     gap: 2px;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     padding: 4px 2px;
     cursor: pointer;
     border-radius: 8px;
@@ -390,7 +390,7 @@
     font-weight: 700;
     background: var(--s2);
   }
-  .dock-ico { font-size: 1.15rem; line-height: 1; }
+  .dock-ico { font-size: 1.1rem; line-height: 1; }
 </style>
 </head>
 <body data-layout="bento">
@@ -442,13 +442,17 @@
           <span class="tile-title">🖼️ Úprava fotek</span>
           <span class="tile-sub">Filtry, kreslení, samolepky</span>
         </button>
+        <button type="button" class="tile" onclick="openView('web')">
+          <span class="tile-title">🌐 WWW</span>
+          <span class="tile-sub" id="tileWebSub">Wikipedie, Mapy.cz, YT audio</span>
+        </button>
         <button type="button" class="tile" onclick="openView('birthdays')">
           <span class="tile-title">🎂 Narozeniny &amp; Svátky</span>
           <span class="tile-sub">Dnes: Silvestr</span>
         </button>
         <button type="button" class="tile" onclick="openView('wisdom')">
           <span class="tile-title">🪷 Moudrost dne</span>
-          <span class="tile-sub">Pataňdžaliho Jógasútry</span>
+          <span class="tile-sub" id="tileWisdomSub">Keltské, čínské, indické, české</span>
         </button>
       </div>
     </aside>
@@ -677,6 +681,39 @@
         </div>
       </section>
 
+      <!-- VIEW: WWW -->
+      <section id="view-web" class="view">
+        <div class="card">
+          <div class="between" style="margin-bottom:8px;">
+            <strong>🌐 WWW záložky &amp; hledání</strong>
+            <button type="button" class="btn btn-sm" onclick="resetWebLinks()">↺ Výchozí</button>
+          </div>
+          <div class="row" style="margin-bottom:8px;">
+            <input type="text" id="webSearchInput" class="input" placeholder="Hledat na Wikipedii nebo Google…" style="flex:1;min-width:180px;" onkeydown="if(event.key==='Enter')searchWiki();" />
+            <button type="button" class="btn btn-ac btn-sm" onclick="searchWiki()">Wikipedie</button>
+            <button type="button" class="btn btn-sm" onclick="searchGoogle()">Google</button>
+          </div>
+          <div class="row" style="margin-bottom:8px;">
+            <input type="text" id="webTitleInput" class="input" placeholder="Název (např. Wikipedie)" style="flex:1;min-width:120px;" />
+            <input type="url" id="webUrlInput" class="input" placeholder="https://..." style="flex:2;min-width:180px;" />
+            <button type="button" class="btn btn-ok" onclick="addWebLink()">+ Přidat</button>
+          </div>
+          <div id="webLinksList"></div>
+
+          <hr style="border:none;border-top:1px solid var(--bd);margin:12px 0;" />
+          <div class="between" style="margin-bottom:6px;">
+            <strong>🎵 YouTube hudba (bez obrazu)</strong>
+            <button type="button" class="btn btn-sm btn-er" onclick="stopYtAudio()">■ Stop</button>
+          </div>
+          <div class="row" style="margin-bottom:6px;">
+            <input type="text" id="ytAudioInput" class="input" placeholder="Vlož YouTube odkaz nebo ID videa…" style="flex:1;min-width:180px;" />
+            <button type="button" class="btn btn-ok btn-sm" onclick="playYtAudio()">▶ Přehrát audio</button>
+          </div>
+          <div id="ytAudioStatus" class="muted" style="margin-bottom:4px;">Režim bez obrazu: přehrávač je skrytý (1×1 px).</div>
+          <div id="ytAudioFrameWrap" style="width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;"></div>
+        </div>
+      </section>
+
       <!-- VIEW: BIRTHDAYS -->
       <section id="view-birthdays" class="view">
         <div class="card">
@@ -689,9 +726,35 @@
       <!-- VIEW: WISDOM -->
       <section id="view-wisdom" class="view">
         <div class="card">
-          <strong>🪷 Moudrost dne</strong>
-          <p style="font-size:1.05rem;font-weight:600;margin:8px 0 4px;">„Yogaś citta-vṛtti-nirodhaḥ“</p>
-          <p class="muted" style="margin:0;">Jóga je zastavení (zklidnění) neklidných pohybů mysli. — Pataňdžali, Jógasútry I.2</p>
+          <div class="between" style="margin-bottom:8px;">
+            <strong>🪷 Moudrost dne</strong>
+            <div class="row" style="gap:4px;">
+              <button type="button" class="btn btn-sm" id="btnCopyWisdom" onclick="copyCurrentWisdom()">Kopírovat</button>
+              <button type="button" class="btn btn-sm" id="btnFavWisdom" onclick="toggleWisdomFavorite()">☆ Uložit</button>
+              <button type="button" class="btn btn-ac btn-sm" onclick="nextWisdom()">↻ Další moudro</button>
+            </div>
+          </div>
+          <div class="row" id="wisdomTraditionBar" style="margin-bottom:8px;gap:4px;">
+            <button type="button" class="btn btn-sm layout-btn-active" data-wtrad="all" onclick="setWisdomTradition('all')">Vše</button>
+            <button type="button" class="btn btn-sm" data-wtrad="keltske" onclick="setWisdomTradition('keltske')">Keltské</button>
+            <button type="button" class="btn btn-sm" data-wtrad="cinske" onclick="setWisdomTradition('cinske')">Čínské</button>
+            <button type="button" class="btn btn-sm" data-wtrad="indicke" onclick="setWisdomTradition('indicke')">Indické</button>
+            <button type="button" class="btn btn-sm" data-wtrad="ceske" onclick="setWisdomTradition('ceske')">České</button>
+          </div>
+          <div class="between" style="margin-bottom:6px;">
+            <span id="wisdomTraditionLabel" class="badge">Indické</span>
+            <span id="wisdomFavStatus" class="muted" style="color:var(--ac);" aria-live="polite"></span>
+          </div>
+          <p id="wisdomQuote" style="font-size:1.05rem;font-weight:600;margin:6px 0 4px;"></p>
+          <p id="wisdomSource" class="muted" style="margin:0;"></p>
+        </div>
+
+        <div class="card">
+          <div class="between" style="margin-bottom:6px;">
+            <strong>★ Oblíbená moudra</strong>
+            <span id="wisdomFavCount" class="muted">0</span>
+          </div>
+          <div id="wisdomFavoritesList" class="muted">Zatím žádná uložená moudra.</div>
         </div>
       </section>
     </main>
@@ -705,6 +768,7 @@
   <button type="button" class="dock-btn" data-dock="radio" onclick="openView('radio')"><span class="dock-ico">📻</span>Rádio</button>
   <button type="button" class="dock-btn" data-dock="games" onclick="openView('games')"><span class="dock-ico">🎮</span>Hry</button>
   <button type="button" class="dock-btn" data-dock="photo" onclick="openView('photo')"><span class="dock-ico">🖼️</span>Fotky</button>
+  <button type="button" class="dock-btn" data-dock="web" onclick="openView('web')"><span class="dock-ico">🌐</span>WWW</button>
 </nav>
 
 <script>
@@ -720,6 +784,27 @@ function safeSet(key, val) {
 }
 function escapeAttr(str) {
   return String(str || '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+async function copyTextToClipboard(text) {
+  if (!text) return false;
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch { return false; }
 }
 
 // === Navigation & Header ===
@@ -768,6 +853,272 @@ function tickClock() {
 }
 tickClock();
 setInterval(tickClock, 1000);
+
+// === Wisdom Database & Favorites ===
+const WISDOM_DB = [
+  { trad: 'indicke', label: 'Indické', quote: '„Yogaś citta-vṛtti-nirodhaḥ“', src: 'Jóga je zklidnění pohybů mysli. — Pataňdžali, Jógasútry I.2' },
+  { trad: 'indicke', label: 'Indické', quote: '„Karmanye vadhikaraste ma phaleshu kadachana.“', src: 'Máš právo na samotný čin, ne na jeho plody. — Bhagavadgíta' },
+  { trad: 'keltske', label: 'Keltské', quote: '„Síla řeky není v hluku, ale v tom, že nikdy nepřestane téci.“', src: 'Keltské přísloví' },
+  { trad: 'keltske', label: 'Keltské', quote: '„Kdo jde pomalu, všimne si, kde rostou byliny.“', src: 'Keltské přísloví' },
+  { trad: 'cinske', label: 'Čínské', quote: '„I cesta dlouhá tisíc mil začíná prvním krokem.“', src: 'Tao Te ťing' },
+  { trad: 'cinske', label: 'Čínské', quote: '„Když fouká vítr změny, jedni staví zdi, druzí větrné mlýny.“', src: 'Čínské přísloví' },
+  { trad: 'ceske', label: 'České', quote: '„Ranní ptáče dál doskáče, ale večerní si víc zazpívá.“', src: 'Česká lidová moudrost' },
+  { trad: 'ceske', label: 'České', quote: '„Kdo chce kam, pomozme mu tam.“', src: 'České přísloví' }
+];
+const WISDOM_FAVS_KEY = 'moje_appka_wisdom_favs';
+let wisdomTrad = 'all';
+let wisdomIndex = 0;
+let wisdomFavorites = safeGet(WISDOM_FAVS_KEY, []);
+if (!Array.isArray(wisdomFavorites)) wisdomFavorites = [];
+let wisdomFavTimer = null;
+
+function getWisdomPool() {
+  return wisdomTrad === 'all' ? WISDOM_DB : WISDOM_DB.filter(w => w.trad === wisdomTrad);
+}
+function getCurrentWisdomItem() {
+  const pool = getWisdomPool();
+  return pool[wisdomIndex % pool.length] || WISDOM_DB[0];
+}
+function getWisdomKey(item) {
+  return `${item?.trad || ''}::${item?.quote || ''}`;
+}
+function formatWisdomForClipboard(item) {
+  const quote = String(item?.quote || '').trim();
+  const src = String(item?.src || '').trim();
+  const label = String(item?.label || '').trim();
+  if (!quote) return '';
+  return src ? `${quote}\n${src}${label ? ` (${label})` : ''}` : quote;
+}
+function setWisdomFavStatus(msg) {
+  const el = document.getElementById('wisdomFavStatus');
+  if (!el) return;
+  el.textContent = msg || '';
+  if (wisdomFavTimer) { clearTimeout(wisdomFavTimer); wisdomFavTimer = null; }
+  if (msg) {
+    wisdomFavTimer = setTimeout(() => {
+      if (el.textContent === msg) el.textContent = '';
+      wisdomFavTimer = null;
+    }, 2200);
+  }
+}
+function syncWisdomFavoriteButton() {
+  const btn = document.getElementById('btnFavWisdom');
+  if (!btn) return;
+  const key = getWisdomKey(getCurrentWisdomItem());
+  const isFav = wisdomFavorites.some(w => getWisdomKey(w) === key);
+  btn.textContent = isFav ? '★ Uloženo' : '☆ Uložit';
+  btn.classList.toggle('layout-btn-active', isFav);
+}
+function renderWisdom() {
+  const item = getCurrentWisdomItem();
+  document.getElementById('wisdomTraditionLabel').textContent = item.label;
+  document.getElementById('wisdomQuote').textContent = item.quote;
+  document.getElementById('wisdomSource').textContent = item.src;
+  const sub = document.getElementById('tileWisdomSub');
+  if (sub) sub.textContent = `${item.label} • ${item.quote.slice(0, 34)}…`;
+  syncWisdomFavoriteButton();
+}
+function nextWisdom() {
+  const pool = getWisdomPool();
+  wisdomIndex = (wisdomIndex + 1) % pool.length;
+  renderWisdom();
+}
+function setWisdomTradition(trad) {
+  if (!['all', 'keltske', 'cinske', 'indicke', 'ceske'].includes(trad)) return;
+  wisdomTrad = trad;
+  wisdomIndex = 0;
+  document.querySelectorAll('[data-wtrad]').forEach(btn => {
+    btn.classList.toggle('layout-btn-active', btn.getAttribute('data-wtrad') === trad);
+  });
+  renderWisdom();
+}
+function toggleWisdomFavorite() {
+  const item = getCurrentWisdomItem();
+  const key = getWisdomKey(item);
+  const idx = wisdomFavorites.findIndex(w => getWisdomKey(w) === key);
+  if (idx >= 0) {
+    wisdomFavorites.splice(idx, 1);
+    setWisdomFavStatus('Odebráno z oblíbených');
+  } else {
+    wisdomFavorites.unshift({ ...item });
+    setWisdomFavStatus('Uloženo do oblíbených');
+  }
+  safeSet(WISDOM_FAVS_KEY, wisdomFavorites);
+  syncWisdomFavoriteButton();
+  renderWisdomFavorites();
+}
+function removeWisdomFavorite(idx) {
+  if (!wisdomFavorites[idx]) return;
+  wisdomFavorites.splice(idx, 1);
+  safeSet(WISDOM_FAVS_KEY, wisdomFavorites);
+  setWisdomFavStatus('Odebráno z oblíbených');
+  syncWisdomFavoriteButton();
+  renderWisdomFavorites();
+}
+function focusWisdomFavorite(idx) {
+  const target = wisdomFavorites[idx];
+  if (!target) return;
+  const poolIdx = WISDOM_DB.findIndex(w => getWisdomKey(w) === getWisdomKey(target));
+  if (poolIdx < 0) return;
+  wisdomTrad = 'all';
+  wisdomIndex = poolIdx;
+  document.querySelectorAll('[data-wtrad]').forEach(btn => {
+    btn.classList.toggle('layout-btn-active', btn.getAttribute('data-wtrad') === 'all');
+  });
+  renderWisdom();
+}
+async function copyCurrentWisdom() {
+  const btn = document.getElementById('btnCopyWisdom');
+  const copied = await copyTextToClipboard(formatWisdomForClipboard(getCurrentWisdomItem()));
+  if (btn) {
+    const prev = btn.textContent;
+    btn.textContent = copied ? 'Zkopírováno ✓' : 'Chyba';
+    setTimeout(() => { btn.textContent = prev; }, 1400);
+  }
+  setWisdomFavStatus(copied ? 'Moudro zkopírováno do schránky' : 'Kopírování se nepodařilo');
+}
+async function copyWisdomFavorite(idx, btnEl) {
+  const item = wisdomFavorites[idx];
+  if (!item) return;
+  const copied = await copyTextToClipboard(formatWisdomForClipboard(item));
+  if (btnEl) {
+    const prev = btnEl.textContent;
+    btnEl.textContent = copied ? '✓' : '!';
+    setTimeout(() => { btnEl.textContent = prev; }, 1400);
+  }
+  setWisdomFavStatus(copied ? 'Oblíbené moudro zkopírováno' : 'Kopírování se nepodařilo');
+}
+function renderWisdomFavorites() {
+  const list = document.getElementById('wisdomFavoritesList');
+  const count = document.getElementById('wisdomFavCount');
+  if (count) count.textContent = String(wisdomFavorites.length);
+  if (!list) return;
+  if (!wisdomFavorites.length) {
+    list.innerHTML = 'Zatím žádná uložená moudra.';
+    return;
+  }
+  list.innerHTML = wisdomFavorites.map((item, idx) => `
+    <div class="between" style="padding:6px 0;border-bottom:1px solid var(--bd);gap:8px;">
+      <div style="min-width:0;">
+        <div style="color:var(--tx);font-weight:600;">${escapeAttr(item.quote)}</div>
+        <div class="muted">${escapeAttr(item.label)} • ${escapeAttr(item.src)}</div>
+      </div>
+      <div class="row" style="gap:4px;flex-shrink:0;">
+        <button type="button" class="btn btn-sm" onclick="copyWisdomFavorite(${idx}, this)">Kopírovat</button>
+        <button type="button" class="btn btn-sm" onclick="focusWisdomFavorite(${idx})">Zobrazit</button>
+        <button type="button" class="btn btn-sm btn-er" onclick="removeWisdomFavorite(${idx})">×</button>
+      </div>
+    </div>
+  `).join('');
+}
+renderWisdom();
+renderWisdomFavorites();
+
+// === WWW Links & YouTube Audio-only ===
+const WEB_LINKS_KEY = 'moje_appka_web_links_v2';
+const DEFAULT_WEB_LINKS = [
+  { title: 'Wikipedie', url: 'https://cs.wikipedia.org' },
+  { title: 'Seznam.cz', url: 'https://www.seznam.cz' },
+  { title: 'Google', url: 'https://www.google.com' },
+  { title: 'Mapy.cz', url: 'https://mapy.cz' },
+  { title: 'Překladač', url: 'https://translate.google.cz' },
+  { title: 'ČHMÚ', url: 'https://www.chmi.cz' },
+  { title: 'iDNES', url: 'https://www.idnes.cz' },
+  { title: 'Seznam Zprávy', url: 'https://www.seznamzpravy.cz' },
+  { title: 'YouTube', url: 'https://www.youtube.com' }
+];
+let webLinks = safeGet(WEB_LINKS_KEY, DEFAULT_WEB_LINKS.map(x => ({ ...x })));
+if (!Array.isArray(webLinks)) webLinks = DEFAULT_WEB_LINKS.map(x => ({ ...x }));
+
+function normalizeWebUrl(raw) {
+  const trimmed = String(raw || '').trim();
+  if (!trimmed) return '';
+  try {
+    const url = new URL(/^https?:\/\//i.test(trimmed) ? trimmed : 'https://' + trimmed);
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+  } catch { return ''; }
+}
+function searchWiki() {
+  const q = document.getElementById('webSearchInput').value.trim();
+  if (!q) return;
+  window.open('https://cs.wikipedia.org/wiki/Special:Search?search=' + encodeURIComponent(q), '_blank', 'noopener,noreferrer');
+}
+function searchGoogle() {
+  const q = document.getElementById('webSearchInput').value.trim();
+  if (!q) return;
+  window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener,noreferrer');
+}
+function addWebLink() {
+  const titleEl = document.getElementById('webTitleInput');
+  const urlEl = document.getElementById('webUrlInput');
+  const url = normalizeWebUrl(urlEl.value);
+  if (!url) {
+    urlEl.setCustomValidity('Zadej platnou HTTP nebo HTTPS adresu.');
+    urlEl.reportValidity();
+    return;
+  }
+  urlEl.setCustomValidity('');
+  const title = titleEl.value.trim() || url.replace(/^https?:\/\//i, '');
+  webLinks.unshift({ title, url });
+  safeSet(WEB_LINKS_KEY, webLinks);
+  titleEl.value = '';
+  urlEl.value = '';
+  renderWebLinks();
+}
+function deleteWebLink(idx) {
+  if (!Number.isInteger(idx) || idx < 0 || idx >= webLinks.length) return;
+  webLinks.splice(idx, 1);
+  safeSet(WEB_LINKS_KEY, webLinks);
+  renderWebLinks();
+}
+function resetWebLinks() {
+  webLinks = DEFAULT_WEB_LINKS.map(x => ({ ...x }));
+  safeSet(WEB_LINKS_KEY, webLinks);
+  renderWebLinks();
+}
+function renderWebLinks() {
+  const el = document.getElementById('webLinksList');
+  const sub = document.getElementById('tileWebSub');
+  if (sub) sub.textContent = webLinks.length ? `${webLinks.length} uložených webů • YT audio` : 'Wikipedie, Mapy.cz, YT audio';
+  if (!el) return;
+  const links = webLinks.map((item, idx) => ({ ...item, safeUrl: normalizeWebUrl(item?.url), idx }))
+    .filter(item => item.safeUrl && typeof item.title === 'string');
+  if (!links.length) {
+    el.innerHTML = '<div class="muted">Zatím žádné uložené weby.</div>';
+    return;
+  }
+  el.innerHTML = links.map(item => `
+    <div class="between" style="padding:6px 0;border-bottom:1px solid var(--bd);gap:8px;">
+      <div style="min-width:0;">
+        <div style="font-weight:600;">${escapeAttr(item.title)}</div>
+        <div class="muted" style="word-break:break-all;">${escapeAttr(item.safeUrl)}</div>
+      </div>
+      <div class="row" style="gap:4px;flex-shrink:0;">
+        <a class="btn btn-ok btn-sm" href="${escapeAttr(item.safeUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Otevřít</a>
+        <button type="button" class="btn btn-sm btn-er" onclick="deleteWebLink(${item.idx})">×</button>
+      </div>
+    </div>
+  `).join('');
+}
+function extractYouTubeId(raw) {
+  const s = String(raw || '').trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+  const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : '';
+}
+function playYtAudio() {
+  const id = extractYouTubeId(document.getElementById('ytAudioInput').value);
+  const status = document.getElementById('ytAudioStatus');
+  const wrap = document.getElementById('ytAudioFrameWrap');
+  if (!id) { status.textContent = 'Neplatný YouTube odkaz nebo ID.'; return; }
+  wrap.innerHTML = `<iframe width="200" height="200" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" title="YouTube audio"></iframe>`;
+  status.textContent = `Hraje bez obrazu (ID: ${id})`;
+}
+function stopYtAudio() {
+  document.getElementById('ytAudioFrameWrap').innerHTML = '';
+  document.getElementById('ytAudioStatus').textContent = 'Zastaveno.';
+}
+renderWebLinks();
 
 // === Alarms ===
 const DAY_NAMES = ['Ne','Po','Út','St','Čt','Pá','So'];
