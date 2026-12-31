@@ -497,6 +497,23 @@
           <div id="radioSearchResults" style="max-height:210px;overflow:auto;margin-bottom:8px;"></div>
 
           <div id="radioNowPlaying" class="muted" style="margin-bottom:4px;">Přehrává: —</div>
+
+          <div class="row" style="margin:8px 0;gap:5px;">
+            <span class="muted">Vypnout rádio i zvuky za:</span>
+            <button type="button" class="btn btn-sm" onclick="setRadioSleepMinutes(15)">15 min</button>
+            <button type="button" class="btn btn-sm" onclick="setRadioSleepMinutes(30)">30 min</button>
+            <button type="button" class="btn btn-sm" onclick="setRadioSleepMinutes(45)">45 min</button>
+            <input type="number" id="radioSleepCustomMin" class="input" min="1" max="240" placeholder="min" style="width:68px;" />
+            <button type="button" class="btn btn-sm" onclick="setRadioSleepCustom()">OK</button>
+          </div>
+          <div class="row" style="margin-bottom:8px;gap:5px;">
+            <span class="muted">Nebo v čas:</span>
+            <input type="time" id="radioSleepClockInput" class="input" />
+            <button type="button" class="btn btn-sm" onclick="setRadioSleepAtClock()">Nastavit čas</button>
+            <button type="button" class="btn btn-sm btn-er" onclick="clearRadioSleepTimer()">Zrušit</button>
+            <span id="radioSleepStatus" class="muted" style="color:var(--ac);" aria-live="polite"></span>
+          </div>
+
           <div class="between" style="margin-bottom:8px;">
             <div id="radioTrackInfo" class="muted" style="color:var(--ac);font-weight:600;">Právě hraje: —</div>
             <div class="row" style="gap:6px;">
@@ -522,6 +539,24 @@
             <button type="button" id="btnUndoRadioFav" class="btn btn-sm" style="display:none;" onclick="undoRemoveRadioFavorite()">Vrátit</button>
           </div>
           <div id="radioFavoritesList"></div>
+
+          <hr style="border:none;border-top:1px solid var(--bd);margin:10px 0;" />
+          <div class="between" style="margin-bottom:6px;">
+            <strong>🌿 Zvuky přírody (offline)</strong>
+            <button type="button" class="btn btn-sm btn-er" onclick="stopNatureSound()">■ Zastavit</button>
+          </div>
+          <div class="row" style="margin-bottom:8px;gap:5px;">
+            <button type="button" class="btn btn-sm" data-nature="sea" onclick="toggleNatureSound('sea')">🌊 Moře</button>
+            <button type="button" class="btn btn-sm" data-nature="wind" onclick="toggleNatureSound('wind')">🌬️ Vzduch</button>
+            <button type="button" class="btn btn-sm" data-nature="fire" onclick="toggleNatureSound('fire')">🔥 Oheň</button>
+            <button type="button" class="btn btn-sm" data-nature="rain" onclick="toggleNatureSound('rain')">🌧️ Déšť</button>
+            <button type="button" class="btn btn-sm" data-nature="whales" onclick="toggleNatureSound('whales')">🐋 Velryby</button>
+          </div>
+          <div class="row" style="gap:8px;margin-bottom:10px;">
+            <span class="muted">Hlasitost:</span>
+            <input type="range" id="natureVolume" min="0" max="100" value="35" style="flex:1;max-width:220px;" oninput="setNatureVolume(this.value)" />
+            <span id="natureStatus" class="muted">Vypnuto</span>
+          </div>
 
           <hr style="border:none;border-top:1px solid var(--bd);margin:10px 0;" />
           <div class="row">
@@ -1273,7 +1308,7 @@ function pauseTimer() { if (timerInterval) { clearInterval(timerInterval); timer
 function resetTimer() { applyCustomTimer(); }
 updateTimerUI();
 
-// === Radio & Online Search ===
+// === Radio, Sleep Timer & Online Search ===
 const rAudio = new Audio();
 let radioMetaAbort = null, currentRadioStation = null;
 const RADIO_HISTORY_KEY = 'moje_appka_radio_history';
@@ -1281,6 +1316,61 @@ let radioTrackHistory = safeGet(RADIO_HISTORY_KEY, []);
 if (!Array.isArray(radioTrackHistory)) radioTrackHistory = [];
 let radioFavorites = safeGet('moje_appka_radio_favs', []);
 let lastRemovedRadioFav = null, radioFavStatusTimer = null, lastClearedRadioHistory = null, radioHistoryStatusTimer = null;
+
+let radioSleepTargetMs = null;
+let radioSleepInterval = null;
+
+function formatRadioSleepRemaining(ms) {
+  const sec = Math.max(0, Math.ceil(ms / 1000));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+function updateRadioSleepUI() {
+  const el = document.getElementById('radioSleepStatus');
+  if (!el) return;
+  if (!radioSleepTargetMs) { el.textContent = ''; return; }
+  const rem = radioSleepTargetMs - Date.now();
+  if (rem <= 0) {
+    clearRadioSleepTimer(false);
+    stopRadio();
+    stopNatureSound();
+    el.textContent = 'Rádio i zvuky přírody byly automaticky vypnuty.';
+    return;
+  }
+  el.textContent = `Vypne se za ${formatRadioSleepRemaining(rem)}`;
+}
+function armRadioSleepTarget(targetMs) {
+  clearRadioSleepTimer(false);
+  radioSleepTargetMs = targetMs;
+  updateRadioSleepUI();
+  radioSleepInterval = setInterval(updateRadioSleepUI, 1000);
+}
+function setRadioSleepMinutes(min) {
+  const n = Number(min);
+  if (!Number.isFinite(n) || n <= 0) return;
+  armRadioSleepTarget(Date.now() + n * 60000);
+}
+function setRadioSleepCustom() {
+  const val = Number(document.getElementById('radioSleepCustomMin')?.value || 0);
+  if (val > 0) setRadioSleepMinutes(val);
+}
+function setRadioSleepAtClock() {
+  const raw = (document.getElementById('radioSleepClockInput')?.value || '').trim();
+  const m = raw.match(/^(\d{2}):(\d{2})$/);
+  if (!m) return;
+  const now = new Date();
+  const target = new Date(now);
+  target.setHours(Number(m[1]), Number(m[2]), 0, 0);
+  if (target <= now) target.setDate(target.getDate() + 1);
+  armRadioSleepTarget(target.getTime());
+}
+function clearRadioSleepTimer(clearMsg = true) {
+  radioSleepTargetMs = null;
+  if (radioSleepInterval) { clearInterval(radioSleepInterval); radioSleepInterval = null; }
+  const el = document.getElementById('radioSleepStatus');
+  if (el && clearMsg) el.textContent = 'Časovač zrušen.';
+}
 
 async function searchOnlineRadios() {
   const q = (document.getElementById('radioSearchInput')?.value || '').trim();
@@ -1385,6 +1475,99 @@ function renderRadioFavorites() {
   el.innerHTML = radioFavorites.map(f => `<div class="between" style="padding:3px 0;border-bottom:1px solid var(--bd);"><span>${escapeAttr(f.name)}</span><div class="row" style="gap:4px;"><button type="button" class="btn btn-ok btn-sm" onclick="playStationStream('${escapeAttr(f.url)}','${escapeAttr(f.name)}')">▶</button><button type="button" class="btn btn-sm" onclick="toggleRadioFavorite({name:'${escapeAttr(f.name)}',url:'${escapeAttr(f.url)}'})">×</button></div></div>`).join('');
 }
 renderRadioFavorites(); renderRadioHistory();
+
+// === Nature Sounds (Web Audio API) ===
+let natureCtx = null, natureMaster = null, natureNodes = [], natureTimers = [], activeNature = null;
+function createNoiseBuffer(ctx, seconds = 3) {
+  const len = Math.floor(ctx.sampleRate * seconds);
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < len; i++) {
+    const white = Math.random() * 2 - 1;
+    data[i] = (last + 0.03 * white) / 1.03;
+    last = data[i];
+    data[i] *= 2.8;
+  }
+  return buf;
+}
+function ensureNatureAudio() {
+  if (!natureCtx) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    natureCtx = new AudioCtx();
+    natureMaster = natureCtx.createGain();
+    const vol = Number(document.getElementById('natureVolume')?.value ?? 35) / 100;
+    natureMaster.gain.value = Math.max(0, Math.min(1, vol * 0.6));
+    natureMaster.connect(natureCtx.destination);
+  }
+  if (natureCtx.state === 'suspended') natureCtx.resume().catch(() => {});
+}
+function setNatureVolume(val) {
+  if (!natureMaster || !natureCtx) return;
+  const v = Math.max(0, Math.min(1, (Number(val) || 0) / 100 * 0.6));
+  natureMaster.gain.setTargetAtTime(v, natureCtx.currentTime, 0.05);
+}
+function stopNatureSound() {
+  natureTimers.forEach(id => clearInterval(id));
+  natureTimers = [];
+  natureNodes.forEach(n => { try { if (typeof n.stop === 'function') n.stop(); } catch {} try { n.disconnect(); } catch {} });
+  natureNodes = [];
+  activeNature = null;
+  document.querySelectorAll('[data-nature]').forEach(b => b.classList.remove('layout-btn-active'));
+  const st = document.getElementById('natureStatus');
+  if (st) st.textContent = 'Vypnuto';
+}
+function toggleNatureSound(kind) {
+  if (activeNature === kind) { stopNatureSound(); return; }
+  stopNatureSound();
+  ensureNatureAudio();
+  activeNature = kind;
+  document.querySelectorAll('[data-nature]').forEach(b => b.classList.toggle('layout-btn-active', b.getAttribute('data-nature') === kind));
+  const src = natureCtx.createBufferSource();
+  src.buffer = createNoiseBuffer(natureCtx, 4);
+  src.loop = true;
+  const filter = natureCtx.createBiquadFilter();
+  const gain = natureCtx.createGain();
+  if (kind === 'sea') {
+    filter.type = 'lowpass'; filter.frequency.value = 520; gain.gain.value = 0.45;
+    const lfo = natureCtx.createOscillator(), lfoGain = natureCtx.createGain();
+    lfo.frequency.value = 0.12; lfoGain.gain.value = 340; lfo.connect(lfoGain); lfoGain.connect(filter.frequency); lfo.start();
+    natureNodes.push(lfo, lfoGain);
+  } else if (kind === 'wind') {
+    filter.type = 'bandpass'; filter.frequency.value = 680; filter.Q.value = 2.6; gain.gain.value = 0.35;
+    const lfo = natureCtx.createOscillator(), lfoGain = natureCtx.createGain();
+    lfo.frequency.value = 0.22; lfoGain.gain.value = 420; lfo.connect(lfoGain); lfoGain.connect(filter.frequency); lfo.start();
+    natureNodes.push(lfo, lfoGain);
+  } else if (kind === 'rain') {
+    filter.type = 'highpass'; filter.frequency.value = 1100; gain.gain.value = 0.28;
+  } else if (kind === 'fire') {
+    filter.type = 'bandpass'; filter.frequency.value = 260; filter.Q.value = 0.9; gain.gain.value = 0.5;
+    natureTimers.push(setInterval(() => {
+      if (!natureCtx || activeNature !== 'fire') return;
+      const osc = natureCtx.createOscillator(), g = natureCtx.createGain();
+      osc.type = 'triangle'; osc.frequency.value = 900 + Math.random() * 1800;
+      g.gain.setValueAtTime(0.001, natureCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.09, natureCtx.currentTime + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, natureCtx.currentTime + 0.06);
+      osc.connect(g); g.connect(natureMaster); osc.start(); osc.stop(natureCtx.currentTime + 0.07);
+    }, 240));
+  } else if (kind === 'whales') {
+    filter.type = 'lowpass'; filter.frequency.value = 240; gain.gain.value = 0.14;
+    natureTimers.push(setInterval(() => {
+      if (!natureCtx || activeNature !== 'whales') return;
+      const osc = natureCtx.createOscillator(), g = natureCtx.createGain(), now = natureCtx.currentTime, base = 150 + Math.random() * 140;
+      osc.type = 'sine'; osc.frequency.setValueAtTime(base, now);
+      osc.frequency.exponentialRampToValueAtTime(base * (0.7 + Math.random() * 0.6), now + 2.4);
+      g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(0.14, now + 0.6); g.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+      osc.connect(g); g.connect(natureMaster); osc.start(now); osc.stop(now + 2.9);
+    }, 3600));
+  }
+  src.connect(filter); filter.connect(gain); gain.connect(natureMaster); src.start();
+  natureNodes.push(src, filter, gain);
+  const labels = { sea: 'Moře', wind: 'Vzduch', fire: 'Oheň', rain: 'Déšť', whales: 'Velryby' };
+  const st = document.getElementById('natureStatus');
+  if (st) st.textContent = `Hraje: ${labels[kind] || kind}`;
+}
 
 // === Games ===
 function switchGame(g) { document.getElementById('gameHangman').style.display = g === 'hangman' ? 'block' : 'none'; document.getElementById('gameChess').style.display = g === 'chess' ? 'block' : 'none'; document.getElementById('gameGomoku').style.display = g === 'gomoku' ? 'block' : 'none'; }
