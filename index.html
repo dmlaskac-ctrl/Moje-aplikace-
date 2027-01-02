@@ -39,7 +39,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     min-height: 100%;
   }
-  body { padding-bottom: 76px; }
+  body { padding-bottom: 84px; }
   button, input, select { font: inherit; color: var(--tx); }
   .app-shell { max-width: 1120px; margin: 0 auto; padding: 12px; }
   .card {
@@ -80,7 +80,6 @@
   .input:focus { border-color: var(--ac); }
   .layout-btn-active { border-color: var(--ac); color: var(--ac); font-weight: 700; }
 
-  /* Alert banner */
   .alert-banner {
     display: none;
     background: var(--wa);
@@ -91,7 +90,6 @@
     font-weight: 700;
   }
 
-  /* Header */
   .topbar {
     background: var(--s1);
     border: 1px solid var(--bd);
@@ -119,7 +117,6 @@
     display: none;
   }
 
-  /* Tiles grid & layouts */
   .tiles-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -145,13 +142,7 @@
 
   body[data-layout="bento"] .tiles-grid { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); }
   body[data-layout="compact"] .tiles-grid { grid-template-columns: 1fr; gap: 6px; }
-  body[data-layout="compact"] .tile {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 12px;
-  }
-  body[data-layout="compact"] .card { padding: 9px 10px; }
+  body[data-layout="compact"] .tile { flex-direction: row; align-items: center; justify-content: space-between; padding: 10px 12px; }
   @media (min-width: 820px) {
     body[data-layout="split"] .split-wrap {
       display: grid;
@@ -163,19 +154,17 @@
     body[data-layout="split"] .tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
-  /* Views */
   .view { display: none; }
   .view.active { display: block; }
 
-  /* Alarm */
-  .alarm-item {
+  .alarm-item, .bday-item {
     border: 1px solid var(--bd);
     background: var(--s2);
     border-radius: 10px;
     padding: 10px;
     margin-bottom: 8px;
   }
-  .alarm-time { font-size: 1.3rem; font-weight: 800; }
+  .alarm-time { font-size: 1.25rem; font-weight: 800; }
   .day-btn {
     padding: 4px 8px;
     border-radius: 8px;
@@ -185,170 +174,142 @@
     cursor: pointer;
   }
   .day-btn.active { background: var(--ac); color: #fff; border-color: transparent; }
-  .badge {
-    display: inline-block;
-    padding: 2px 7px;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    background: var(--s1);
+  .timer-display { font-size: 2.1rem; font-weight: 800; text-align: center; letter-spacing: 0.04em; margin: 8px 0; }
+
+  /* Horoskopy */
+  .horo-mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .horo-mode-btn {
+    flex: 1;
+    min-width: 190px;
+    padding: 12px 14px;
+    border-radius: 12px;
     border: 1px solid var(--bd);
-    color: var(--ac);
-    margin-top: 4px;
-    margin-right: 4px;
-  }
-  .badge-warn { color: var(--wa); border-color: var(--wa); }
-  .badge-today { color: var(--ok); border-color: var(--ok); }
-
-  /* Timer */
-  .timer-display { font-size: 2.2rem; font-weight: 800; text-align: center; letter-spacing: 0.04em; margin: 8px 0; }
-
-  /* Hangman */
-  #gameHangman { padding: 10px; }
-  #gameHangman .hangman-svg {
-    width: auto;
-    height: clamp(105px, 20vh, 160px);
-    max-width: 100%;
-    display: block;
-    margin: 4px auto 6px;
-    stroke: var(--tx);
-    stroke-width: 3.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    fill: none;
-  }
-  #gameHangman .hangman-word {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px;
-    margin: 6px 0;
-    font-size: clamp(1.1rem, 4.5vw, 1.35rem);
+    background: var(--s2);
     font-weight: 700;
-  }
-  #gameHangman .hangman-slot {
-    min-width: 18px;
-    padding: 0 2px 2px;
-    border-bottom: 2px solid var(--ac);
+    cursor: pointer;
     text-align: center;
   }
-  #gameHangman .hangman-keys {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 4px;
-    margin-top: 6px;
+  .horo-mode-btn.active {
+    background: linear-gradient(135deg, #f4a261, #e76f51);
+    color: #111;
+    border-color: transparent;
   }
-  #gameHangman .hangman-key {
-    padding: 6px 0;
-    min-height: 32px;
-    border-radius: 6px;
-    border: 1px solid var(--bd);
-    background: var(--s2);
-    font-size: 0.85rem;
-    font-weight: 700;
-    line-height: 1;
-    cursor: pointer;
-  }
-  .hangman-key.hit { background: var(--ok); color: #fff; border-color: transparent; }
-  .hangman-key.miss { background: var(--er); color: #fff; border-color: transparent; opacity: 0.7; }
-  .hangman-key:disabled { cursor: default; }
-  @media (min-width: 521px) {
-    #gameHangman .hangman-keys {
-      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
-      gap: 6px;
-    }
-  }
-  body[data-layout="compact"] #gameHangman .hangman-svg { height: clamp(92px, 17vh, 130px); }
+  .horo-panel { display: none; }
+  .horo-panel.active { display: block; }
 
-  /* Chess */
-  .chess-board {
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    max-width: 360px;
-    margin: 8px auto;
-    border: 2px solid var(--bd);
-    border-radius: 8px;
-    overflow: hidden;
+  #horoVedicRoot {
+    --h-surface: #1b1929; --h-surface-2: #242136; --h-text: #fffffe; --h-muted: #b8b5c8;
+    --h-accent: #f4a261; --h-accent-2: #e76f51; --h-accent-soft: rgba(244, 162, 97, 0.16);
+    --h-border: #322f47; --h-svg-line: #5b557c; --h-svg-text: #fffffe; --h-svg-muted: #9e99ba;
   }
-  .chess-sq {
-    aspect-ratio: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: clamp(1.2rem, 6vw, 1.8rem);
-    cursor: pointer;
-    user-select: none;
+  body.light #horoVedicRoot {
+    --h-surface: #ffffff; --h-surface-2: #f3ece1; --h-text: #231f20; --h-muted: #5c5552;
+    --h-accent: #c86d2d; --h-accent-2: #a84a28; --h-accent-soft: rgba(200, 109, 45, 0.12);
+    --h-border: #e0d5c5; --h-svg-line: #c4b5a0; --h-svg-text: #231f20; --h-svg-muted: #7a6f66;
   }
-  .chess-sq.light { background: #c9d5e3; color: #111; }
-  .chess-sq.dark { background: #5a728c; color: #111; }
-  .chess-sq.sel { outline: 3px solid var(--wa); outline-offset: -3px; }
-  .chess-sq.last { box-shadow: inset 0 0 0 99px rgba(77, 163, 255, 0.28); }
+  #horoVedicRoot .h-card { background: var(--h-surface); border: 1px solid var(--h-border); border-radius: 16px; padding: 16px; color: var(--h-text); margin-bottom: 14px; }
+  #horoVedicRoot .h-title { margin: 0 0 10px; font-size: 1.05rem; color: var(--h-accent); }
+  #horoVedicRoot .h-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
+  #horoVedicRoot label { display: block; font-size: 0.84rem; color: var(--h-muted); margin-bottom: 4px; font-weight: 600; }
+  #horoVedicRoot input[type="text"], #horoVedicRoot input[type="date"], #horoVedicRoot input[type="time"], #horoVedicRoot input[type="number"], #horoVedicRoot select {
+    width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--h-border); background: var(--h-surface-2); color: var(--h-text);
+  }
+  #horoVedicRoot .place-wrap { position: relative; }
+  #horoVedicRoot .place-status { font-size: 0.76rem; color: var(--h-muted); margin-top: 4px; min-height: 1.1em; }
+  #horoVedicRoot .place-results { position: absolute; left: 0; right: 0; top: 100%; z-index: 30; background: var(--h-surface); border: 1px solid var(--h-accent); border-radius: 12px; max-height: 220px; overflow-y: auto; }
+  #horoVedicRoot .place-item { width: 100%; text-align: left; background: transparent; border: none; border-bottom: 1px solid var(--h-border); color: var(--h-text); padding: 8px 11px; cursor: pointer; display: block; }
+  #horoVedicRoot .place-item small { display: block; color: var(--h-muted); font-size: 0.75rem; }
+  #horoVedicRoot .h-btn-primary { background: linear-gradient(135deg, var(--h-accent), var(--h-accent-2)); color: #111; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; }
+  #horoVedicRoot .h-btn-sec { background: var(--h-surface-2); color: var(--h-text); border: 1px solid var(--h-border); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+  #horoVedicRoot .badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  #horoVedicRoot .badge-wrap { position: relative; }
+  #horoVedicRoot button.badge { width: 100%; background: var(--h-surface-2); border: 1px solid var(--h-border); border-radius: 12px; padding: 10px 26px 10px 10px; text-align: center; cursor: pointer; color: var(--h-text); }
+  #horoVedicRoot .help-dot { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; border-radius: 999px; border: 1px solid var(--h-border); background: var(--h-surface); color: var(--h-accent); font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+  #horoVedicRoot .badge-detail { margin: 0 0 12px; padding: 12px; border-radius: 12px; background: var(--h-surface-2); border: 1px solid var(--h-accent); }
+  #horoVedicRoot .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  #horoVedicRoot .tab-btn { background: var(--h-surface-2); color: var(--h-muted); border: 1px solid var(--h-border); border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 0.84rem; }
+  #horoVedicRoot .tab-btn.active { background: var(--h-accent); color: #111; border-color: var(--h-accent); font-weight: 700; }
+  #horoVedicRoot .tab-panel { display: none; }
+  #horoVedicRoot .tab-panel.active { display: block; }
+  #horoVedicRoot svg.kundali { width: 100%; max-width: 390px; height: auto; display: block; margin: 0 auto; }
+  #horoVedicRoot .dasha-list { display: grid; gap: 6px; margin-top: 8px; }
+  #horoVedicRoot button.dasha-item { width: 100%; text-align: left; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 9px 12px; border-radius: 10px; background: var(--h-surface-2); border: 1px solid var(--h-border); color: var(--h-text); cursor: pointer; }
+  #horoVedicRoot button.dasha-item.current { border-color: var(--h-accent); background: var(--h-accent-soft); }
+  #horoVedicRoot .dasha-subgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 6px; margin-top: 8px; }
+  #horoVedicRoot .dasha-subchip { padding: 7px 9px; border-radius: 8px; background: var(--h-surface); border: 1px solid var(--h-border); font-size: 0.8rem; }
+  #horoVedicRoot table.pos-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 8px; }
+  #horoVedicRoot table.pos-table th, #horoVedicRoot table.pos-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--h-border); }
+  #horoVedicRoot .hidden { display: none !important; }
 
-  /* Gomoku / Tic-tac-toe */
-  .gomoku-board {
-    display: grid;
-    gap: 2px;
-    margin: 8px auto;
-    max-width: 360px;
-    background: var(--bd);
-    padding: 2px;
-    border-radius: 8px;
+  #hkRoot {
+    --hk-card: #131b33; --hk-card-2: #1a2444; --hk-text: #eef2ff; --hk-muted: #9aa7c7;
+    --hk-accent: #f5b942; --hk-accent-2: #7c9cff; --hk-good: #34d399; --hk-mid: #fbbf24; --hk-warn: #f87171;
+    --hk-border: rgba(255,255,255,0.14); --hk-shadow: 0 10px 30px rgba(0,0,0,0.35); color: var(--hk-text);
   }
-  .gomoku-cell {
-    aspect-ratio: 1;
-    background: var(--s2);
-    border: none;
-    color: var(--tx);
-    font-weight: 800;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
+  body.light #hkRoot {
+    --hk-card: #ffffff; --hk-card-2: #eef2ff; --hk-text: #111827; --hk-muted: #52607a;
+    --hk-accent: #b45309; --hk-accent-2: #3b5bdb; --hk-good: #059669; --hk-mid: #d97706; --hk-warn: #dc2626;
+    --hk-border: rgba(17,24,39,0.14); --hk-shadow: 0 8px 24px rgba(15,23,42,0.08);
   }
-  .gomoku-cell.x { color: var(--ac); }
-  .gomoku-cell.o { color: var(--er); }
+  #hkRoot .hk-card { background: var(--hk-card); border: 1px solid var(--hk-border); border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: var(--hk-shadow); }
+  #hkRoot .hidden { display: none !important; }
+  #hkRoot .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  #hkRoot .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 720px) { #hkRoot .grid-2, #hkRoot .grid-3 { grid-template-columns: 1fr; } }
+  #hkRoot label { display: block; font-size: 0.85rem; color: var(--hk-muted); margin-bottom: 6px; font-weight: 600; }
+  #hkRoot input, #hkRoot select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--hk-border); background: var(--hk-card-2); color: var(--hk-text); font-size: 0.95rem; }
+  #hkRoot input:disabled { opacity: 0.55; }
+  #hkRoot .checkbox-row { display: flex; align-items: center; gap: 8px; margin-top: 7px; font-size: 0.86rem; color: var(--hk-muted); }
+  #hkRoot .checkbox-row input { width: auto; }
+  #hkRoot .profiles-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; padding: 10px; background: var(--hk-card-2); border: 1px solid var(--hk-border); border-radius: 12px; }
+  #hkRoot .profiles-bar select { flex: 1 1 200px; min-width: 180px; }
+  #hkRoot .city-wrap { position: relative; }
+  #hkRoot .city-results { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: var(--hk-card); border: 1px solid var(--hk-border); border-radius: 12px; max-height: 210px; overflow-y: auto; z-index: 30; box-shadow: var(--hk-shadow); }
+  #hkRoot .city-option { padding: 9px 12px; cursor: pointer; border-bottom: 1px solid var(--hk-border); font-size: 0.9rem; }
+  #hkRoot .city-option:hover { background: var(--hk-card-2); }
+  #hkRoot .hk-btn { cursor: pointer; border: 1px solid var(--hk-border); background: var(--hk-card-2); color: var(--hk-text); padding: 9px 13px; border-radius: 11px; font-size: 0.9rem; font-weight: 600; }
+  #hkRoot .btn-primary { background: var(--hk-accent); color: #111827; border: none; width: 100%; padding: 12px; font-size: 1rem; }
+  #hkRoot .btn-secondary { background: var(--hk-accent-2); color: #fff; border: none; }
+  #hkRoot .btn-danger { background: rgba(248,113,113,0.18); color: var(--hk-warn); border-color: rgba(248,113,113,0.35); }
+  #hkRoot .stat-box { background: var(--hk-card-2); border: 1px solid var(--hk-border); border-radius: 12px; padding: 12px; text-align: center; }
+  #hkRoot .stat-label { font-size: 0.78rem; color: var(--hk-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  #hkRoot .stat-value { font-size: 1.1rem; font-weight: 700; margin-top: 4px; color: var(--hk-accent); }
+  #hkRoot .score-bar { height: 12px; background: var(--hk-card-2); border-radius: 999px; overflow: hidden; margin: 8px 0 6px; border: 1px solid var(--hk-border); }
+  #hkRoot .score-fill { height: 100%; transition: width 0.35s ease; }
+  #hkRoot .map-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  #hkRoot .map-controls button.active { background: var(--hk-accent); color: #111827; border-color: transparent; }
+  #hkRoot .maps-container { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  #hkRoot .maps-container.both { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 760px) { #hkRoot .maps-container.both { grid-template-columns: 1fr; } }
+  #hkRoot .wheel-card { background: var(--hk-card-2); border: 1px solid var(--hk-border); border-radius: 14px; padding: 12px; text-align: center; }
+  #hkRoot svg { max-width: 340px; width: 100%; height: auto; }
+  #hkRoot .svg-clickable { cursor: pointer; }
+  #hkRoot .list { display: grid; gap: 8px; margin-top: 10px; }
+  #hkRoot .item { background: var(--hk-card-2); border: 1px solid var(--hk-border); border-radius: 11px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.9rem; }
+  #hkRoot .item-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  #hkRoot .info-btn { padding: 4px 8px; font-size: 0.82rem; border-radius: 999px; background: rgba(124,156,255,0.16); color: var(--hk-accent-2); border: 1px solid rgba(124,156,255,0.35); cursor: pointer; }
+  #hkRoot .hk-badge { padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+  #hkRoot .b-good { background: rgba(52,211,153,0.2); color: var(--hk-good); }
+  #hkRoot .b-mid { background: rgba(251,191,36,0.2); color: var(--hk-mid); }
+  #hkRoot .b-warn { background: rgba(248,113,113,0.2); color: var(--hk-warn); }
+  #hkRoot .actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 
-  /* Photo editor */
-  #photoCanvas {
-    width: 100%;
-    max-width: 520px;
-    display: block;
-    margin: 8px auto;
-    border: 1px solid var(--bd);
-    border-radius: 10px;
-    background: #000;
-    touch-action: none;
-  }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.62); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+  .modal-backdrop.hidden { display: none; }
+  .modal-box { background: var(--s1); border: 1px solid var(--bd); border-radius: 16px; max-width: 480px; width: 100%; padding: 20px; }
+  .modal-box h3 { margin-top: 0; color: var(--wa); }
 
-  /* Bottom dock (6 items) */
+  /* Spodní lišta pro 7 položek */
   .bottom-dock {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: var(--s1);
-    border-top: 1px solid var(--bd);
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-    z-index: 50;
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: var(--s1); border-top: 1px solid var(--bd);
+    display: grid; grid-template-columns: repeat(7, minmax(64px, 1fr));
+    overflow-x: auto;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 50;
   }
-  .dock-btn {
-    background: transparent;
-    border: none;
-    color: var(--mu);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    font-size: 0.68rem;
-    padding: 4px 2px;
-    cursor: pointer;
-    border-radius: 8px;
-  }
+  .dock-btn { background: transparent; border: none; color: var(--mu); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.66rem; padding: 4px 2px; cursor: pointer; border-radius: 8px; white-space: nowrap; }
   .dock-btn.active { color: var(--ac); font-weight: 700; background: var(--s2); }
-  .dock-ico { font-size: 1.1rem; line-height: 1; }
+  .dock-ico { font-size: 1.05rem; line-height: 1; }
 </style>
 </head>
 <body data-layout="bento">
@@ -360,15 +321,15 @@
     </div>
   </div>
 
-  <!-- TOP HEADER -->
   <header class="topbar">
     <div class="between">
       <div>
-        <div id="liveClock" class="clock-big">13:53:00</div>
-        <div id="liveDate" class="muted">Čtvrtek 31. prosince 2026</div>
+        <div id="liveClock" class="clock-big">00:00:00</div>
+        <div id="liveDate" class="muted">Načítám datum…</div>
       </div>
       <div class="row" style="gap:5px;">
-        <button type="button" class="btn btn-sm" title="Kdo má dnes svátek: Silvestr" onclick="toggleHeaderPanel('namePanel')">🎉</button>
+        <button type="button" class="btn btn-sm" id="nameBtn" title="Kdo má dnes svátek" onclick="toggleHeaderPanel('namePanel')">🎉</button>
+        <button type="button" class="btn btn-sm" onclick="refreshWeather(true)" title="Aktualizovat počasí">🔄</button>
         <button type="button" class="btn btn-sm" id="themeBtn" onclick="toggleTheme()">☀️</button>
         <button type="button" class="btn btn-sm" data-layout-btn="bento" onclick="setAppLayout('bento')">Bento</button>
         <button type="button" class="btn btn-sm" data-layout-btn="compact" onclick="setAppLayout('compact')">Kompaktní</button>
@@ -376,105 +337,101 @@
       </div>
     </div>
     <div class="row" style="margin-top:8px;">
-      <button type="button" class="chip" onclick="toggleHeaderPanel('namePanel')">🎉 Svátek: <strong>Silvestr</strong></button>
-      <button type="button" class="chip" onclick="toggleHeaderPanel('weatherPanel')">🌤️ Měnín • <strong>2 °C</strong>, oblačno</button>
+      <button type="button" class="chip" id="nameChip" onclick="toggleHeaderPanel('namePanel')">🎉 Svátek: <strong>—</strong></button>
+      <button type="button" class="chip" id="weatherChip" onclick="openView('weather')">🌤️ Počasí: <strong>—</strong></button>
+      <span class="muted" id="weatherUpdatedBadge">Aktualizace: —</span>
     </div>
-    <div id="namePanel" class="info-panel">
-      <strong>Silvestr</strong> — mužské jméno latinského původu (<em>silvestris</em> = „lesní“, „žijící v lese“). Dnes je poslední den roku, zítra má svátek Nový rok.
-    </div>
+    <div id="namePanel" class="info-panel"></div>
     <div id="weatherPanel" class="info-panel">
-      <strong>Měnín — lokální přehled (offline)</strong><br />
-      Aktuálně: 2 °C, oblačno, vítr SZ 11 km/h.<br />
-      Odpoledne: 3 °C • Večer: 0 °C • Zítra ráno: −2 °C (mrazík).
+      <div id="weatherPanelBody">Načítám počasí…</div>
     </div>
   </header>
 
   <div class="split-wrap">
     <aside class="app-sidebar">
-      <div class="tiles-grid" id="homeTiles">
+      <div class="tiles-grid">
         <button type="button" class="tile" onclick="openView('alarm')">
           <span class="tile-title">⏰ Budíky &amp; Minutka</span>
           <span class="tile-sub" id="tileAlarmSub">Žádný aktivní budík</span>
         </button>
+        <button type="button" class="tile" onclick="openView('weather')">
+          <span class="tile-title">🌤️ Počasí</span>
+          <span class="tile-sub" id="tileWeatherSub">Načítám…</span>
+        </button>
+        <button type="button" class="tile" onclick="openView('horoscopes')">
+          <span class="tile-title">🔮 Horoskopy</span>
+          <span class="tile-sub">Hinduistický (védský) • Hvězdný kompas</span>
+        </button>
         <button type="button" class="tile" onclick="openView('radio')">
-          <span class="tile-title">📻 Rádio</span>
+          <span class="tile-title">📻 Rádio &amp; Příroda</span>
           <span class="tile-sub" id="tileRadioSub">Připraveno k poslechu</span>
-        </button>
-        <button type="button" class="tile" onclick="openView('games')">
-          <span class="tile-title">🎮 Hry</span>
-          <span class="tile-sub">Oběšenec • Šachy • Piškvorky</span>
-        </button>
-        <button type="button" class="tile" onclick="openView('photo')">
-          <span class="tile-title">🖼️ Úprava fotek</span>
-          <span class="tile-sub">Filtry, kreslení, samolepky</span>
-        </button>
-        <button type="button" class="tile" onclick="openView('web')">
-          <span class="tile-title">🌐 WWW</span>
-          <span class="tile-sub" id="tileWebSub">Wikipedie, Mapy.cz, YT audio</span>
-        </button>
-        <button type="button" class="tile" onclick="openView('birthdays')">
-          <span class="tile-title">🎂 Narozeniny &amp; Svátky</span>
-          <span class="tile-sub" id="tileBirthdaysSub">Dnes: Silvestr</span>
         </button>
         <button type="button" class="tile" onclick="openView('wisdom')">
           <span class="tile-title">🪷 Moudrost dne</span>
           <span class="tile-sub" id="tileWisdomSub">Keltské, čínské, indické, české</span>
         </button>
+        <button type="button" class="tile" onclick="openView('birthdays')">
+          <span class="tile-title">🎂 Narozeniny &amp; Svátky</span>
+          <span class="tile-sub" id="tileBirthdaysSub">Načítám svátky…</span>
+        </button>
       </div>
     </aside>
 
     <main>
-      <!-- VIEW: HOME -->
       <section id="view-home" class="view active">
         <div class="card">
           <div class="between">
             <strong>Rychlý přehled</strong>
-            <span class="muted">31. 12. 2026 • Silvestr</span>
+            <span class="muted" id="homeDateBadge">—</span>
           </div>
           <p class="muted" style="margin:6px 0 0;">
-            Klikni na dlaždici nebo spodní lištu. Vše se ukládá lokálně do prohlížeče (<code>localStorage</code>).
+            Všechny sekce jsou zkontrolované a připravené. Spodní lišta má 7 položek včetně Počasí.
           </p>
         </div>
       </section>
 
-      <!-- VIEW: ALARM & TIMER -->
-      <section id="view-alarm" class="view">
+      <section id="view-weather" class="view">
         <div class="card">
           <div class="between" style="margin-bottom:8px;">
-            <strong>⏰ Budíky</strong>
-            <button type="button" class="btn btn-sm" id="btnUndoAlarm" style="display:none;" onclick="undoSkipAlarm()">Vrátit přeskočení</button>
+            <strong>🌤️ Počasí</strong>
+            <button type="button" class="btn btn-sm" onclick="refreshWeather(true)">🔄 Aktualizovat</button>
           </div>
-          <div class="row" style="margin-bottom:8px;">
-            <input type="time" id="alarmTimeInput" class="input" value="06:30" />
-            <input type="text" id="alarmLabelInput" class="input" placeholder="Popis (např. Ráno)" style="flex:1;min-width:130px;" />
-            <button type="button" class="btn btn-ac" id="alarmSaveBtn" onclick="saveAlarm()">+ Přidat</button>
-            <button type="button" class="btn" id="alarmCancelEditBtn" style="display:none;" onclick="cancelAlarmEdit()">Zrušit</button>
+          <div id="weatherDetailBody" style="margin-bottom:10px;">Načítám počasí…</div>
+          <div class="row" style="gap:6px;">
+            <input type="text" id="weatherCityInput" class="input" placeholder="Vlastní město (např. Měnín, Brno)…" style="flex:1;min-width:150px;" onkeydown="if(event.key==='Enter')saveWeatherCity();" />
+            <button type="button" class="btn btn-ac btn-sm" onclick="saveWeatherCity()">Uložit město</button>
+            <button type="button" class="btn btn-sm" onclick="clearWeatherCity()">Výchozí (Měnín)</button>
           </div>
-          <div class="row" style="margin-bottom:6px;gap:4px;" id="alarmDaysPicker"></div>
-          <div class="row" style="margin-bottom:10px;gap:4px;">
-            <button type="button" class="btn btn-sm" onclick="setAlarmPreset([1,2,3,4,5])">Po–Pá</button>
-            <button type="button" class="btn btn-sm" onclick="setAlarmPreset([0,6])">Víkend</button>
-            <button type="button" class="btn btn-sm" onclick="setAlarmPreset([0,1,2,3,4,5,6])">Vše</button>
-          </div>
-          <div id="alarmList"></div>
         </div>
+      </section>
 
+      <section id="view-alarm" class="view">
         <div class="card">
-          <div class="between">
-            <strong>⏳ Minutka</strong>
-            <span class="muted" id="timerStatus">Připraveno</span>
+          <strong>⏰ Budíky</strong>
+          <div class="row" style="margin:8px 0;">
+            <input type="time" id="alarmTimeInput" class="input" value="06:15" />
+            <input type="text" id="alarmLabelInput" class="input" placeholder="Popisek (např. Plavání)" style="flex:1;min-width:150px;" />
+            <button type="button" class="btn btn-ac" onclick="addAlarm()">+ Přidat</button>
           </div>
+          <div class="row" id="alarmDaysPicker" style="margin-bottom:8px;">
+            <button type="button" class="day-btn active" data-day="1">Po</button>
+            <button type="button" class="day-btn active" data-day="2">Út</button>
+            <button type="button" class="day-btn active" data-day="3">St</button>
+            <button type="button" class="day-btn active" data-day="4">Čt</button>
+            <button type="button" class="day-btn active" data-day="5">Pá</button>
+            <button type="button" class="day-btn" data-day="6">So</button>
+            <button type="button" class="day-btn" data-day="0">Ne</button>
+          </div>
+          <div id="alarmsList"></div>
+        </div>
+        <div class="card">
+          <strong>⏳ Minutka</strong>
           <div id="timerDisplay" class="timer-display">05:00</div>
           <div class="row" style="justify-content:center;margin-bottom:8px;">
-            <input type="number" id="timerMin" class="input" min="0" max="180" value="5" style="width:74px;" /> <span class="muted">min</span>
-            <input type="number" id="timerSec" class="input" min="0" max="59" value="0" style="width:74px;" /> <span class="muted">s</span>
-            <button type="button" class="btn btn-sm" onclick="applyCustomTimer()">Nastavit</button>
-          </div>
-          <div class="row" style="justify-content:center;margin-bottom:8px;gap:5px;">
-            <button type="button" class="btn btn-sm" onclick="setTimerPreset(60)">1 min</button>
             <button type="button" class="btn btn-sm" onclick="setTimerPreset(180)">3 min</button>
             <button type="button" class="btn btn-sm" onclick="setTimerPreset(300)">5 min</button>
             <button type="button" class="btn btn-sm" onclick="setTimerPreset(600)">10 min</button>
+            <button type="button" class="btn btn-sm" onclick="setTimerPreset(900)">15 min</button>
           </div>
           <div class="row" style="justify-content:center;">
             <button type="button" class="btn btn-ok" onclick="startTimer()">▶ Start</button>
@@ -484,1293 +441,598 @@
         </div>
       </section>
 
-      <!-- VIEW: RADIO -->
+      <section id="view-horoscopes" class="view">
+        <div class="card">
+          <div class="between" style="margin-bottom:10px;">
+            <strong>🔮 Horoskopy</strong>
+            <span class="muted">Vyber typ výpočtu a zadej údaje</span>
+          </div>
+          <div class="horo-mode-bar">
+            <button type="button" class="horo-mode-btn active" id="modeBtnVedic" onclick="switchHoroscopeMode('vedic')">🕉️ Hinduistický (védský / Džjótiš)</button>
+            <button type="button" class="horo-mode-btn" id="modeBtnWestern" onclick="switchHoroscopeMode('western')">♈ Astrologický (Hvězdný kompas)</button>
+          </div>
+
+          <div id="horoPanelVedic" class="horo-panel active">
+            <div id="horoVedicRoot">
+              <div class="between" style="margin-bottom:10px;">
+                <div><strong id="hvTitle">🕉️ Védský horoskop (Džjótiš)</strong><div class="muted">Lahiri ajanamša · Kundali · Vimšóttarí Dašá · Navámša D9</div></div>
+                <div class="row">
+                  <button type="button" class="h-btn-sec" id="hvLangToggle">🌐 EN</button>
+                  <button type="button" class="h-btn-sec" id="hvPrintBtn">🖨️ Tisk</button>
+                </div>
+              </div>
+              <div class="h-card">
+                <div class="h-title" id="hvProfilesTitle">👥 Uložené profily</div>
+                <div class="row">
+                  <select id="hvProfileSelect" style="flex:1;min-width:160px;"></select>
+                  <button type="button" class="h-btn-sec" id="hvLoadProfile">Načíst</button>
+                  <button type="button" class="h-btn-sec" id="hvSaveProfile">💾 Uložit</button>
+                  <button type="button" class="h-btn-sec" id="hvDeleteProfile">Smazat</button>
+                </div>
+              </div>
+              <form class="h-card" id="hvForm">
+                <div class="h-grid">
+                  <div><label for="hvName" id="hvLblName">👤 Jméno / štítek</label><input type="text" id="hvName" placeholder="např. Můj horoskop" /></div>
+                  <div><label for="hvDate" id="hvLblDate">📅 Datum narození</label><input type="date" id="hvDate" required /></div>
+                  <div><label for="hvTime" id="hvLblTime">🕰️ Čas narození</label><input type="time" id="hvTime" value="12:00" required /></div>
+                  <div class="place-wrap">
+                    <label for="hvPlace" id="hvLblPlace">🌍 Místo narození (online ČR)</label>
+                    <input type="text" id="hvPlace" autocomplete="off" placeholder="např. Měnín, Brno, Praha…" required />
+                    <div class="place-status" id="hvPlaceStatus"></div>
+                    <div class="place-results hidden" id="hvPlaceResults"></div>
+                  </div>
+                </div>
+                <label class="row" style="margin-top:10px;cursor:pointer;"><input type="checkbox" id="hvDst" /><span id="hvLblDst">☀️ Letní čas (DST, +1 hodina)</span></label>
+                <div class="muted" id="hvDstHint" style="margin-top:2px;"></div>
+                <details style="margin-top:10px;">
+                  <summary style="cursor:pointer;color:var(--h-accent);font-weight:600;" id="hvAdvSummary">⚙️ Vlastní souřadnice a UTC posun</summary>
+                  <div class="h-grid" style="margin-top:8px;">
+                    <div><label for="hvLat">Lat</label><input type="number" id="hvLat" step="0.0001" placeholder="49.1951" /></div>
+                    <div><label for="hvLon">Lon</label><input type="number" id="hvLon" step="0.0001" placeholder="16.6068" /></div>
+                    <div><label for="hvTz">UTC</label><input type="number" id="hvTz" step="0.5" placeholder="1" /></div>
+                  </div>
+                </details>
+                <div class="row" style="margin-top:12px;">
+                  <button type="submit" class="h-btn-primary" id="hvSubmitBtn" style="flex:1;">✨ Vyložit védský horoskop</button>
+                  <button type="button" class="h-btn-sec" id="hvCopyBtn">📋 Kopírovat</button>
+                </div>
+              </form>
+              <div class="h-card hidden" id="hvResultCard">
+                <div class="h-title" id="hvResultHeading">Výklad horoskopu</div>
+                <div class="badges">
+                  <div class="badge-wrap"><button type="button" class="badge"><small>🌙 Čandra Ráši</small><strong id="hvMoonSign">–</strong><span id="hvMoonDeg">–</span></button><button type="button" class="help-dot" data-help="moon">?</button></div>
+                  <div class="badge-wrap"><button type="button" class="badge"><small>☀️ Súrja Ráši</small><strong id="hvSunSign">–</strong><span id="hvSunDeg">–</span></button><button type="button" class="help-dot" data-help="sun">?</button></div>
+                  <div class="badge-wrap"><button type="button" class="badge"><small>⬆️ Lagna</small><strong id="hvLagna">–</strong><span id="hvLagnaDeg">–</span></button><button type="button" class="help-dot" data-help="asc">?</button></div>
+                  <div class="badge-wrap"><button type="button" class="badge"><small>✨ Nakšatra</small><strong id="hvNak">–</strong><span id="hvNakLord">–</span></button><button type="button" class="help-dot" data-help="nak">?</button></div>
+                </div>
+                <div class="badge-detail hidden" id="hvDetailBox">
+                  <div class="between" style="margin-bottom:6px;"><strong id="hvDetailTitle">–</strong><button type="button" class="h-btn-sec" id="hvCloseDetail">✕</button></div>
+                  <div id="hvDetailBody"></div>
+                </div>
+                <div class="muted" id="hvMeta" style="margin-bottom:10px;"></div>
+                <div class="tabs">
+                  <button type="button" class="tab-btn active" data-tab="chart">🗺️ Kundali</button>
+                  <button type="button" class="tab-btn" data-tab="sign">🌙 Znamení</button>
+                  <button type="button" class="tab-btn" data-tab="nature">🪷 Povaha</button>
+                  <button type="button" class="tab-btn" data-tab="love">❤️ Láska</button>
+                  <button type="button" class="tab-btn" data-tab="karma">✨ Karma</button>
+                  <button type="button" class="tab-btn" data-tab="dasha">⏳ Dašá</button>
+                  <button type="button" class="tab-btn" data-tab="d9">💍 Navámša D9</button>
+                </div>
+                <div id="hv-tab-chart" class="tab-panel active">
+                  <div class="row" style="margin-bottom:8px;">
+                    <button type="button" class="h-btn-sec" id="hvStyleNorth">Severoindický</button>
+                    <button type="button" class="h-btn-sec" id="hvStyleSouth">Jihoindický</button>
+                  </div>
+                  <div id="hvKundali"></div>
+                  <table class="pos-table" id="hvPositionsTable"></table>
+                </div>
+                <div id="hv-tab-sign" class="tab-panel"></div>
+                <div id="hv-tab-nature" class="tab-panel"></div>
+                <div id="hv-tab-love" class="tab-panel"></div>
+                <div id="hv-tab-karma" class="tab-panel"></div>
+                <div id="hv-tab-dasha" class="tab-panel"></div>
+                <div id="hv-tab-d9" class="tab-panel"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="horoPanelWestern" class="horo-panel">
+            <div id="hkRoot">
+              <div class="hk-card" id="hkInputCard">
+                <div class="between" style="margin-bottom:10px;">
+                  <div><strong style="font-size:1.1rem;">✨ Hvězdný kompas</strong><div class="muted">Horoskop a mapy postavení planet</div></div>
+                  <div class="row"><button type="button" class="hk-btn" id="hkTabInputBtn">1. Zadání</button><button type="button" class="hk-btn" id="hkTabOutputBtn">2. Výklad</button></div>
+                </div>
+                <div class="profiles-bar">
+                  <label for="hkProfileSelect" style="margin:0;">Profily:</label>
+                  <select id="hkProfileSelect"><option value="">— Nový profil —</option></select>
+                  <button id="hkLoadProfileBtn" type="button" class="hk-btn">Načíst</button>
+                  <button id="hkSaveProfileBtn" type="button" class="hk-btn btn-secondary">💾 Uložit</button>
+                  <button id="hkDeleteProfileBtn" type="button" class="hk-btn btn-danger">🗑 Smazat</button>
+                </div>
+                <form id="hkForm">
+                  <div class="grid-2">
+                    <div><label for="hkUserName">Jméno / profil</label><input id="hkUserName" type="text" placeholder="Např. Petr" /></div>
+                    <div><label for="hkFocusTopic">Zaměření</label><select id="hkFocusTopic"><option value="vseobecny">Všeobecný přehled</option><option value="vztahy">Vztahy</option><option value="prace">Práce a finance</option><option value="energie">Energie</option></select></div>
+                    <div><label for="hkBirthDate">Datum narození</label><input id="hkBirthDate" type="date" required value="1990-05-15" /></div>
+                    <div><label for="hkBirthTime">Čas narození</label><input id="hkBirthTime" type="time" value="12:00" /><div class="checkbox-row"><input id="hkUnknownTime" type="checkbox" /><label for="hkUnknownTime" style="margin:0;font-weight:400;">Neznám přesný čas</label></div></div>
+                  </div>
+                  <div style="margin-top:12px;">
+                    <label for="hkCitySearch">Místo narození (ČR)</label>
+                    <div class="city-wrap"><input id="hkCitySearch" type="text" placeholder="Brno, Měnín, Praha…" autocomplete="off" /><div id="hkCityResults" class="city-results hidden"></div></div>
+                    <div class="row" style="margin-top:8px;"><button id="hkOnlineCityBtn" type="button" class="hk-btn">🌐 Online ČR</button><span id="hkSelectedCityLabel" class="muted">Vybráno: Brno</span></div>
+                    <div class="grid-2" style="margin-top:10px;">
+                      <div><label for="hkBirthLat">Lat</label><input id="hkBirthLat" type="number" step="0.0001" value="49.1951" required /></div>
+                      <div><label for="hkBirthLon">Lon</label><input id="hkBirthLon" type="number" step="0.0001" value="16.6068" required /></div>
+                    </div>
+                  </div>
+                  <div class="grid-2" style="margin-top:12px;">
+                    <div><label for="hkTargetDate">Datum tranzitů</label><input id="hkTargetDate" type="date" required /></div>
+                    <div style="display:flex;align-items:flex-end;"><button class="hk-btn btn-primary" type="submit">🔮 Vygenerovat horoskop</button></div>
+                  </div>
+                </form>
+              </div>
+              <div class="hk-card hidden" id="hkOutputCard">
+                <div class="between">
+                  <div><h3 id="hkResultHeading" style="margin:0;">Výklad</h3><div id="hkResultSub" class="muted"></div></div>
+                  <button id="hkBackToForm" type="button" class="hk-btn">✏️ Upravit</button>
+                </div>
+                <div class="grid-3" style="margin-top:12px;">
+                  <div class="stat-box"><div class="stat-label">Slunce</div><div id="hkNatalSun" class="stat-value">—</div></div>
+                  <div class="stat-box"><div class="stat-label">Měsíc</div><div id="hkNatalMoon" class="stat-value">—</div></div>
+                  <div class="stat-box"><div class="stat-label">Ascendent</div><div id="hkNatalAsc" class="stat-value">—</div></div>
+                </div>
+                <div style="margin-top:12px;">
+                  <strong>Harmonie dne: <span id="hkScoreText">—</span></strong>
+                  <div class="score-bar"><div id="hkScoreFill" class="score-fill" style="width:50%;background:var(--hk-mid);"></div></div>
+                  <p id="hkDailySummary" style="margin:6px 0 0;"></p>
+                  <p id="hkMoonPhaseText" class="muted" style="margin:4px 0 0;"></p>
+                </div>
+                <div class="actions-row">
+                  <button id="hkPrintBtn" type="button" class="hk-btn">🖨️ Tisk / PDF</button>
+                  <button id="hkDownloadTxtBtn" type="button" class="hk-btn">⬇️ Souhrn (.txt)</button>
+                </div>
+                <div style="margin-top:14px;">
+                  <div class="map-controls">
+                    <button id="hkViewBothBtn" class="hk-btn active" type="button">Obě mapy</button>
+                    <button id="hkViewNatalBtn" class="hk-btn" type="button">Natální</button>
+                    <button id="hkViewTransitBtn" class="hk-btn" type="button">Tranzitní</button>
+                  </div>
+                  <div id="hkMapsContainer" class="maps-container both">
+                    <div id="hkNatalCard" class="wheel-card"><div style="font-weight:700;margin-bottom:6px;">Natální mapa</div><svg id="hkNatalWheel" viewBox="0 0 340 340"></svg></div>
+                    <div id="hkTransitCard" class="wheel-card"><div style="font-weight:700;margin-bottom:6px;">Tranzitní mapa</div><svg id="hkTransitWheel" viewBox="0 0 340 340"></svg></div>
+                  </div>
+                </div>
+                <div class="grid-2" style="margin-top:14px;">
+                  <div><strong>Aspekty</strong><div id="hkAspectList" class="list"></div></div>
+                  <div><strong>Planety (tranzit)</strong><div id="hkPlanetList" class="list"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="view-radio" class="view">
         <div class="card">
-          <div class="between" style="margin-bottom:8px;">
-            <strong>📻 Rádio</strong>
-            <button type="button" class="btn btn-er btn-sm" onclick="stopRadio()">■ Stop</button>
-          </div>
-          <div class="row" style="margin-bottom:8px;">
+          <div class="between" style="margin-bottom:8px;"><strong>📻 Rádio</strong><button type="button" class="btn btn-er btn-sm" onclick="stopRadio()">■ Stop</button></div>
+          <div class="row">
             <select id="radioSelect" class="input" style="flex:1;min-width:160px;">
               <option value="https://rozhlas.stream/radiozurnal_mp3_128.mp3">ČRo Radiožurnál</option>
-              <option value="https://ice.actve.net/evropa2-128.mp3">Evropa 2</option>
-              <option value="https://ice.actve.net/frekvence1-128.mp3">Frekvence 1</option>
-              <option value="https://ice.abradio.cz/blanikcz128.mp3">Rádio Blaník</option>
-              <option value="https://ice.abradio.cz/impuls128.mp3">Rádio Impuls</option>
+              <option value="https://rozhlas.stream/dvojka_mp3_128.mp3">ČRo Dvojka</option>
+              <option value="https://rozhlas.stream/vltava_mp3_128.mp3">ČRo Vltava</option>
+              <option value="https://icecast8.play.cz/crojazz128.mp3">ČRo Jazz</option>
             </select>
             <button type="button" class="btn btn-ok" onclick="playRadio()">▶ Přehrát</button>
-            <button type="button" class="btn" onclick="toggleCurrentRadioFavorite()">★</button>
           </div>
-
-          <div class="row" style="margin-bottom:8px;gap:6px;">
-            <input type="text" id="radioSearchInput" class="input" placeholder="Hledat rádio (např. Jazz, BBC, KEXP)…" style="flex:1;min-width:170px;" onkeydown="if(event.key==='Enter')searchOnlineRadios();" />
-            <select id="radioScopeSelect" class="input" onchange="searchOnlineRadios()">
-              <option value="CZ">Česko (CZ)</option>
-              <option value="ALL">Celý svět</option>
-            </select>
-            <button type="button" class="btn btn-ac btn-sm" onclick="searchOnlineRadios()">Hledat</button>
-          </div>
-          <div id="radioSearchStatus" class="muted" style="margin-bottom:4px;" aria-live="polite"></div>
-          <div id="radioSearchResults" style="max-height:210px;overflow:auto;margin-bottom:8px;"></div>
-
-          <div id="radioNowPlaying" class="muted" style="margin-bottom:4px;">Přehrává: —</div>
-
-          <div class="row" style="margin:8px 0;gap:5px;">
-            <span class="muted">Vypnout rádio i zvuky za:</span>
-            <button type="button" class="btn btn-sm" onclick="setRadioSleepMinutes(15)">15 min</button>
-            <button type="button" class="btn btn-sm" onclick="setRadioSleepMinutes(30)">30 min</button>
-            <button type="button" class="btn btn-sm" onclick="setRadioSleepMinutes(45)">45 min</button>
-            <input type="number" id="radioSleepCustomMin" class="input" min="1" max="240" placeholder="min" style="width:68px;" />
-            <button type="button" class="btn btn-sm" onclick="setRadioSleepCustom()">OK</button>
-          </div>
-          <div class="row" style="margin-bottom:8px;gap:5px;">
-            <span class="muted">Nebo v čas:</span>
-            <input type="time" id="radioSleepClockInput" class="input" />
-            <button type="button" class="btn btn-sm" onclick="setRadioSleepAtClock()">Nastavit čas</button>
-            <button type="button" class="btn btn-sm btn-er" onclick="clearRadioSleepTimer()">Zrušit</button>
-            <span id="radioSleepStatus" class="muted" style="color:var(--ac);" aria-live="polite"></span>
-          </div>
-
-          <div class="between" style="margin-bottom:8px;">
-            <div id="radioTrackInfo" class="muted" style="color:var(--ac);font-weight:600;">Právě hraje: —</div>
-            <div class="row" style="gap:6px;">
-              <button type="button" class="btn btn-sm" id="btnCopyTrack" onclick="copyCurrentTrack()">Kopírovat</button>
-              <button type="button" class="btn btn-sm" onclick="searchCurrentTrackOnYT()">Hledat na YT</button>
-            </div>
-          </div>
-
-          <div id="radioHistoryWrap" class="muted" style="margin-bottom:6px;display:none;">
-            <div class="between" style="margin-bottom:4px;">
-              <span style="font-weight:600;">Poslední skladby:</span>
-              <button type="button" class="btn btn-sm" onclick="clearRadioHistory()">Vymazat</button>
-            </div>
-            <div id="radioHistoryList"></div>
-          </div>
-          <div class="between" style="margin-bottom:8px;min-height:20px;">
-            <div id="radioHistoryStatus" class="muted" style="color:var(--ac);" aria-live="polite"></div>
-            <button type="button" id="btnUndoRadioHistory" class="btn btn-sm" style="display:none;" onclick="undoClearRadioHistory()">Vrátit</button>
-          </div>
-
-          <div class="between" style="margin:6px 0;min-height:22px;">
-            <div id="radioFavStatus" class="muted" style="color:var(--ac);" aria-live="polite"></div>
-            <button type="button" id="btnUndoRadioFav" class="btn btn-sm" style="display:none;" onclick="undoRemoveRadioFavorite()">Vrátit</button>
-          </div>
-          <div id="radioFavoritesList"></div>
-
-          <hr style="border:none;border-top:1px solid var(--bd);margin:10px 0;" />
-          <div class="between" style="margin-bottom:6px;">
-            <strong>🌿 Zvuky přírody (offline)</strong>
-            <button type="button" class="btn btn-sm btn-er" onclick="stopNatureSound()">■ Zastavit</button>
-          </div>
-          <div class="row" style="margin-bottom:8px;gap:5px;">
+          <div id="radioNowPlaying" class="muted" style="margin-top:6px;">Přehrává: —</div>
+        </div>
+        <div class="card">
+          <div class="between" style="margin-bottom:6px;"><strong>🌿 Zvuky přírody (offline)</strong><button type="button" class="btn btn-sm btn-er" onclick="stopNatureSound()">■ Zastavit</button></div>
+          <div class="row" style="margin-bottom:8px;">
             <button type="button" class="btn btn-sm" data-nature="sea" onclick="toggleNatureSound('sea')">🌊 Moře</button>
             <button type="button" class="btn btn-sm" data-nature="wind" onclick="toggleNatureSound('wind')">🌬️ Vzduch</button>
-            <button type="button" class="btn btn-sm" data-nature="fire" onclick="toggleNatureSound('fire')">🔥 Oheň</button>
             <button type="button" class="btn btn-sm" data-nature="rain" onclick="toggleNatureSound('rain')">🌧️ Déšť</button>
-            <button type="button" class="btn btn-sm" data-nature="whales" onclick="toggleNatureSound('whales')">🐋 Velryby</button>
           </div>
-          <div class="row" style="gap:8px;margin-bottom:10px;">
-            <span class="muted">Hlasitost:</span>
-            <input type="range" id="natureVolume" min="0" max="100" value="35" style="flex:1;max-width:220px;" oninput="setNatureVolume(this.value)" />
-            <span id="natureStatus" class="muted">Vypnuto</span>
-          </div>
-
-          <hr style="border:none;border-top:1px solid var(--bd);margin:10px 0;" />
-          <div class="row">
-            <input type="text" id="ytQuery" class="input" placeholder="Hledat skladbu na YouTube…" style="flex:1;" />
-            <button type="button" class="btn btn-ac" onclick="searchYT()">Hledat na YT</button>
-          </div>
+          <div class="row"><span class="muted">Hlasitost:</span><input type="range" id="natureVolume" min="0" max="100" value="35" style="flex:1;max-width:220px;" oninput="setNatureVolume(this.value)" /><span id="natureStatus" class="muted">Vypnuto</span></div>
         </div>
       </section>
 
-      <!-- VIEW: GAMES -->
-      <section id="view-games" class="view">
-        <div class="row" style="margin-bottom:10px;">
-          <button type="button" class="btn btn-ac" onclick="switchGame('hangman')">🪢 Oběšenec</button>
-          <button type="button" class="btn" onclick="switchGame('chess')">♟️ Šachy</button>
-          <button type="button" class="btn" onclick="switchGame('gomoku')">⭕ Piškvorky</button>
-        </div>
-
-        <!-- HANGMAN -->
-        <div id="gameHangman" class="card">
-          <div class="between" style="margin-bottom:6px;">
-            <strong id="hStatus">Oběšenec • Zbývá pokusů: 7</strong>
-            <button type="button" class="btn btn-sm" onclick="initHangman()">↺ Nové slovo</button>
-          </div>
-          <div class="row" style="margin-bottom:6px;">
-            <label class="muted" for="hDiff">Obtížnost: <strong id="hDiffVal">5</strong>/10</label>
-            <input type="range" id="hDiff" min="1" max="10" value="5" style="flex:1;" oninput="document.getElementById('hDiffVal').textContent=this.value;initHangman();" />
-            <button type="button" class="btn btn-sm" onclick="revealHangmanHint()">💡 Nápověda</button>
-          </div>
-          <div id="hCategory" class="muted" style="text-align:center;">Kategorie: —</div>
-          <svg class="hangman-svg" viewBox="0 0 200 180" aria-hidden="true">
-            <line x1="20" y1="166" x2="120" y2="166" />
-            <line x1="55" y1="166" x2="55" y2="18" />
-            <line x1="55" y1="18" x2="138" y2="18" />
-            <line x1="138" y1="18" x2="138" y2="42" />
-            <circle id="hp-head" cx="138" cy="58" r="16" style="display:none;" />
-            <line id="hp-body" x1="138" y1="74" x2="138" y2="118" style="display:none;" />
-            <line id="hp-larm" x1="138" y1="86" x2="114" y2="106" style="display:none;" />
-            <line id="hp-rarm" x1="138" y1="86" x2="162" y2="106" style="display:none;" />
-            <line id="hp-lleg" x1="138" y1="118" x2="118" y2="148" style="display:none;" />
-            <line id="hp-rleg" x1="138" y1="118" x2="158" y2="148" style="display:none;" />
-          </svg>
-          <div id="hWord" class="hangman-word"></div>
-          <div id="hHint" class="muted" style="text-align:center;min-height:16px;"></div>
-          <div id="hKeys" class="hangman-keys"></div>
-        </div>
-
-        <!-- CHESS -->
-        <div id="gameChess" class="card" style="display:none;">
-          <div class="between" style="margin-bottom:8px;">
-            <strong id="chessStatus">Šachy • Na tahu: Bílý</strong>
-            <div class="row" style="gap:4px;">
-              <button type="button" class="btn btn-sm" onclick="undoChess()">↩ Zpět</button>
-              <button type="button" class="btn btn-sm" onclick="initChess()">↺ Nová</button>
-            </div>
-          </div>
-          <div class="row" style="margin-bottom:6px;">
-            <label class="muted" for="chessAI">Obtížnost AI: <strong id="chessAIVal">2</strong>/5</label>
-            <input type="range" id="chessAI" min="1" max="5" value="2" style="flex:1;" oninput="document.getElementById('chessAIVal').textContent=this.value;" />
-          </div>
-          <div id="chessBoard" class="chess-board"></div>
-        </div>
-
-        <!-- GOMOKU -->
-        <div id="gameGomoku" class="card" style="display:none;">
-          <div class="between" style="margin-bottom:8px;">
-            <strong id="gomokuStatus">Piškvorky • Na tahu: X</strong>
-            <button type="button" class="btn btn-sm" onclick="initGomoku()">↺ Nová</button>
-          </div>
-          <div class="row" style="margin-bottom:8px;">
-            <select id="gomokuMode" class="input" onchange="initGomoku()">
-              <option value="3">3×3 (3 v řadě)</option>
-              <option value="11" selected>11×11 (5 v řadě)</option>
-            </select>
-            <label class="muted" for="gomokuAI">AI: <strong id="gomokuAIVal">3</strong>/5</label>
-            <input type="range" id="gomokuAI" min="1" max="5" value="3" style="flex:1;" oninput="document.getElementById('gomokuAIVal').textContent=this.value;" />
-          </div>
-          <div id="gomokuBoard" class="gomoku-board"></div>
-        </div>
-      </section>
-
-      <!-- VIEW: PHOTO EDITOR -->
-      <section id="view-photo" class="view">
-        <div class="card">
-          <div class="between" style="margin-bottom:8px;">
-            <strong>🖼️ Úprava fotek</strong>
-            <div class="row" style="gap:5px;">
-              <button type="button" class="btn btn-sm" onclick="loadDemoPhoto()">Demo</button>
-              <button type="button" class="btn btn-ok btn-sm" onclick="downloadPhoto()">⬇ PNG</button>
-            </div>
-          </div>
-          <div class="row" style="margin-bottom:8px;">
-            <input type="file" id="photoInput" accept="image/*" class="input" style="flex:1;" onchange="handlePhotoUpload(event)" />
-          </div>
-          <canvas id="photoCanvas" width="520" height="320"></canvas>
-          <div class="row" style="margin-bottom:6px;">
-            <label class="muted" style="width:76px;">Jas</label>
-            <input type="range" id="fBright" min="50" max="150" value="100" style="flex:1;" oninput="renderPhoto()" />
-            <label class="muted" style="width:76px;">Kontrast</label>
-            <input type="range" id="fContrast" min="50" max="150" value="100" style="flex:1;" oninput="renderPhoto()" />
-          </div>
-          <div class="row" style="margin-bottom:6px;">
-            <label class="muted" style="width:76px;">Sytost</label>
-            <input type="range" id="fSat" min="0" max="200" value="100" style="flex:1;" oninput="renderPhoto()" />
-            <label class="muted" style="width:76px;">Sépie</label>
-            <input type="range" id="fSepia" min="0" max="100" value="0" style="flex:1;" oninput="renderPhoto()" />
-          </div>
-          <div class="row" style="margin-bottom:8px;gap:5px;">
-            <button type="button" class="btn btn-sm" onclick="rotatePhoto()">↻ Otočit 90°</button>
-            <button type="button" class="btn btn-sm" onclick="flipPhoto()">⇄ Zrcadlit</button>
-            <button type="button" class="btn btn-sm" id="drawToggleBtn" onclick="togglePhotoDraw()">✏️ Kreslit: Vyp</button>
-            <input type="color" id="drawColor" value="#ff5252" style="width:32px;height:28px;border:none;background:none;cursor:pointer;" />
-            <button type="button" class="btn btn-sm" onclick="addPhotoSticker('⭐')">⭐</button>
-            <button type="button" class="btn btn-sm" onclick="addPhotoSticker('🎉')">🎉</button>
-            <button type="button" class="btn btn-sm" onclick="addPhotoSticker('❤️')">❤️</button>
-            <button type="button" class="btn btn-sm btn-er" onclick="resetPhoto()">↺ Reset</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIEW: WWW -->
-      <section id="view-web" class="view">
-        <div class="card">
-          <div class="between" style="margin-bottom:8px;">
-            <strong>🌐 WWW záložky &amp; hledání</strong>
-            <button type="button" class="btn btn-sm" onclick="resetWebLinks()">↺ Výchozí</button>
-          </div>
-          <div class="row" style="margin-bottom:8px;">
-            <input type="text" id="webSearchInput" class="input" placeholder="Hledat na Wikipedii nebo Google…" style="flex:1;min-width:180px;" onkeydown="if(event.key==='Enter')searchWiki();" />
-            <button type="button" class="btn btn-ac btn-sm" onclick="searchWiki()">Wikipedie</button>
-            <button type="button" class="btn btn-sm" onclick="searchGoogle()">Google</button>
-          </div>
-          <div class="row" style="margin-bottom:8px;">
-            <input type="text" id="webTitleInput" class="input" placeholder="Název (např. Wikipedie)" style="flex:1;min-width:120px;" />
-            <input type="url" id="webUrlInput" class="input" placeholder="https://..." style="flex:2;min-width:180px;" />
-            <button type="button" class="btn btn-ok" onclick="addWebLink()">+ Přidat</button>
-          </div>
-          <div id="webLinksList"></div>
-
-          <hr style="border:none;border-top:1px solid var(--bd);margin:12px 0;" />
-          <div class="between" style="margin-bottom:6px;">
-            <strong>🎵 YouTube hudba (bez obrazu)</strong>
-            <button type="button" class="btn btn-sm btn-er" onclick="stopYtAudio()">■ Stop</button>
-          </div>
-          <div class="row" style="margin-bottom:6px;">
-            <input type="text" id="ytAudioInput" class="input" placeholder="Vlož YouTube odkaz nebo ID videa…" style="flex:1;min-width:180px;" />
-            <button type="button" class="btn btn-ok btn-sm" onclick="playYtAudio()">▶ Přehrát audio</button>
-          </div>
-          <div id="ytAudioStatus" class="muted" style="margin-bottom:4px;">Režim bez obrazu: přehrávač je skrytý (1×1 px).</div>
-          <div id="ytAudioFrameWrap" style="width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;"></div>
-        </div>
-      </section>
-
-      <!-- VIEW: BIRTHDAYS -->
-      <section id="view-birthdays" class="view">
-        <div class="card">
-          <div class="between" style="margin-bottom:8px;">
-            <strong>🎂 Narozeniny &amp; Svátky</strong>
-            <div class="row" style="gap:4px;">
-              <label class="btn btn-sm" style="cursor:pointer;">
-                📥 Import .vcf
-                <input type="file" id="vcfInput" accept=".vcf,text/vcard" style="display:none;" onchange="handleVcfImport(event)" />
-              </label>
-              <button type="button" class="btn btn-sm btn-er" onclick="clearBirthdayContacts()">Vymazat</button>
-            </div>
-          </div>
-          <p class="muted" style="margin:0 0 8px;">Dnes (31. 12.) má svátek <strong>Silvestr</strong>. Zítra (1. 1.) je <strong>Nový rok</strong>.</p>
-          <div id="vcfStatus" class="muted" style="color:var(--ac);margin-bottom:8px;" aria-live="polite"></div>
-
-          <div class="row" style="margin-bottom:8px;">
-            <input type="text" id="bdayNameInput" class="input" placeholder="Jméno" style="flex:1;min-width:130px;" />
-            <input type="date" id="bdayDateInput" class="input" />
-            <button type="button" class="btn btn-ac btn-sm" onclick="addBirthdayContact()">+ Přidat</button>
-          </div>
-
-          <div id="birthdayContactsList" class="muted">Zatím žádné importované narozeniny.</div>
-        </div>
-      </section>
-
-      <!-- VIEW: WISDOM -->
       <section id="view-wisdom" class="view">
         <div class="card">
-          <div class="between" style="margin-bottom:8px;">
+          <div class="between" style="margin-bottom:6px;">
             <strong>🪷 Moudrost dne</strong>
-            <div class="row" style="gap:4px;">
-              <button type="button" class="btn btn-sm" id="btnCopyWisdom" onclick="copyCurrentWisdom()">Kopírovat</button>
-              <button type="button" class="btn btn-sm" id="btnFavWisdom" onclick="toggleWisdomFavorite()">☆ Uložit</button>
-              <button type="button" class="btn btn-ac btn-sm" onclick="nextWisdom()">↻ Další moudro</button>
+            <div class="row">
+              <button type="button" class="btn btn-sm" onclick="copyWisdom()">📋 Kopírovat</button>
+              <button type="button" class="btn btn-ac btn-sm" onclick="nextWisdom()">↻ Další</button>
             </div>
           </div>
-          <div class="row" id="wisdomTraditionBar" style="margin-bottom:8px;gap:4px;">
-            <button type="button" class="btn btn-sm layout-btn-active" data-wtrad="all" onclick="setWisdomTradition('all')">Vše</button>
-            <button type="button" class="btn btn-sm" data-wtrad="keltske" onclick="setWisdomTradition('keltske')">Keltské</button>
-            <button type="button" class="btn btn-sm" data-wtrad="cinske" onclick="setWisdomTradition('cinske')">Čínské</button>
-            <button type="button" class="btn btn-sm" data-wtrad="indicke" onclick="setWisdomTradition('indicke')">Indické</button>
-            <button type="button" class="btn btn-sm" data-wtrad="ceske" onclick="setWisdomTradition('ceske')">České</button>
-          </div>
-          <div class="between" style="margin-bottom:6px;">
-            <span id="wisdomTraditionLabel" class="badge">Indické</span>
-            <span id="wisdomFavStatus" class="muted" style="color:var(--ac);" aria-live="polite"></span>
-          </div>
-          <p id="wisdomQuote" style="font-size:1.05rem;font-weight:600;margin:6px 0 4px;"></p>
+          <p id="wisdomQuote" style="font-size:1.02rem;font-weight:600;margin:4px 0;"></p>
           <p id="wisdomSource" class="muted" style="margin:0;"></p>
         </div>
+      </section>
 
+      <section id="view-birthdays" class="view">
         <div class="card">
-          <div class="between" style="margin-bottom:6px;">
-            <strong>★ Oblíbená moudra</strong>
-            <span id="wisdomFavCount" class="muted">0</span>
+          <strong>🎂 Narozeniny</strong>
+          <div class="row" style="margin:8px 0;">
+            <input type="text" id="bdayNameInput" class="input" placeholder="Jméno" style="flex:1;min-width:140px;" />
+            <input type="date" id="bdayDateInput" class="input" />
+            <button type="button" class="btn btn-ac" onclick="addBirthday()">+ Přidat</button>
           </div>
-          <div id="wisdomFavoritesList" class="muted">Zatím žádná uložená moudra.</div>
+          <div id="birthdaysList"></div>
+        </div>
+        <div class="card">
+          <strong>🎉 Svátky a jejich významy</strong>
+          <div id="namedaysOverview" class="muted" style="margin-top:6px;"></div>
         </div>
       </section>
     </main>
   </div>
 </div>
 
-<!-- BOTTOM DOCK -->
-<nav class="bottom-dock" aria-label="Hlavní navigace">
+<div id="hkModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <h3 id="hkModalTitle">Význam</h3>
+    <p id="hkModalBody" style="margin:8px 0 16px;white-space:pre-line;"></p>
+    <button id="hkCloseModalBtn" type="button" class="btn btn-ac" style="width:100%;">Zavřít</button>
+  </div>
+</div>
+
+<!-- Spodní lišta: 7 položek -->
+<nav class="bottom-dock">
   <button type="button" class="dock-btn active" data-dock="home" onclick="openView('home')"><span class="dock-ico">🏠</span>Přehled</button>
+  <button type="button" class="dock-btn" data-dock="weather" onclick="openView('weather')"><span class="dock-ico">🌤️</span>Počasí</button>
+  <button type="button" class="dock-btn" data-dock="horoscopes" onclick="openView('horoscopes')"><span class="dock-ico">🔮</span>Horoskopy</button>
   <button type="button" class="dock-btn" data-dock="alarm" onclick="openView('alarm')"><span class="dock-ico">⏰</span>Budíky</button>
   <button type="button" class="dock-btn" data-dock="radio" onclick="openView('radio')"><span class="dock-ico">📻</span>Rádio</button>
-  <button type="button" class="dock-btn" data-dock="games" onclick="openView('games')"><span class="dock-ico">🎮</span>Hry</button>
-  <button type="button" class="dock-btn" data-dock="photo" onclick="openView('photo')"><span class="dock-ico">🖼️</span>Fotky</button>
-  <button type="button" class="dock-btn" data-dock="web" onclick="openView('web')"><span class="dock-ico">🌐</span>WWW</button>
+  <button type="button" class="dock-btn" data-dock="wisdom" onclick="openView('wisdom')"><span class="dock-ico">🪷</span>Moudra</button>
+  <button type="button" class="dock-btn" data-dock="birthdays" onclick="openView('birthdays')"><span class="dock-ico">🎂</span>Svátky</button>
 </nav>
 
 <script>
-// === Storage & Clipboard helpers ===
-function safeGet(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw === null ? fallback : JSON.parse(raw);
-  } catch { return fallback; }
-}
-function safeSet(key, val) {
-  try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
-}
-function escapeAttr(str) {
-  return String(str || '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
-}
-async function copyTextToClipboard(text) {
-  if (!text) return false;
-  try {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {}
-  try {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand('copy');
-    document.body.removeChild(ta);
-    return ok;
-  } catch { return false; }
-}
-function playChime() {
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    const ctx = new AudioCtx();
-    const osc = ctx.createOscillator();
-    const g = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.value = 880;
-    g.gain.setValueAtTime(0.001, ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.04);
-    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.7);
-    osc.connect(g); g.connect(ctx.destination);
-    osc.start(); osc.stop(ctx.currentTime + 0.75);
-  } catch {}
-}
+function safeGet(k, fb) { try { const v = localStorage.getItem(k); return v === null ? fb : JSON.parse(v); } catch { return fb; } }
+function safeSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 
-// === Navigation & Header ===
 function openView(name) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   const target = document.getElementById('view-' + name);
   if (target) target.classList.add('active');
-  document.querySelectorAll('.dock-btn').forEach(b => {
-    b.classList.toggle('active', b.getAttribute('data-dock') === name);
-  });
+  document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-dock') === name));
 }
 function toggleHeaderPanel(id) {
   const el = document.getElementById(id);
-  if (!el) return;
-  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+  if (el) el.style.display = el.style.display === 'block' ? 'none' : 'block';
 }
 function toggleTheme() {
   const isLight = document.body.classList.toggle('light');
   safeSet('moje_appka_theme', isLight ? 'light' : 'dark');
   document.getElementById('themeBtn').textContent = isLight ? '🌙' : '☀️';
 }
-if (safeGet('moje_appka_theme', 'dark') === 'light') {
-  document.body.classList.add('light');
-  document.getElementById('themeBtn').textContent = '🌙';
+function setAppLayout(l) {
+  document.body.setAttribute('data-layout', l);
+  safeSet('moje_appka_layout', l);
+  document.querySelectorAll('[data-layout-btn]').forEach(btn => btn.classList.toggle('layout-btn-active', btn.getAttribute('data-layout-btn') === l));
+}
+function switchHoroscopeMode(mode) {
+  const isVedic = mode !== 'western';
+  document.getElementById('modeBtnVedic').classList.toggle('active', isVedic);
+  document.getElementById('modeBtnWestern').classList.toggle('active', !isVedic);
+  document.getElementById('horoPanelVedic').classList.toggle('active', isVedic);
+  document.getElementById('horoPanelWestern').classList.toggle('active', !isVedic);
+  safeSet('moje_appka_horo_mode', isVedic ? 'vedic' : 'western');
 }
 
-// === Layout Switcher ===
-const LAYOUT_KEY = 'moje_appka_layout';
-const VALID_LAYOUTS = new Set(['bento', 'compact', 'split']);
-function setAppLayout(layout) {
-  const next = VALID_LAYOUTS.has(layout) ? layout : 'bento';
-  document.body.setAttribute('data-layout', next);
-  safeSet(LAYOUT_KEY, next);
-  document.querySelectorAll('[data-layout-btn]').forEach(btn => {
-    btn.classList.toggle('layout-btn-active', btn.getAttribute('data-layout-btn') === next);
-  });
+// Zvukové upozornění pro budík / minutku
+function playBeep() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = 880;
+    gain.gain.value = 0.15;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    setTimeout(() => { osc.stop(); ctx.close(); }, 600);
+  } catch {}
 }
-setAppLayout(safeGet(LAYOUT_KEY, 'bento'));
 
-// === Clock ===
-let lastTriggeredAlarmKey = '';
-function dismissAlarmBanner() {
-  document.getElementById('alarmBanner').style.display = 'none';
+// Svátky
+const CZ_NAMEDAYS = {
+  '01-01': 'Nový rok', '01-02': 'Karina', '01-03': 'Radmila', '01-04': 'Diana', '01-05': 'Dalimil', '01-06': 'Tři králové'
+};
+const CZ_NAMEDAY_MEANINGS = {
+  'Nový rok': 'První den občanského roku, symbol nového začátku a obnovy.',
+  'Karina': 'Z latinského carus (milý, drahý) nebo odvozenina od Kateřiny.',
+  'Radmila': 'Slovanské jméno s významem „ta, která má ráda mír a radost“.',
+  'Diana': 'Římské jméno spojené se světlem a nezávislostí.',
+  'Dalimil': 'Staré české jméno s významem „ten, kdo má rád dálavu“.',
+  'Tři králové': 'Svátek Zjevení Páně, závěr vánočního období.'
+};
+function updateNamedayUI(now = new Date()) {
+  const key = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const name = CZ_NAMEDAYS[key] || '—';
+  const meaning = CZ_NAMEDAY_MEANINGS[name] || 'Tradiční svátek / jméno.';
+  document.getElementById('nameChip').innerHTML = `🎉 Svátek: <strong>${esc(name)}</strong>`;
+  document.getElementById('namePanel').innerHTML = `<strong>${esc(name)}</strong><br /><span class="muted">${esc(meaning)}</span>`;
+  document.getElementById('homeDateBadge').textContent = `${now.getDate()}. ${now.getMonth() + 1}. ${now.getFullYear()} • ${name}`;
+  document.getElementById('tileBirthdaysSub').textContent = `Dnes: ${name}`;
+  document.getElementById('namedaysOverview').innerHTML = Object.entries(CZ_NAMEDAYS).map(([k, n]) => `<div class="bday-item"><strong>${esc(k)} — ${esc(n)}</strong><div class="muted">${esc(CZ_NAMEDAY_MEANINGS[n] || '')}</div></div>`).join('');
 }
-function checkTriggeredAlarms(now) {
-  const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-  const key = `${now.toDateString()}_${hhmm}`;
-  if (key === lastTriggeredAlarmKey) return;
-  const dow = now.getDay();
-  for (const a of alarms) {
-    if (!a.enabled || a.time !== hhmm || !a.days.includes(dow)) continue;
-    if (a.skipNext) {
-      a.skipNext = false;
-      lastTriggeredAlarmKey = key;
-      safeSet('moje_appka_alarms', alarms);
-      renderAlarms();
-      return;
-    }
-    lastTriggeredAlarmKey = key;
-    document.getElementById('alarmBannerText').textContent = `⏰ Budík ${a.time} — ${a.label}`;
-    document.getElementById('alarmBanner').style.display = 'block';
-    playChime();
-    return;
+
+// Počasí
+let weatherCity = safeGet('moje_appka_weather_city', 'Měnín');
+function saveWeatherCity() { const v = document.getElementById('weatherCityInput').value.trim(); if (!v) return; weatherCity = v; safeSet('moje_appka_weather_city', v); refreshWeather(true); }
+function clearWeatherCity() { weatherCity = 'Měnín'; safeSet('moje_appka_weather_city', weatherCity); document.getElementById('weatherCityInput').value = weatherCity; refreshWeather(true); }
+async function refreshWeather(force = false) {
+  const cache = safeGet('moje_appka_weather_cache', null);
+  if (!force && cache && cache.city === weatherCity && Date.now() - cache.ts < 15 * 60000) { applyWeatherData(cache.data, cache.city, cache.ts); return; }
+  const q = weatherCity || 'Měnín';
+  try {
+    const gr = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=cs`);
+    const gd = await gr.json();
+    const loc = gd.results?.[0];
+    if (!loc) throw new Error();
+    const wr = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,weather_code&timezone=auto`);
+    const wd = await wr.json();
+    const data = { temp: Math.round(wd.current.temperature_2m), code: wd.current.weather_code };
+    const ts = Date.now();
+    safeSet('moje_appka_weather_cache', { ts, city: loc.name, data });
+    applyWeatherData(data, loc.name, ts);
+  } catch {
+    document.getElementById('weatherChip').innerHTML = `🌤️ ${esc(q)}: <strong>—</strong>`;
+    document.getElementById('weatherDetailBody').textContent = 'Počasí se nepodařilo načíst (zkontroluj připojení).';
+    document.getElementById('tileWeatherSub').textContent = `${q}: offline`;
   }
 }
-function tickClock() {
-  const now = new Date();
-  document.getElementById('liveClock').textContent = now.toLocaleTimeString('cs-CZ');
-  const dateStr = now.toLocaleDateString('cs-CZ', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  document.getElementById('liveDate').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
-  checkTriggeredAlarms(now);
+function applyWeatherData(data, city, ts) {
+  const timeStr = new Date(ts).toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' });
+  document.getElementById('weatherChip').innerHTML = `🌤️ ${esc(city)}: <strong>${data.temp} °C</strong>`;
+  document.getElementById('weatherDetailBody').innerHTML = `<strong>${esc(city)}</strong> — aktuálně <strong>${data.temp} °C</strong> (WMO kód: ${data.code}, aktualizace ${timeStr}).`;
+  document.getElementById('weatherUpdatedBadge').textContent = 'Aktualizace: ' + timeStr;
+  document.getElementById('tileWeatherSub').textContent = `${city}: ${data.temp} °C`;
 }
-// === Birthdays & .vcf Import ===
-const BDAYS_KEY = 'moje_appka_birthdays';
-let birthdayContacts = safeGet(BDAYS_KEY, []);
-if (!Array.isArray(birthdayContacts)) birthdayContacts = [];
 
-function parseVcfBirthdays(text) {
-  const unfolded = String(text || '').replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '');
-  const cards = unfolded.split(/END:VCARD/i);
-  const found = [];
-  for (const card of cards) {
-    if (!/BEGIN:VCARD/i.test(card)) continue;
-    const fnMatch = card.match(/^FN[^:]*:(.+)$/mi);
-    const nMatch = card.match(/^N[^:]*:(.+)$/mi);
-    const bdayMatch = card.match(/^BDAY[^:]*:(.+)$/mi);
-    if (!bdayMatch) continue;
-    let name = (fnMatch ? fnMatch[1] : '').trim();
-    if (!name && nMatch) {
-      const parts = nMatch[1].split(';').map(s => s.trim()).filter(Boolean);
-      name = [parts[1], parts[0]].filter(Boolean).join(' ');
-    }
-    if (!name) name = 'Kontakt';
-    const rawBday = bdayMatch[1].trim().replace(/[^0-9-]/g, '');
-    let mmdd = '';
-    const iso = rawBday.match(/^(\d{4})-(\d{2})-(\d{2})/);
-    const compact = rawBday.match(/^(\d{4})(\d{2})(\d{2})/);
-    const noYear = rawBday.match(/^--(\d{2})-?(\d{2})/);
-    if (iso) mmdd = `${iso[2]}-${iso[3]}`;
-    else if (compact) mmdd = `${compact[2]}-${compact[3]}`;
-    else if (noYear) mmdd = `${noYear[1]}-${noYear[2]}`;
-    if (!mmdd) continue;
-    found.push({ name, mmdd, raw: rawBday });
-  }
-  return found;
-}
-function handleVcfImport(event) {
-  const file = event.target?.files?.[0];
-  const status = document.getElementById('vcfStatus');
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    const imported = parseVcfBirthdays(String(reader.result || ''));
-    if (!imported.length) {
-      if (status) status.textContent = 'Ve souboru .vcf nebyly nalezeny žádné narozeniny (BDAY).';
-      return;
-    }
-    const existingKeys = new Set(birthdayContacts.map(c => `${c.name.toLowerCase()}::${c.mmdd}`));
-    let added = 0;
-    for (const item of imported) {
-      const key = `${item.name.toLowerCase()}::${item.mmdd}`;
-      if (!existingKeys.has(key)) {
-        existingKeys.add(key);
-        birthdayContacts.push(item);
-        added++;
-      }
-    }
-    safeSet(BDAYS_KEY, birthdayContacts);
-    renderBirthdayContacts();
-    if (status) status.textContent = `Importováno: ${added} nových narozenin (celkem ${birthdayContacts.length}).`;
-  };
-  reader.readAsText(file);
-  event.target.value = '';
-}
-function addBirthdayContact() {
-  const name = (document.getElementById('bdayNameInput')?.value || '').trim();
-  const dateVal = (document.getElementById('bdayDateInput')?.value || '').trim();
-  if (!name || !dateVal || dateVal.length < 10) return;
-  birthdayContacts.push({ name, mmdd: dateVal.slice(5, 10), raw: dateVal });
-  safeSet(BDAYS_KEY, birthdayContacts);
-  document.getElementById('bdayNameInput').value = '';
-  renderBirthdayContacts();
-}
-function deleteBirthdayContact(idx) {
-  birthdayContacts.splice(idx, 1);
-  safeSet(BDAYS_KEY, birthdayContacts);
-  renderBirthdayContacts();
-}
-function clearBirthdayContacts() {
-  birthdayContacts = [];
-  safeSet(BDAYS_KEY, birthdayContacts);
-  renderBirthdayContacts();
-}
-function getDaysUntilBirthday(mmdd) {
-  const m = String(mmdd || '').match(/^(\d{2})-(\d{2})$/);
-  if (!m) return null;
-  const month = Number(m[1]) - 1;
-  const day = Number(m[2]);
-  if (month < 0 || month > 11 || day < 1 || day > 31) return null;
-  const now = new Date();
-  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  let nextBday = new Date(now.getFullYear(), month, day);
-  if (nextBday.getMonth() !== month) nextBday = new Date(now.getFullYear(), 2, 1);
-  if (nextBday < todayStart) {
-    nextBday = new Date(now.getFullYear() + 1, month, day);
-    if (nextBday.getMonth() !== month) nextBday = new Date(now.getFullYear() + 1, 2, 1);
-  }
-  return Math.round((nextBday - todayStart) / 86400000);
-}
-function getBirthdayBadgeHtml(days) {
-  if (days === 0) return ' <span class="badge badge-today">Dnes</span>';
-  if (typeof days === 'number' && days > 0 && days <= 7) {
-    return ` <span class="badge badge-warn">Do 7 dnů (${days} d)</span>`;
-  }
-  return '';
-}
-function updateBirthdaysTileSubtitle(enriched) {
-  const sub = document.getElementById('tileBirthdaysSub');
-  if (!sub) return;
-  if (!Array.isArray(enriched) || !enriched.length) {
-    sub.textContent = 'Dnes: Silvestr';
-    return;
-  }
-  const nearest = enriched[0];
-  if (typeof nearest.days !== 'number') {
-    sub.textContent = 'Dnes: Silvestr';
-    return;
-  }
-  const name = escapeAttr(nearest.name || 'Kontakt');
-  if (nearest.days === 0) {
-    sub.innerHTML = `<span class="badge badge-today" style="margin:0 4px 0 0;">Dnes</span>${name}`;
-  } else if (nearest.days <= 7) {
-    sub.innerHTML = `<span class="badge badge-warn" style="margin:0 4px 0 0;">Do 7 dnů (${nearest.days} d)</span>${name}`;
-  } else {
-    const [mm, dd] = String(nearest.mmdd || '01-01').split('-');
-    sub.textContent = `Dnes: Silvestr • Brzy: ${name} (${Number(dd)}. ${Number(mm)}.)`;
-  }
-}
-function renderBirthdayContacts() {
-  const el = document.getElementById('birthdayContactsList');
-  if (!el) return;
-  if (!birthdayContacts.length) {
-    el.innerHTML = 'Zatím žádné importované narozeniny.';
-    updateBirthdaysTileSubtitle([]);
-    return;
-  }
-  const enriched = birthdayContacts.map((c, origIdx) => ({ ...c, origIdx, days: getDaysUntilBirthday(c.mmdd) }));
-  enriched.sort((a, b) => {
-    const da = typeof a.days === 'number' ? a.days : 9999;
-    const db = typeof b.days === 'number' ? b.days : 9999;
-    return da !== db ? da - db : a.mmdd.localeCompare(b.mmdd);
-  });
-  el.innerHTML = enriched.map(c => {
-    const [mm, dd] = String(c.mmdd || '01-01').split('-');
-    return `
-      <div class="between" style="padding:5px 0;border-bottom:1px solid var(--bd);gap:8px;">
-        <div style="min-width:0;">
-          <strong>${Number(dd)}. ${Number(mm)}.</strong> — ${escapeAttr(c.name)}
-          ${getBirthdayBadgeHtml(c.days)}
-        </div>
-        <button type="button" class="btn btn-sm btn-er" onclick="deleteBirthdayContact(${c.origIdx})">×</button>
-      </div>
-    `;
-  }).join('');
-  updateBirthdaysTileSubtitle(enriched);
-}
-renderBirthdayContacts();
-
-// === Wisdom Database & Favorites ===
-const WISDOM_DB = [
-  { trad: 'indicke', label: 'Indické', quote: '„Yogaś citta-vṛtti-nirodhaḥ“', src: 'Jóga je zklidnění pohybů mysli. — Pataňdžali, Jógasútry I.2' },
-  { trad: 'indicke', label: 'Indické', quote: '„Karmanye vadhikaraste ma phaleshu kadachana.“', src: 'Máš právo na samotný čin, ne na jeho plody. — Bhagavadgíta' },
-  { trad: 'keltske', label: 'Keltské', quote: '„Síla řeky není v hluku, ale v tom, že nikdy nepřestane téci.“', src: 'Keltské přísloví' },
-  { trad: 'keltske', label: 'Keltské', quote: '„Kdo jde pomalu, všimne si, kde rostou byliny.“', src: 'Keltské přísloví' },
-  { trad: 'cinske', label: 'Čínské', quote: '„I cesta dlouhá tisíc mil začíná prvním krokem.“', src: 'Tao Te ťing' },
-  { trad: 'cinske', label: 'Čínské', quote: '„Když fouká vítr změny, jedni staví zdi, druzí větrné mlýny.“', src: 'Čínské přísloví' },
-  { trad: 'ceske', label: 'České', quote: '„Ranní ptáče dál doskáče, ale večerní si víc zazpívá.“', src: 'Česká lidová moudrost' },
-  { trad: 'ceske', label: 'České', quote: '„Kdo chce kam, pomozme mu tam.“', src: 'České přísloví' }
-];
-const WISDOM_FAVS_KEY = 'moje_appka_wisdom_favs';
-let wisdomTrad = 'all', wisdomIndex = 0;
-let wisdomFavorites = safeGet(WISDOM_FAVS_KEY, []);
-if (!Array.isArray(wisdomFavorites)) wisdomFavorites = [];
-let wisdomFavTimer = null;
-
-function getWisdomPool() { return wisdomTrad === 'all' ? WISDOM_DB : WISDOM_DB.filter(w => w.trad === wisdomTrad); }
-function getCurrentWisdomItem() { const pool = getWisdomPool(); return pool[wisdomIndex % pool.length] || WISDOM_DB[0]; }
-function getWisdomKey(item) { return `${item?.trad || ''}::${item?.quote || ''}`; }
-function formatWisdomForClipboard(item) {
-  const quote = String(item?.quote || '').trim();
-  const src = String(item?.src || '').trim();
-  const label = String(item?.label || '').trim();
-  if (!quote) return '';
-  return src ? `${quote}\n${src}${label ? ` (${label})` : ''}` : quote;
-}
-function setWisdomFavStatus(msg) {
-  const el = document.getElementById('wisdomFavStatus');
-  if (!el) return;
-  el.textContent = msg || '';
-  if (wisdomFavTimer) { clearTimeout(wisdomFavTimer); wisdomFavTimer = null; }
-  if (msg) wisdomFavTimer = setTimeout(() => { if (el.textContent === msg) el.textContent = ''; wisdomFavTimer = null; }, 2200);
-}
-function syncWisdomFavoriteButton() {
-  const btn = document.getElementById('btnFavWisdom');
-  if (!btn) return;
-  const key = getWisdomKey(getCurrentWisdomItem());
-  const isFav = wisdomFavorites.some(w => getWisdomKey(w) === key);
-  btn.textContent = isFav ? '★ Uloženo' : '☆ Uložit';
-  btn.classList.toggle('layout-btn-active', isFav);
-}
-function renderWisdom() {
-  const item = getCurrentWisdomItem();
-  document.getElementById('wisdomTraditionLabel').textContent = item.label;
-  document.getElementById('wisdomQuote').textContent = item.quote;
-  document.getElementById('wisdomSource').textContent = item.src;
-  const sub = document.getElementById('tileWisdomSub');
-  if (sub) sub.textContent = `${item.label} • ${item.quote.slice(0, 34)}…`;
-  syncWisdomFavoriteButton();
-}
-function nextWisdom() { const pool = getWisdomPool(); wisdomIndex = (wisdomIndex + 1) % pool.length; renderWisdom(); }
-function setWisdomTradition(trad) {
-  wisdomTrad = trad; wisdomIndex = 0;
-  document.querySelectorAll('[data-wtrad]').forEach(btn => btn.classList.toggle('layout-btn-active', btn.getAttribute('data-wtrad') === trad));
-  renderWisdom();
-}
-function toggleWisdomFavorite() {
-  const item = getCurrentWisdomItem();
-  if (!item) return;
-  const key = getWisdomKey(item);
-  const idx = wisdomFavorites.findIndex(w => getWisdomKey(w) === key);
-  if (idx >= 0) { wisdomFavorites.splice(idx, 1); setWisdomFavStatus('Odebráno z oblíbených'); }
-  else { wisdomFavorites.unshift({ ...item }); setWisdomFavStatus('Uloženo do oblíbených'); }
-  safeSet(WISDOM_FAVS_KEY, wisdomFavorites);
-  syncWisdomFavoriteButton();
-  renderWisdomFavorites();
-}
-function removeWisdomFavorite(idx) {
-  if (!wisdomFavorites[idx]) return;
-  wisdomFavorites.splice(idx, 1);
-  safeSet(WISDOM_FAVS_KEY, wisdomFavorites);
-  setWisdomFavStatus('Odebráno z oblíbených');
-  syncWisdomFavoriteButton();
-  renderWisdomFavorites();
-}
-function focusWisdomFavorite(idx) {
-  const target = wisdomFavorites[idx];
-  if (!target) return;
-  const poolIdx = WISDOM_DB.findIndex(w => getWisdomKey(w) === getWisdomKey(target));
-  if (poolIdx < 0) return;
-  wisdomTrad = 'all'; wisdomIndex = poolIdx;
-  document.querySelectorAll('[data-wtrad]').forEach(btn => btn.classList.toggle('layout-btn-active', btn.getAttribute('data-wtrad') === 'all'));
-  renderWisdom();
-}
-async function copyCurrentWisdom() {
-  const btn = document.getElementById('btnCopyWisdom');
-  const copied = await copyTextToClipboard(formatWisdomForClipboard(getCurrentWisdomItem()));
-  if (btn) { const prev = btn.textContent; btn.textContent = copied ? 'Zkopírováno ✓' : 'Chyba'; setTimeout(() => { btn.textContent = prev; }, 1400); }
-  setWisdomFavStatus(copied ? 'Moudro zkopírováno do schránky' : 'Kopírování se nepodařilo');
-}
-async function copyWisdomFavorite(idx, btnEl) {
-  const item = wisdomFavorites[idx];
-  if (!item) return;
-  const copied = await copyTextToClipboard(formatWisdomForClipboard(item));
-  if (btnEl) { const prev = btnEl.textContent; btnEl.textContent = copied ? '✓' : '!'; setTimeout(() => { btnEl.textContent = prev; }, 1400); }
-  setWisdomFavStatus(copied ? 'Oblíbené moudro zkopírováno' : 'Kopírování se nepodařilo');
-}
-function renderWisdomFavorites() {
-  const list = document.getElementById('wisdomFavoritesList');
-  const count = document.getElementById('wisdomFavCount');
-  if (count) count.textContent = String(wisdomFavorites.length);
-  if (!list) return;
-  if (!wisdomFavorites.length) { list.innerHTML = 'Zatím žádná uložená moudra.'; return; }
-  list.innerHTML = wisdomFavorites.map((item, idx) => `
-    <div class="between" style="padding:6px 0;border-bottom:1px solid var(--bd);gap:8px;">
-      <div style="min-width:0;">
-        <div style="color:var(--tx);font-weight:600;">${escapeAttr(item.quote)}</div>
-        <div class="muted">${escapeAttr(item.label)} • ${escapeAttr(item.src)}</div>
-      </div>
-      <div class="row" style="gap:4px;flex-shrink:0;">
-        <button type="button" class="btn btn-sm" onclick="copyWisdomFavorite(${idx}, this)">Kopírovat</button>
-        <button type="button" class="btn btn-sm" onclick="focusWisdomFavorite(${idx})">Zobrazit</button>
-        <button type="button" class="btn btn-sm btn-er" onclick="removeWisdomFavorite(${idx})">×</button>
-      </div>
-    </div>
-  `).join('');
-}
-renderWisdom();
-renderWisdomFavorites();
-
-// === WWW Links & YouTube Audio-only ===
-const WEB_LINKS_KEY = 'moje_appka_web_links_v2';
-const DEFAULT_WEB_LINKS = [
-  { title: 'Wikipedie', url: 'https://cs.wikipedia.org' },
-  { title: 'Seznam.cz', url: 'https://www.seznam.cz' },
-  { title: 'Google', url: 'https://www.google.com' },
-  { title: 'Mapy.cz', url: 'https://mapy.cz' },
-  { title: 'Překladač', url: 'https://translate.google.cz' },
-  { title: 'ČHMÚ', url: 'https://www.chmi.cz' },
-  { title: 'iDNES', url: 'https://www.idnes.cz' },
-  { title: 'Seznam Zprávy', url: 'https://www.seznamzpravy.cz' },
-  { title: 'YouTube', url: 'https://www.youtube.com' }
-];
-let webLinks = safeGet(WEB_LINKS_KEY, DEFAULT_WEB_LINKS.map(x => ({ ...x })));
-
-function normalizeWebUrl(raw) {
-  const trimmed = String(raw || '').trim();
-  if (!trimmed) return '';
-  return /^https?:\/\//i.test(trimmed) ? trimmed : 'https://' + trimmed;
-}
-function searchWiki() {
-  const q = document.getElementById('webSearchInput').value.trim();
-  if (q) window.open('https://cs.wikipedia.org/wiki/Special:Search?search=' + encodeURIComponent(q), '_blank', 'noopener,noreferrer');
-}
-function searchGoogle() {
-  const q = document.getElementById('webSearchInput').value.trim();
-  if (q) window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener,noreferrer');
-}
-function addWebLink() {
-  const titleEl = document.getElementById('webTitleInput');
-  const urlEl = document.getElementById('webUrlInput');
-  const url = normalizeWebUrl(urlEl.value);
-  if (!url) return;
-  const title = titleEl.value.trim() || url.replace(/^https?:\/\//i, '');
-  webLinks.unshift({ title, url });
-  safeSet(WEB_LINKS_KEY, webLinks);
-  titleEl.value = ''; urlEl.value = '';
-  renderWebLinks();
-}
-function deleteWebLink(idx) { webLinks.splice(idx, 1); safeSet(WEB_LINKS_KEY, webLinks); renderWebLinks(); }
-function resetWebLinks() { webLinks = DEFAULT_WEB_LINKS.map(x => ({ ...x })); safeSet(WEB_LINKS_KEY, webLinks); renderWebLinks(); }
-function renderWebLinks() {
-  const el = document.getElementById('webLinksList');
-  const sub = document.getElementById('tileWebSub');
-  if (sub) sub.textContent = webLinks.length ? `${webLinks.length} uložených webů • YT audio` : 'Wikipedie, Mapy.cz, YT audio';
-  if (!el) return;
-  if (!webLinks.length) { el.innerHTML = '<div class="muted">Zatím žádné uložené weby.</div>'; return; }
-  el.innerHTML = webLinks.map((item, idx) => `
-    <div class="between" style="padding:6px 0;border-bottom:1px solid var(--bd);gap:8px;">
-      <div style="min-width:0;">
-        <div style="font-weight:600;">${escapeAttr(item.title)}</div>
-        <div class="muted" style="word-break:break-all;">${escapeAttr(item.url)}</div>
-      </div>
-      <div class="row" style="gap:4px;flex-shrink:0;">
-        <a class="btn btn-ok btn-sm" href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Otevřít</a>
-        <button type="button" class="btn btn-sm btn-er" onclick="deleteWebLink(${idx})">×</button>
-      </div>
-    </div>
-  `).join('');
-}
-function extractYouTubeId(raw) {
-  const s = String(raw || '').trim();
-  if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
-  const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
-  return m ? m[1] : '';
-}
-function playYtAudio() {
-  const id = extractYouTubeId(document.getElementById('ytAudioInput').value);
-  const status = document.getElementById('ytAudioStatus');
-  const wrap = document.getElementById('ytAudioFrameWrap');
-  if (!id) { status.textContent = 'Neplatný YouTube odkaz nebo ID.'; return; }
-  wrap.innerHTML = `<iframe width="200" height="200" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-  status.textContent = `Hraje bez obrazu (ID: ${id})`;
-}
-function stopYtAudio() {
-  document.getElementById('ytAudioFrameWrap').innerHTML = '';
-  document.getElementById('ytAudioStatus').textContent = 'Zastaveno.';
-}
-renderWebLinks();
-
-// === Alarms ===
-const DAY_NAMES = ['Ne','Po','Út','St','Čt','Pá','So'];
-let alarms = safeGet('moje_appka_alarms', [{ id: 1, time: '06:30', label: 'Ranní budík', days: [1,2,3,4,5], enabled: true, skipNext: false }]);
-let selectedAlarmDays = [1,2,3,4,5], editingAlarmId = null, lastSkippedAlarmId = null;
-
-function renderAlarmDayPicker() {
-  const wrap = document.getElementById('alarmDaysPicker');
-  if (!wrap) return;
-  wrap.innerHTML = [1,2,3,4,5,6,0].map(d => `<button type="button" class="day-btn ${selectedAlarmDays.includes(d) ? 'active' : ''}" onclick="toggleAlarmDay(${d})">${DAY_NAMES[d]}</button>`).join('');
-}
-function toggleAlarmDay(d) { selectedAlarmDays = selectedAlarmDays.includes(d) ? selectedAlarmDays.filter(x => x !== d) : [...selectedAlarmDays, d]; renderAlarmDayPicker(); }
-function setAlarmPreset(days) { selectedAlarmDays = [...days]; renderAlarmDayPicker(); }
-function saveAlarm() {
-  const time = document.getElementById('alarmTimeInput').value || '06:30';
+// Budíky & minutka
+let alarms = safeGet('moje_appka_alarms', [{ id: 1, time: '06:15', label: 'Plavání', days: [1,2,3,4,5], enabled: true, lastFired: '' }]);
+let firedMinute = '';
+function addAlarm() {
+  const time = document.getElementById('alarmTimeInput').value;
+  if (!time) return;
   const label = document.getElementById('alarmLabelInput').value.trim() || 'Budík';
-  const days = selectedAlarmDays.length ? [...selectedAlarmDays] : [0,1,2,3,4,5,6];
-  if (editingAlarmId !== null) { const a = alarms.find(x => x.id === editingAlarmId); if (a) { a.time = time; a.label = label; a.days = days; } cancelAlarmEdit(); }
-  else alarms.push({ id: Date.now(), time, label, days, enabled: true, skipNext: false });
+  const days = [...document.querySelectorAll('#alarmDaysPicker .day-btn.active')].map(b => Number(b.dataset.day));
+  alarms.push({ id: Date.now(), time, label, days: days.length ? days : [1,2,3,4,5,6,0], enabled: true, lastFired: '' });
   safeSet('moje_appka_alarms', alarms); renderAlarms();
 }
-function editAlarm(id) {
-  const a = alarms.find(x => x.id === id); if (!a) return;
-  editingAlarmId = id; document.getElementById('alarmTimeInput').value = a.time; document.getElementById('alarmLabelInput').value = a.label;
-  selectedAlarmDays = [...a.days]; renderAlarmDayPicker();
-  document.getElementById('alarmSaveBtn').textContent = 'Uložit'; document.getElementById('alarmCancelEditBtn').style.display = 'inline-flex';
-}
-function cancelAlarmEdit() { editingAlarmId = null; document.getElementById('alarmLabelInput').value = ''; document.getElementById('alarmSaveBtn').textContent = '+ Přidat'; document.getElementById('alarmCancelEditBtn').style.display = 'none'; }
-function toggleAlarm(id) { const a = alarms.find(x => x.id === id); if (a) { a.enabled = !a.enabled; safeSet('moje_appka_alarms', alarms); renderAlarms(); } }
-function skipNextAlarm(id) {
-  const a = alarms.find(x => x.id === id); if (!a) return;
-  a.skipNext = !a.skipNext; lastSkippedAlarmId = a.skipNext ? id : null;
-  document.getElementById('btnUndoAlarm').style.display = lastSkippedAlarmId ? 'inline-flex' : 'none';
-  safeSet('moje_appka_alarms', alarms); renderAlarms();
-}
-function undoSkipAlarm() {
-  if (!lastSkippedAlarmId) return;
-  const a = alarms.find(x => x.id === lastSkippedAlarmId); if (a) a.skipNext = false;
-  lastSkippedAlarmId = null; document.getElementById('btnUndoAlarm').style.display = 'none';
-  safeSet('moje_appka_alarms', alarms); renderAlarms();
-}
-function deleteAlarm(id) { alarms = alarms.filter(x => x.id !== id); safeSet('moje_appka_alarms', alarms); renderAlarms(); }
-function getNextAlarmDiff(a) {
-  if (!a.enabled) return null;
-  const [hh, mm] = a.time.split(':').map(Number); const now = new Date(); let best = null;
-  for (let i = 0; i < 8; i++) {
-    const d = new Date(now); d.setDate(now.getDate() + i); d.setHours(hh, mm, 0, 0);
-    if (d <= now || !a.days.includes(d.getDay())) continue;
-    if (a.skipNext && best === null) { best = 'skip'; continue; }
-    return d - now;
-  }
-  return null;
-}
-function formatCountdown(ms) {
-  const totalMin = Math.max(1, Math.round(ms / 60000));
-  const h = Math.floor(totalMin / 60), m = totalMin % 60;
-  return h > 0 ? `za ${h} h ${m} min` : `za ${m} min`;
-}
+function toggleAlarm(id) { alarms = alarms.map(a => a.id === id ? { ...a, enabled: !a.enabled } : a); safeSet('moje_appka_alarms', alarms); renderAlarms(); }
+function deleteAlarm(id) { alarms = alarms.filter(a => a.id !== id); safeSet('moje_appka_alarms', alarms); renderAlarms(); }
+function dismissAlarmBanner() { document.getElementById('alarmBanner').style.display = 'none'; }
 function renderAlarms() {
-  const list = document.getElementById('alarmList'); if (!list) return;
-  if (!alarms.length) { list.innerHTML = '<div class="muted">Žádné budíky.</div>'; document.getElementById('tileAlarmSub').textContent = 'Žádný aktivní budík'; return; }
-  let soonest = null;
-  list.innerHTML = alarms.map(a => {
-    const diff = getNextAlarmDiff(a);
-    if (typeof diff === 'number' && (soonest === null || diff < soonest.diff)) soonest = { diff, time: a.time };
-    const daysTxt = a.days.length === 7 ? 'Každý den' : a.days.map(d => DAY_NAMES[d]).join(', ');
-    return `<div class="alarm-item"><div class="between"><div><span class="alarm-time" style="opacity:${a.enabled ? 1 : 0.45};">${a.time}</span><span class="muted"> • ${escapeAttr(a.label)}</span><br /><span class="muted">${daysTxt}</span><div>${typeof diff === 'number' ? `<span class="badge">Příště ${formatCountdown(diff)}</span>` : ''}${a.skipNext ? `<span class="badge badge-warn">Příští přeskočeno</span>` : ''}</div></div><div class="row" style="gap:4px;"><button type="button" class="btn btn-sm ${a.enabled ? 'btn-ok' : ''}" onclick="toggleAlarm(${a.id})">${a.enabled ? 'Zap' : 'Vyp'}</button><button type="button" class="btn btn-sm" onclick="skipNextAlarm(${a.id})">Přeskočit</button><button type="button" class="btn btn-sm" onclick="editAlarm(${a.id})">Upravit</button><button type="button" class="btn btn-sm btn-er" onclick="deleteAlarm(${a.id})">×</button></div></div></div>`;
-  }).join('');
-  document.getElementById('tileAlarmSub').textContent = soonest ? `${soonest.time} (${formatCountdown(soonest.diff)})` : 'Vypnuto';
+  const dn = ['Ne','Po','Út','St','Čt','Pá','So'];
+  const el = document.getElementById('alarmsList');
+  const activeCount = alarms.filter(a => a.enabled).length;
+  document.getElementById('tileAlarmSub').textContent = activeCount ? `${activeCount} aktivní budík(y)` : 'Žádný aktivní budík';
+  el.innerHTML = alarms.length ? alarms.map(a => `<div class="alarm-item between"><div><div class="alarm-time">${esc(a.time)}</div><div>${esc(a.label)} <span class="muted">(${a.days.map(d => dn[d]).join(', ')})</span></div></div><div class="row"><button type="button" class="btn btn-sm ${a.enabled ? 'btn-ok' : ''}" onclick="toggleAlarm(${a.id})">${a.enabled ? 'Zapnuto' : 'Vypnuto'}</button><button type="button" class="btn btn-sm btn-er" onclick="deleteAlarm(${a.id})">✕</button></div></div>`).join('') : '<div class="muted">Žádné budíky.</div>';
 }
-renderAlarmDayPicker(); renderAlarms();
-tickClock();
-setInterval(tickClock, 1000);
+document.querySelectorAll('#alarmDaysPicker .day-btn').forEach(b => b.addEventListener('click', () => b.classList.toggle('active')));
 
-// === Timer ===
-let timerTotalSec = 300, timerInterval = null;
-function updateTimerUI() { document.getElementById('timerDisplay').textContent = String(Math.floor(timerTotalSec / 60)).padStart(2, '0') + ':' + String(timerTotalSec % 60).padStart(2, '0'); }
-function setTimerPreset(sec) { pauseTimer(); timerTotalSec = sec; document.getElementById('timerMin').value = Math.floor(sec / 60); document.getElementById('timerSec').value = sec % 60; document.getElementById('timerStatus').textContent = 'Připraveno'; updateTimerUI(); }
-function applyCustomTimer() { setTimerPreset(Math.max(0, Number(document.getElementById('timerMin').value || 0)) * 60 + Math.max(0, Math.min(59, Number(document.getElementById('timerSec').value || 0)))); }
+let timerSec = 300, timerInterval = null;
+function fmtTimer(s) { return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
+function setTimerPreset(s) { pauseTimer(); timerSec = s; document.getElementById('timerDisplay').textContent = fmtTimer(timerSec); }
 function startTimer() {
-  if (timerInterval || timerTotalSec <= 0) return;
-  document.getElementById('timerStatus').textContent = 'Běží…';
+  if (timerInterval || timerSec <= 0) return;
   timerInterval = setInterval(() => {
-    timerTotalSec--;
-    updateTimerUI();
-    if (timerTotalSec <= 0) {
+    timerSec--; document.getElementById('timerDisplay').textContent = fmtTimer(timerSec);
+    if (timerSec <= 0) {
       pauseTimer();
-      document.getElementById('timerStatus').textContent = '⏰ Čas vypršel!';
-      playChime();
+      playBeep();
+      document.getElementById('alarmBannerText').textContent = '⏳ Minutka skončila!';
+      document.getElementById('alarmBanner').style.display = 'block';
     }
   }, 1000);
 }
-function pauseTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } if (timerTotalSec > 0) document.getElementById('timerStatus').textContent = 'Pozastaveno'; }
-function resetTimer() { applyCustomTimer(); }
-updateTimerUI();
+function pauseTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+function resetTimer() { setTimerPreset(300); }
 
-// === Radio, Sleep Timer & Online Search ===
-const rAudio = new Audio();
-let radioMetaAbort = null, currentRadioStation = null;
-const RADIO_HISTORY_KEY = 'moje_appka_radio_history';
-let radioTrackHistory = safeGet(RADIO_HISTORY_KEY, []);
-if (!Array.isArray(radioTrackHistory)) radioTrackHistory = [];
-let radioFavorites = safeGet('moje_appka_radio_favs', []);
-let lastRemovedRadioFav = null, radioFavStatusTimer = null, lastClearedRadioHistory = null, radioHistoryStatusTimer = null;
+// Narozeniny
+let birthdays = safeGet('moje_appka_birthdays', []);
+function addBirthday() {
+  const name = document.getElementById('bdayNameInput').value.trim(), date = document.getElementById('bdayDateInput').value;
+  if (!name || !date) return;
+  birthdays.push({ id: Date.now(), name, date }); safeSet('moje_appka_birthdays', birthdays); renderBirthdays();
+}
+function deleteBirthday(id) { birthdays = birthdays.filter(b => b.id !== id); safeSet('moje_appka_birthdays', birthdays); renderBirthdays(); }
+function renderBirthdays() {
+  const el = document.getElementById('birthdaysList');
+  el.innerHTML = birthdays.length ? birthdays.map(b => `<div class="bday-item between"><div><strong>${esc(b.name)}</strong> <span class="muted">${esc(b.date)}</span></div><button type="button" class="btn btn-sm btn-er" onclick="deleteBirthday(${b.id})">✕</button></div>`).join('') : '<div class="muted">Zatím žádné narozeniny.</div>';
+}
 
-let radioSleepTargetMs = null;
-let radioSleepInterval = null;
-
-function formatRadioSleepRemaining(ms) {
-  const sec = Math.max(0, Math.ceil(ms / 1000));
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-}
-function updateRadioSleepUI() {
-  const el = document.getElementById('radioSleepStatus');
-  if (!el) return;
-  if (!radioSleepTargetMs) { el.textContent = ''; return; }
-  const rem = radioSleepTargetMs - Date.now();
-  if (rem <= 0) {
-    clearRadioSleepTimer(false);
-    stopRadio();
-    stopNatureSound();
-    el.textContent = 'Rádio i zvuky přírody byly automaticky vypnuty.';
-    return;
-  }
-  el.textContent = `Vypne se za ${formatRadioSleepRemaining(rem)}`;
-}
-function armRadioSleepTarget(targetMs) {
-  clearRadioSleepTimer(false);
-  radioSleepTargetMs = targetMs;
-  updateRadioSleepUI();
-  radioSleepInterval = setInterval(updateRadioSleepUI, 1000);
-}
-function setRadioSleepMinutes(min) {
-  const n = Number(min);
-  if (!Number.isFinite(n) || n <= 0) return;
-  armRadioSleepTarget(Date.now() + n * 60000);
-}
-function setRadioSleepCustom() {
-  const val = Number(document.getElementById('radioSleepCustomMin')?.value || 0);
-  if (val > 0) setRadioSleepMinutes(val);
-}
-function setRadioSleepAtClock() {
-  const raw = (document.getElementById('radioSleepClockInput')?.value || '').trim();
-  const m = raw.match(/^(\d{2}):(\d{2})$/);
-  if (!m) return;
+// Hodiny
+function tickClock() {
   const now = new Date();
-  const target = new Date(now);
-  target.setHours(Number(m[1]), Number(m[2]), 0, 0);
-  if (target <= now) target.setDate(target.getDate() + 1);
-  armRadioSleepTarget(target.getTime());
-}
-function clearRadioSleepTimer(clearMsg = true) {
-  radioSleepTargetMs = null;
-  if (radioSleepInterval) { clearInterval(radioSleepInterval); radioSleepInterval = null; }
-  const el = document.getElementById('radioSleepStatus');
-  if (el && clearMsg) el.textContent = 'Časovač zrušen.';
-}
-
-async function searchOnlineRadios() {
-  const q = (document.getElementById('radioSearchInput')?.value || '').trim();
-  const scope = document.getElementById('radioScopeSelect')?.value || 'CZ';
-  const status = document.getElementById('radioSearchStatus');
-  const resultsEl = document.getElementById('radioSearchResults');
-  if (!status || !resultsEl) return;
-  status.textContent = 'Hledám stanice…'; resultsEl.innerHTML = '';
-  const params = new URLSearchParams({ limit: '20', hidebroken: 'true', order: 'votes', reverse: 'true' });
-  if (scope === 'CZ') params.set('countrycode', 'CZ');
-  if (q) params.set('name', q);
-  let stations = null;
-  for (const base of ['https://de1.api.radio-browser.info/json/stations/search', 'https://nl1.api.radio-browser.info/json/stations/search']) {
-    try { const res = await fetch(`${base}?${params.toString()}`); if (res.ok) { stations = await res.json(); break; } } catch {}
-  }
-  if (!Array.isArray(stations)) { status.textContent = 'Online katalog se nepodařilo načíst.'; return; }
-  if (!stations.length) { status.textContent = 'Žádná stanice neodpovídá hledání.'; return; }
-  status.textContent = `Nalezeno ${stations.length} stanic (${scope === 'CZ' ? 'Česko' : 'Svět'}):`;
-  resultsEl.innerHTML = stations.map(st => {
-    const name = String(st.name || 'Stanice').trim();
-    const url = String(st.url_resolved || st.url || '').trim();
-    if (!url) return '';
-    return `<div class="between" style="padding:5px 0;border-bottom:1px solid var(--bd);gap:8px;"><div style="min-width:0;"><div style="font-weight:600;word-break:break-word;">${escapeAttr(name)}</div><div class="muted">${escapeAttr(st.countrycode || st.country || '—')} • ${escapeAttr(st.codec || '')} ${st.bitrate ? st.bitrate + ' kbps' : ''}</div></div><div class="row" style="gap:4px;flex-shrink:0;"><button type="button" class="btn btn-ok btn-sm" onclick="playStationStream('${escapeAttr(url)}','${escapeAttr(name)}')">▶</button><button type="button" class="btn btn-sm" onclick="toggleRadioFavorite({name:'${escapeAttr(name)}',url:'${escapeAttr(url)}'})">★</button></div></div>`;
-  }).join('');
-}
-function isPlayableTrackTitle(title) {
-  const raw = String(title || '').trim();
-  const invalid = new Set(['—','načítám metadata…','stream neposílá metadata','nedostupné (CORS / bez tagů)']);
-  return Boolean(raw) && !invalid.has(raw) && !raw.startsWith('Živě (');
-}
-function formatTrackTime(ts) { const n = Number(ts); return Number.isFinite(n) && n > 0 ? new Date(n).toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' }) : '—'; }
-function persistRadioHistory() { safeSet(RADIO_HISTORY_KEY, radioTrackHistory.slice(0, 5)); }
-function setRadioTrackText(text) {
-  document.getElementById('radioTrackInfo').textContent = 'Právě hraje: ' + (text || '—');
-  document.getElementById('tileRadioSub').textContent = text && text !== '—' ? text : (currentRadioStation?.name || 'Připraveno');
-  recordRadioTrack(text);
-}
-function recordRadioTrack(title) {
-  if (!isPlayableTrackTitle(title)) return;
-  const clean = title.trim(), station = currentRadioStation?.name || '—', streamUrl = currentRadioStation?.url || '';
-  if (radioTrackHistory[0]?.title === clean && radioTrackHistory[0]?.station === station) return;
-  hideUndoRadioHistory();
-  radioTrackHistory = [{ title: clean, station, streamUrl, at: Date.now() }, ...radioTrackHistory].slice(0, 5);
-  persistRadioHistory(); renderRadioHistory();
-}
-function clearRadioMetaWatchers() { if (radioMetaAbort) { radioMetaAbort.abort(); radioMetaAbort = null; } }
-async function startIcyMetadataReader(url) {
-  clearRadioMetaWatchers(); setRadioTrackText('načítám metadata…');
-  const controller = new AbortController(); radioMetaAbort = controller;
-  try {
-    const res = await fetch(url, { headers: { 'Icy-MetaData': '1' }, signal: controller.signal });
-    const metaInt = Number(res.headers.get('icy-metaint') || 0);
-    if (!res.ok || !metaInt || !res.body) { setRadioTrackText('stream neposílá metadata'); return; }
-    const reader = res.body.getReader(); let buffer = new Uint8Array(0); const decoder = new TextDecoder('utf-8', { fatal: false });
-    while (!controller.signal.aborted) {
-      const { value, done } = await reader.read(); if (done) break;
-      const next = new Uint8Array(buffer.length + value.length); next.set(buffer); next.set(value, buffer.length); buffer = next;
-      while (buffer.length >= metaInt + 1) {
-        const metaLen = buffer[metaInt] * 16; if (buffer.length < metaInt + 1 + metaLen) break;
-        if (metaLen > 0) { const m = decoder.decode(buffer.slice(metaInt + 1, metaInt + 1 + metaLen)).match(/StreamTitle='([^']*)'/); if (m && m[1].trim()) setRadioTrackText(m[1].trim()); }
-        buffer = buffer.slice(metaInt + 1 + metaLen);
-      }
+  const hm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  document.getElementById('liveClock').textContent = now.toLocaleTimeString('cs-CZ');
+  document.getElementById('liveDate').textContent = now.toLocaleDateString('cs-CZ', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const key = `${now.toDateString()}_${hm}`;
+  if (key !== firedMinute) {
+    const hit = alarms.find(a => a.enabled && a.time === hm && a.days.includes(now.getDay()));
+    if (hit) {
+      firedMinute = key;
+      playBeep();
+      document.getElementById('alarmBannerText').textContent = `⏰ Budík: ${hit.label} (${hit.time})`;
+      document.getElementById('alarmBanner').style.display = 'block';
     }
-  } catch (err) { if (err?.name !== 'AbortError') setRadioTrackText('nedostupné (CORS / bez tagů)'); }
+  }
 }
-function playStationStream(url, name) { if (!url) return; currentRadioStation = { url, name }; rAudio.src = url; rAudio.play().catch(() => {}); document.getElementById('radioNowPlaying').textContent = 'Přehrává: ' + (name || url); startIcyMetadataReader(url); }
-function playRadio() { const sel = document.getElementById('radioSelect'); playStationStream(sel.value, sel.options[sel.selectedIndex]?.text || 'Rádio'); }
-function stopRadio() { clearRadioMetaWatchers(); currentRadioStation = null; rAudio.pause(); rAudio.src = ''; document.getElementById('radioNowPlaying').textContent = 'Přehrává: —'; setRadioTrackText('—'); }
-function getCopyableTrackTitle() { const raw = document.getElementById('radioTrackInfo').textContent.replace(/^Právě hraje:\s*/i, '').trim(); return isPlayableTrackTitle(raw) ? raw : ''; }
-async function copyCurrentTrack() { const btn = document.getElementById('btnCopyTrack'), title = getCopyableTrackTitle(); if (!title) return; const ok = await copyTextToClipboard(title); const prev = btn.textContent; btn.textContent = ok ? 'Zkopírováno ✓' : 'Chyba'; setTimeout(() => btn.textContent = prev, 1400); }
-function searchCurrentTrackOnYT() { const t = getCopyableTrackTitle() || currentRadioStation?.name || ''; if (!t) return; document.getElementById('ytQuery').value = t; searchYT(); }
-function searchTrackOnYT(title) { document.getElementById('ytQuery').value = title; searchYT(); }
-function searchYT() { const q = document.getElementById('ytQuery').value.trim(); if (q) window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(q), '_blank'); }
-function renderRadioHistory() {
-  const wrap = document.getElementById('radioHistoryWrap'), list = document.getElementById('radioHistoryList');
-  if (!radioTrackHistory.length) { wrap.style.display = 'none'; list.innerHTML = ''; return; }
-  wrap.style.display = 'block';
-  list.innerHTML = radioTrackHistory.map((item, idx) => {
-    const isFav = item.streamUrl ? radioFavorites.some(f => f.url === item.streamUrl) : false;
-    return `<div class="between" style="padding:3px 0;border-bottom:1px solid var(--bd);"><span style="color:var(--tx);word-break:break-word;"><span class="muted">${formatTrackTime(item.at)}</span> ${idx + 1}. ${escapeAttr(item.title)} <span class="muted">(${escapeAttr(item.station || '—')})</span></span><div class="row" style="gap:4px;flex-shrink:0;">${item.streamUrl ? `<button type="button" class="btn btn-ok btn-sm" onclick="playStationStream('${escapeAttr(item.streamUrl)}','${escapeAttr(item.station)}')">▶</button>` : ''}${item.streamUrl ? `<button type="button" class="btn btn-sm" onclick="toggleHistoryStationFavorite(${idx})">${isFav ? '★' : '☆'}</button>` : ''}<button type="button" class="btn btn-sm" onclick="searchTrackOnYT('${escapeAttr(item.title)}')">YT</button></div></div>`;
-  }).join('');
-}
-function hideUndoRadioHistory() { lastClearedRadioHistory = null; document.getElementById('btnUndoRadioHistory').style.display = 'none'; }
-function setRadioHistoryStatus(msg, undo = false) { const el = document.getElementById('radioHistoryStatus'); el.textContent = msg || ''; if (radioHistoryStatusTimer) clearTimeout(radioHistoryStatusTimer); if (msg) radioHistoryStatusTimer = setTimeout(() => { el.textContent = ''; hideUndoRadioHistory(); }, undo ? 6000 : 2400); }
-function clearRadioHistory() { if (!radioTrackHistory.length) return; lastClearedRadioHistory = radioTrackHistory.map(x => ({ ...x })); radioTrackHistory = []; persistRadioHistory(); renderRadioHistory(); document.getElementById('btnUndoRadioHistory').style.display = 'inline-flex'; setRadioHistoryStatus('Historie skladeb byla vymazána.', true); }
-function undoClearRadioHistory() { if (!lastClearedRadioHistory?.length) return; radioTrackHistory = [...lastClearedRadioHistory, ...radioTrackHistory].slice(0, 5); persistRadioHistory(); hideUndoRadioHistory(); renderRadioHistory(); setRadioHistoryStatus('Historie obnovena.'); }
-function hideUndoRadioFav() { lastRemovedRadioFav = null; document.getElementById('btnUndoRadioFav').style.display = 'none'; }
-function setRadioFavStatus(msg, undo = false) { const el = document.getElementById('radioFavStatus'); el.textContent = msg || ''; if (radioFavStatusTimer) clearTimeout(radioFavStatusTimer); if (msg) radioFavStatusTimer = setTimeout(() => { el.textContent = ''; hideUndoRadioFav(); }, undo ? 6000 : 2400); }
-function toggleRadioFavorite(station) {
-  if (!station?.url) return;
-  const idx = radioFavorites.findIndex(f => f.url === station.url);
-  if (idx >= 0) { const [removed] = radioFavorites.splice(idx, 1); lastRemovedRadioFav = { station: removed, index: idx }; document.getElementById('btnUndoRadioFav').style.display = 'inline-flex'; setRadioFavStatus(`Odebráno: ${station.name}`, true); }
-  else { radioFavorites.unshift({ name: station.name, url: station.url }); hideUndoRadioFav(); setRadioFavStatus(`Uloženo: ${station.name}`); }
-  safeSet('moje_appka_radio_favs', radioFavorites); renderRadioFavorites(); renderRadioHistory();
-}
-function toggleCurrentRadioFavorite() { const sel = document.getElementById('radioSelect'); toggleRadioFavorite({ name: sel.options[sel.selectedIndex]?.text || 'Rádio', url: sel.value }); }
-function toggleHistoryStationFavorite(idx) { const item = radioTrackHistory[idx]; if (item?.streamUrl) toggleRadioFavorite({ name: item.station || 'Rádio', url: item.streamUrl }); }
-function undoRemoveRadioFavorite() { if (!lastRemovedRadioFav?.station?.url) return; radioFavorites.splice(Math.min(lastRemovedRadioFav.index, radioFavorites.length), 0, lastRemovedRadioFav.station); safeSet('moje_appka_radio_favs', radioFavorites); const nm = lastRemovedRadioFav.station.name; hideUndoRadioFav(); setRadioFavStatus(`Obnoveno: ${nm}`); renderRadioFavorites(); renderRadioHistory(); }
-function renderRadioFavorites() {
-  const el = document.getElementById('radioFavoritesList');
-  if (!radioFavorites.length) { el.innerHTML = '<div class="muted">Zatím žádné oblíbené stanice.</div>'; return; }
-  el.innerHTML = radioFavorites.map(f => `<div class="between" style="padding:3px 0;border-bottom:1px solid var(--bd);"><span>${escapeAttr(f.name)}</span><div class="row" style="gap:4px;"><button type="button" class="btn btn-ok btn-sm" onclick="playStationStream('${escapeAttr(f.url)}','${escapeAttr(f.name)}')">▶</button><button type="button" class="btn btn-sm" onclick="toggleRadioFavorite({name:'${escapeAttr(f.name)}',url:'${escapeAttr(f.url)}'})">×</button></div></div>`).join('');
-}
-renderRadioFavorites(); renderRadioHistory();
 
-// === Nature Sounds (Web Audio API) ===
-let natureCtx = null, natureMaster = null, natureNodes = [], natureTimers = [], activeNature = null;
-function createNoiseBuffer(ctx, seconds = 3) {
-  const len = Math.floor(ctx.sampleRate * seconds);
-  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-  const data = buf.getChannelData(0);
-  let last = 0;
-  for (let i = 0; i < len; i++) {
-    const white = Math.random() * 2 - 1;
-    data[i] = (last + 0.03 * white) / 1.03;
-    last = data[i];
-    data[i] *= 2.8;
-  }
-  return buf;
+// Rádio & zvuky přírody
+const rAudio = new Audio();
+rAudio.addEventListener('error', () => {
+  if (!rAudio.src) return;
+  document.getElementById('radioNowPlaying').textContent = 'Stream se nepodařilo načíst (zkontroluj síť nebo jinou stanici).';
+  document.getElementById('tileRadioSub').textContent = 'Chyba streamu rádia';
+});
+function playRadio() {
+  const sel = document.getElementById('radioSelect');
+  const label = sel.options[sel.selectedIndex].text;
+  rAudio.src = sel.value;
+  document.getElementById('radioNowPlaying').textContent = 'Načítám: ' + label + '…';
+  rAudio.play().then(() => {
+    document.getElementById('radioNowPlaying').textContent = 'Přehrává: ' + label;
+    document.getElementById('tileRadioSub').textContent = 'Hraje: ' + label;
+  }).catch(() => {
+    document.getElementById('radioNowPlaying').textContent = 'Přehrávání zablokováno nebo nedostupné: ' + label;
+  });
 }
-function ensureNatureAudio() {
-  if (!natureCtx) {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    natureCtx = new AudioCtx();
-    natureMaster = natureCtx.createGain();
-    const vol = Number(document.getElementById('natureVolume')?.value ?? 35) / 100;
-    natureMaster.gain.value = Math.max(0, Math.min(1, vol * 0.6));
-    natureMaster.connect(natureCtx.destination);
-  }
-  if (natureCtx.state === 'suspended') natureCtx.resume().catch(() => {});
-}
-function setNatureVolume(val) {
-  if (!natureMaster || !natureCtx) return;
-  const v = Math.max(0, Math.min(1, (Number(val) || 0) / 100 * 0.6));
-  natureMaster.gain.setTargetAtTime(v, natureCtx.currentTime, 0.05);
-}
-function stopNatureSound() {
-  natureTimers.forEach(id => clearInterval(id));
-  natureTimers = [];
-  natureNodes.forEach(n => { try { if (typeof n.stop === 'function') n.stop(); } catch {} try { n.disconnect(); } catch {} });
-  natureNodes = [];
-  activeNature = null;
-  document.querySelectorAll('[data-nature]').forEach(b => b.classList.remove('layout-btn-active'));
-  const st = document.getElementById('natureStatus');
-  if (st) st.textContent = 'Vypnuto';
-}
+function stopRadio() { rAudio.pause(); rAudio.src = ''; document.getElementById('radioNowPlaying').textContent = 'Přehrává: —'; document.getElementById('tileRadioSub').textContent = 'Připraveno k poslechu'; }
+let nCtx = null, nGain = null, nNodes = [], nActive = null;
+function setNatureVolume(v) { if (nGain && nCtx) nGain.gain.setTargetAtTime((Number(v)/100)*0.6, nCtx.currentTime, 0.05); }
+function stopNatureSound() { nNodes.forEach(n => { try { n.stop?.(); n.disconnect?.(); } catch {} }); nNodes = []; nActive = null; document.querySelectorAll('[data-nature]').forEach(b => b.classList.remove('layout-btn-active')); document.getElementById('natureStatus').textContent = 'Vypnuto'; }
 function toggleNatureSound(kind) {
-  if (activeNature === kind) { stopNatureSound(); return; }
+  if (nActive === kind) return stopNatureSound();
   stopNatureSound();
-  ensureNatureAudio();
-  activeNature = kind;
-  document.querySelectorAll('[data-nature]').forEach(b => b.classList.toggle('layout-btn-active', b.getAttribute('data-nature') === kind));
-  const src = natureCtx.createBufferSource();
-  src.buffer = createNoiseBuffer(natureCtx, 4);
-  src.loop = true;
-  const filter = natureCtx.createBiquadFilter();
-  const gain = natureCtx.createGain();
-  if (kind === 'sea') {
-    filter.type = 'lowpass'; filter.frequency.value = 520; gain.gain.value = 0.45;
-    const lfo = natureCtx.createOscillator(), lfoGain = natureCtx.createGain();
-    lfo.frequency.value = 0.12; lfoGain.gain.value = 340; lfo.connect(lfoGain); lfoGain.connect(filter.frequency); lfo.start();
-    natureNodes.push(lfo, lfoGain);
-  } else if (kind === 'wind') {
-    filter.type = 'bandpass'; filter.frequency.value = 680; filter.Q.value = 2.6; gain.gain.value = 0.35;
-    const lfo = natureCtx.createOscillator(), lfoGain = natureCtx.createGain();
-    lfo.frequency.value = 0.22; lfoGain.gain.value = 420; lfo.connect(lfoGain); lfoGain.connect(filter.frequency); lfo.start();
-    natureNodes.push(lfo, lfoGain);
-  } else if (kind === 'rain') {
-    filter.type = 'highpass'; filter.frequency.value = 1100; gain.gain.value = 0.28;
-  } else if (kind === 'fire') {
-    filter.type = 'bandpass'; filter.frequency.value = 260; filter.Q.value = 0.9; gain.gain.value = 0.5;
-    natureTimers.push(setInterval(() => {
-      if (!natureCtx || activeNature !== 'fire') return;
-      const osc = natureCtx.createOscillator(), g = natureCtx.createGain();
-      osc.type = 'triangle'; osc.frequency.value = 900 + Math.random() * 1800;
-      g.gain.setValueAtTime(0.001, natureCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.09, natureCtx.currentTime + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0001, natureCtx.currentTime + 0.06);
-      osc.connect(g); g.connect(natureMaster); osc.start(); osc.stop(natureCtx.currentTime + 0.07);
-    }, 240));
-  } else if (kind === 'whales') {
-    filter.type = 'lowpass'; filter.frequency.value = 240; gain.gain.value = 0.14;
-    natureTimers.push(setInterval(() => {
-      if (!natureCtx || activeNature !== 'whales') return;
-      const osc = natureCtx.createOscillator(), g = natureCtx.createGain(), now = natureCtx.currentTime, base = 150 + Math.random() * 140;
-      osc.type = 'sine'; osc.frequency.setValueAtTime(base, now);
-      osc.frequency.exponentialRampToValueAtTime(base * (0.7 + Math.random() * 0.6), now + 2.4);
-      g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(0.14, now + 0.6); g.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
-      osc.connect(g); g.connect(natureMaster); osc.start(now); osc.stop(now + 2.9);
-    }, 3600));
-  }
-  src.connect(filter); filter.connect(gain); gain.connect(natureMaster); src.start();
-  natureNodes.push(src, filter, gain);
-  const labels = { sea: 'Moře', wind: 'Vzduch', fire: 'Oheň', rain: 'Déšť', whales: 'Velryby' };
-  const st = document.getElementById('natureStatus');
-  if (st) st.textContent = `Hraje: ${labels[kind] || kind}`;
+  try {
+    if (!nCtx) { const AC = window.AudioContext || window.webkitAudioContext; nCtx = new AC(); nGain = nCtx.createGain(); nGain.gain.value = (Number(document.getElementById('natureVolume').value)/100)*0.6; nGain.connect(nCtx.destination); }
+    if (nCtx.state === 'suspended') nCtx.resume().catch(() => {});
+    const buf = nCtx.createBuffer(1, nCtx.sampleRate * 3, nCtx.sampleRate), ch = buf.getChannelData(0);
+    let last = 0; for (let i = 0; i < ch.length; i++) { last = (last + 0.03*(Math.random()*2-1))/1.03; ch[i] = last*2.8; }
+    const src = nCtx.createBufferSource(); src.buffer = buf; src.loop = true;
+    const f = nCtx.createBiquadFilter(); f.type = kind === 'rain' ? 'highpass' : kind === 'wind' ? 'bandpass' : 'lowpass'; f.frequency.value = kind === 'rain' ? 1100 : kind === 'wind' ? 680 : 520;
+    src.connect(f); f.connect(nGain); src.start(); nNodes.push(src, f); nActive = kind;
+    document.querySelectorAll(`[data-nature="${kind}"]`).forEach(b => b.classList.add('layout-btn-active'));
+    document.getElementById('natureStatus').textContent = 'Hraje: ' + ({ sea: 'Moře', wind: 'Vzduch', rain: 'Déšť' }[kind]);
+  } catch {}
 }
 
-// === Games ===
-function switchGame(g) { document.getElementById('gameHangman').style.display = g === 'hangman' ? 'block' : 'none'; document.getElementById('gameChess').style.display = g === 'chess' ? 'block' : 'none'; document.getElementById('gameGomoku').style.display = g === 'gomoku' ? 'block' : 'none'; }
-const HANGMAN_WORDS = [
-  { word: 'DŮM', cat: 'Bydlení', hint: 'Místo, kde bydlíš', diff: 1 }, { word: 'PES', cat: 'Zvířata', hint: 'Nejlepší přítel člověka', diff: 1 },
-  { word: 'ŘEKA', cat: 'Příroda', hint: 'Tekoucí voda v krajině', diff: 2 }, { word: 'KNIHA', cat: 'Kultura', hint: 'Má stránky a obálku', diff: 2 },
-  { word: 'KOMPAS', cat: 'Cestování', hint: 'Ukazuje světové strany', diff: 4 }, { word: 'KNIHOVNA', cat: 'Místa', hint: 'Půjčovna příběhů', diff: 5 },
-  { word: 'SOUVĚZDÍ', cat: 'Astronomie', hint: 'Skupina hvězd', diff: 7 }, { word: 'METAMORFÓZA', cat: 'Biologie', hint: 'Proměna tvaru', diff: 8 },
-  { word: 'SYNCHRONICITA', cat: 'Filozofie', hint: 'Smysluplný souběh jevů', diff: 10 }
+// Moudrost
+const WISDOM_DB = [
+  { quote: '„Yogaś citta-vṛtti-nirodhaḥ“', src: 'Jógasútry I.2' },
+  { quote: '„Síla řeky není v hluku, ale v tom, že nikdy nepřestane téci.“', src: 'Keltské přísloví' },
+  { quote: '„I cesta dlouhá tisíc mil začíná prvním krokem.“', src: 'Tao Te ťing' },
+  { quote: '„Kdo se ptá, je hloupý pět minut; kdo se neptá, zůstane hloupý navždy.“', src: 'Čínské přísloví' }
 ];
-const CZ_ALPHABET = ['A','Á','B','C','Č','D','Ď','E','É','Ě','F','G','H','CH','I','Í','J','K','L','M','N','Ň','O','Ó','P','Q','R','Ř','S','Š','T','Ť','U','Ú','Ů','V','W','X','Y','Ý','Z','Ž'];
-const HANGMAN_PARTS = ['hp-head','hp-body','hp-larm','hp-rarm','hp-lleg','hp-rleg'];
-let hEntry = null, hGuessed = new Set(), hWrong = 0, hMaxWrong = 6, hOver = false;
-function tokenizeWord(w) { const t = []; for (let i = 0; i < w.length; i++) { if (w[i] === 'C' && w[i+1] === 'H') { t.push('CH'); i++; } else t.push(w[i]); } return t; }
-function initHangman() {
-  const diff = Number(document.getElementById('hDiff').value || 5);
-  hMaxWrong = diff <= 2 ? 9 : diff <= 4 ? 8 : diff <= 6 ? 7 : diff <= 8 ? 6 : 5;
-  const pool = HANGMAN_WORDS.filter(w => Math.abs(w.diff - diff) <= 2);
-  hEntry = (pool.length ? pool : HANGMAN_WORDS)[Math.floor(Math.random() * (pool.length ? pool.length : HANGMAN_WORDS.length))];
-  hGuessed = new Set(); hWrong = 0; hOver = false;
-  document.getElementById('hCategory').textContent = `Kategorie: ${hEntry.cat} • Obtížnost ${diff}/10`;
-  document.getElementById('hHint').textContent = ''; renderHangman();
+let wIdx = -1;
+function nextWisdom() {
+  if (!WISDOM_DB.length) return;
+  wIdx = (wIdx + 1) % WISDOM_DB.length;
+  document.getElementById('wisdomQuote').textContent = WISDOM_DB[wIdx].quote;
+  document.getElementById('wisdomSource').textContent = WISDOM_DB[wIdx].src;
+  document.getElementById('tileWisdomSub').textContent = WISDOM_DB[wIdx].quote.slice(0, 34) + '…';
 }
-function revealHangmanHint() { if (hEntry) document.getElementById('hHint').textContent = `Nápověda: ${hEntry.hint}`; }
-function guessHangman(ch) {
-  if (hOver || hGuessed.has(ch)) return; hGuessed.add(ch);
-  const tokens = tokenizeWord(hEntry.word); if (!tokens.includes(ch)) hWrong++;
-  const won = tokens.every(t => hGuessed.has(t)), lost = hWrong >= hMaxWrong;
-  if (won || lost) { hOver = true; tokens.forEach(t => hGuessed.add(t)); }
-  renderHangman(won, lost);
+function copyWisdom() {
+  const w = WISDOM_DB[wIdx] || WISDOM_DB[0];
+  if (!w) return;
+  navigator.clipboard?.writeText(`${w.quote} — ${w.src}`).catch(() => {});
 }
-function renderHangman(won = false, lost = false) {
-  const tokens = tokenizeWord(hEntry.word);
-  document.getElementById('hStatus').textContent = won ? `Výhra! ${hEntry.word}` : lost ? `Konec — bylo to ${hEntry.word}` : `Oběšenec • Zbývá: ${hMaxWrong - hWrong}`;
-  const vis = Math.min(HANGMAN_PARTS.length, Math.round((hWrong / hMaxWrong) * HANGMAN_PARTS.length));
-  HANGMAN_PARTS.forEach((id, i) => document.getElementById(id).style.display = i < vis ? 'block' : 'none');
-  document.getElementById('hWord').innerHTML = tokens.map(t => `<span class="hangman-slot">${hGuessed.has(t) ? t : '&nbsp;'}</span>`).join('');
-  document.getElementById('hKeys').innerHTML = CZ_ALPHABET.map(ch => `<button type="button" class="hangman-key ${hGuessed.has(ch) ? (tokens.includes(ch) ? 'hit' : 'miss') : ''}" ${hGuessed.has(ch) || hOver ? 'disabled' : ''} onclick="guessHangman('${ch}')">${ch}</button>`).join('');
-}
-initHangman();
 
-const CHESS_GLYPHS = { r:'♜',n:'♞',b:'♝',q:'♛',k:'♚',p:'♟', R:'♖',N:'♘',B:'♗',Q:'♕',K:'♔',P:'♙' };
-const PIECE_VAL = { p:1,n:3,b:3,r:5,q:9,k:100 };
-let chessBoard = [], chessTurn = 'w', chessSel = null, chessHist = [], chessLast = null;
-function initChess() {
-  chessBoard = [['r','n','b','q','k','b','n','r'],['p','p','p','p','p','p','p','p'],['','','','','','','',''],['','','','','','','',''],['','','','','','','',''],['','','','','','','',''],['P','P','P','P','P','P','P','P'],['R','N','B','Q','K','B','N','R']];
-  chessTurn = 'w'; chessSel = null; chessHist = []; chessLast = null; renderChess();
-}
-function isWhite(p) { return p && p === p.toUpperCase(); }
-function canChessMove(b, r1, c1, r2, c2) {
-  const p = b[r1][c1]; if (!p) return false; const w = isWhite(p), t = b[r2][c2]; if (t && isWhite(t) === w) return false;
-  const dr = r2 - r1, dc = c2 - c1, ar = Math.abs(dr), ac = Math.abs(dc), type = p.toLowerCase();
-  if (type === 'p') { const dir = w ? -1 : 1, start = w ? 6 : 1; if (dc === 0 && !t && dr === dir) return true; if (dc === 0 && !t && r1 === start && dr === 2*dir && !b[r1+dir][c1]) return true; return ac === 1 && dr === dir && Boolean(t); }
-  if (type === 'n') return (ar===2&&ac===1)||(ar===1&&ac===2);
-  if (type === 'k') return ar<=1 && ac<=1;
-  const stepOk = (sr, sc) => { for (let r=r1+sr,c=c1+sc; r!==r2||c!==c2; r+=sr,c+=sc) if (b[r][c]) return false; return true; };
-  if (type === 'r' && (dr===0||dc===0)) return stepOk(Math.sign(dr), Math.sign(dc));
-  if (type === 'b' && ar===ac) return stepOk(Math.sign(dr), Math.sign(dc));
-  if (type === 'q' && (dr===0||dc===0||ar===ac)) return stepOk(Math.sign(dr), Math.sign(dc));
-  return false;
-}
-function clickChessSq(r, c) {
-  if (chessTurn !== 'w') return; const p = chessBoard[r][c];
-  if (chessSel) {
-    if (canChessMove(chessBoard, chessSel.r, chessSel.c, r, c)) {
-      chessHist.push(chessBoard.map(row => [...row])); chessBoard[r][c] = chessBoard[chessSel.r][chessSel.c]; chessBoard[chessSel.r][chessSel.c] = '';
-      if (chessBoard[r][c] === 'P' && r === 0) chessBoard[r][c] = 'Q';
-      chessLast = `${r},${c}`; chessSel = null; chessTurn = 'b'; renderChess(); setTimeout(chessAIMove, 260); return;
-    }
-    chessSel = p && isWhite(p) ? {r,c} : null;
-  } else if (p && isWhite(p)) chessSel = {r,c};
-  renderChess();
-}
-function chessAIMove() {
-  const moves = [];
-  for (let r1=0;r1<8;r1++) for (let c1=0;c1<8;c1++) { const p = chessBoard[r1][c1]; if (!p || isWhite(p)) continue; for (let r2=0;r2<8;r2++) for (let c2=0;c2<8;c2++) if (canChessMove(chessBoard, r1, c1, r2, c2)) { const cap = chessBoard[r2][c2]; moves.push({r1,c1,r2,c2,score:(cap?PIECE_VAL[cap.toLowerCase()]:0)+Math.random()*(0.8/Number(document.getElementById('chessAI').value))}); } }
-  if (!moves.length) { document.getElementById('chessStatus').textContent = 'Konec hry!'; return; }
-  moves.sort((a,b) => b.score - a.score); const mv = moves[0];
-  chessBoard[mv.r2][mv.c2] = chessBoard[mv.r1][mv.c1]; chessBoard[mv.r1][mv.c1] = '';
-  if (chessBoard[mv.r2][mv.c2] === 'p' && mv.r2 === 7) chessBoard[mv.r2][mv.c2] = 'q';
-  chessLast = `${mv.r2},${mv.c2}`; chessTurn = 'w'; renderChess();
-}
-function undoChess() { if (!chessHist.length) return; chessBoard = chessHist.pop(); chessTurn = 'w'; chessSel = null; renderChess(); }
-function renderChess() {
-  document.getElementById('chessStatus').textContent = `Šachy • Na tahu: ${chessTurn === 'w' ? 'Bílý' : 'Černý (AI)'}`;
-  let html = '';
-  for (let r=0;r<8;r++) for (let c=0;c<8;c++) html += `<div class="chess-sq ${((r+c)%2===0?'light':'dark')+(chessSel&&chessSel.r===r&&chessSel.c===c?' sel':'')+(chessLast===`${r},${c}`?' last':'')}" onclick="clickChessSq(${r},${c})">${CHESS_GLYPHS[chessBoard[r][c]]||''}</div>`;
-  document.getElementById('chessBoard').innerHTML = html;
-}
-initChess();
+// 1. Védský horoskop
+(() => {
+  const I18N = {
+    cs: { langBtn:"🌐 EN",printBtn:"🖨️ Tisk",profilesTitle:"👥 Uložené profily",selectPh:"— Vyberte profil —",unnamed:"Bez jména",defaultName:"Můj horoskop",load:"Načíst",save:"💾 Uložit",del:"Smazat",lblName:"👤 Jméno",lblDate:"📅 Datum",lblTime:"🕰️ Čas",lblPlace:"🌍 Místo (ČR)",lblDst:"☀️ DST (+1 h)",advSummary:"⚙️ Souřadnice a UTC",submit:"✨ Vyložit védský horoskop",copy:"📋 Kopírovat",heading:(n)=>n?`Výklad — ${n}`:"Výklad horoskopu",pada:"Páda",ruler:"Vládce",srcCustom:"vlastní",srcPreset:"města",srcDefault:"ČR",meta:(g,off,dst,ay)=>`${g.source}: ${g.lat.toFixed(4)}°, ${g.lon.toFixed(4)}° · UTC${off>=0?"+":""}${off}${dst?" (DST)":""} · Lahiri: ${ay.toFixed(2)}°`,dstPre:"Ověřte DST ručně.",dstEst:(a)=>`Odhad ČR/SR: ${a?"DST (+1 h)":"standardní"}.`,help:{moon:"Emoční mysl a návyky.",sun:"Siderické Slunce.",asc:"Východní obzor.",nak:"Měsíční sídlo."},cur:"AKTUÁLNÍ",yrs:"let",copied:"Zkopírováno.",need:"Nejprve vylož horoskop." },
+    en: { langBtn:"🌐 CS",printBtn:"🖨️ Print",profilesTitle:"👥 Profiles",selectPh:"— Select —",unnamed:"Untitled",defaultName:"My horoscope",load:"Load",save:"💾 Save",del:"Delete",lblName:"👤 Name",lblDate:"📅 Date",lblTime:"🕰️ Time",lblPlace:"🌍 Place (CZ)",lblDst:"☀️ DST (+1h)",advSummary:"⚙️ Coords & UTC",submit:"✨ Generate Vedic chart",copy:"📋 Copy",heading:(n)=>n?`Reading — ${n}`:"Horoscope Reading",pada:"Pada",ruler:"Lord",srcCustom:"custom",srcPreset:"city DB",srcDefault:"CZ",meta:(g,off,dst,ay)=>`${g.source}: ${g.lat.toFixed(4)}°, ${g.lon.toFixed(4)}° · UTC${off>=0?"+":""}${off}${dst?" (DST)":""} · Lahiri: ${ay.toFixed(2)}°`,dstPre:"Verify DST manually.",dstEst:(a)=>`EU/CZ: ${a?"DST (+1h)":"standard"}.`,help:{moon:"Emotional mind.",sun:"Sidereal Sun.",asc:"Ascendant.",nak:"Lunar mansion."},cur:"CURRENT",yrs:"yrs",copied:"Copied.",need:"Generate chart first." }
+  };
+  const CITY_DB = { praha:{lat:50.0755,lon:14.4378,tz:1}, brno:{lat:49.1951,lon:16.6068,tz:1}, menin:{lat:49.0867,lon:16.7069,tz:1}, ostrava:{lat:49.8209,lon:18.2625,tz:1} };
+  const RASHI = [{cs:"Méša (Beran)",en:"Mesha (Aries)",short:"Beran",r:"Mars",el:"Oheň",txt:"Průbojnost a odvaha."},{cs:"Vrišabha (Býk)",en:"Vrishabha (Taurus)",short:"Býk",r:"Venuše",el:"Země",txt:"Stabilita a vytrvalost."},{cs:"Mithuna (Blíženci)",en:"Mithuna (Gemini)",short:"Blíženci",r:"Merkur",el:"Vzduch",txt:"Komunikace a pružnost."},{cs:"Karka (Rak)",en:"Karka (Cancer)",short:"Rak",r:"Měsíc",el:"Voda",txt:"Empatie a domov."},{cs:"Simha (Lev)",en:"Simha (Leo)",short:"Lev",r:"Slunce",el:"Oheň",txt:"Důstojnost a tvořivost."},{cs:"Kanjá (Panna)",en:"Kanya (Virgo)",short:"Panna",r:"Merkur",el:"Země",txt:"Přesnost a řád."},{cs:"Tulá (Váhy)",en:"Tula (Libra)",short:"Váhy",r:"Venuše",el:"Vzduch",txt:"Rovnováha a vztahy."},{cs:"Vriščika (Štír)",en:"Vrishchika (Scorpio)",short:"Štír",r:"Mars",el:"Voda",txt:"Hloubka a vůle."},{cs:"Dhanu (Střelec)",en:"Dhanu (Sagittarius)",short:"Střelec",r:"Jupiter",el:"Oheň",txt:"Nadhled a růst."},{cs:"Makara (Kozoroh)",en:"Makara (Capricorn)",short:"Kozoroh",r:"Saturn",el:"Země",txt:"Disciplína a řád."},{cs:"Kumbha (Vodnář)",en:"Kumbha (Aquarius)",short:"Vodnář",r:"Saturn",el:"Vzduch",txt:"Originalita a vize."},{cs:"Mína (Ryby)",en:"Mina (Pisces)",short:"Ryby",r:"Jupiter",el:"Voda",txt:"Soucit a citlivost."}];
+  const NAKS = ["Ašviní","Bharaní","Krittiká","Róhiní","Mrigašíršá","Árdrá","Punarvasu","Pušja","Ášléšá","Maghá","Púrva Phalguní","Uttara Phalguní","Hasta","Čitrá","Svátí","Višákhá","Anurádhá","Džjéšthá","Múla","Púrva Ášádhá","Uttara Ášádhá","Šravana","Dhaništhá","Šatabhišá","Púrva Bhádrapadá","Uttara Bhádrapadá","Révatí"];
+  const DASHAS = [{cs:"Kétu",en:"Ketu",y:7},{cs:"Šukra (Venuše)",en:"Venus",y:20},{cs:"Súrja (Slunce)",en:"Sun",y:6},{cs:"Čandra (Měsíc)",en:"Moon",y:10},{cs:"Mangala (Mars)",en:"Mars",y:7},{cs:"Ráhu",en:"Rahu",y:18},{cs:"Guru (Jupiter)",en:"Jupiter",y:16},{cs:"Šani (Saturn)",en:"Saturn",y:19},{cs:"Budha (Merkur)",en:"Mercury",y:17}];
+  let lang=safeGet("hv_lang","cs"),style=safeGet("hv_style","north"),lastRes=null,lastInp=null,lastTxt="",selDasha=null;
+  const t=()=>I18N[lang]||I18N.cs,norm360=(d)=>((d%360)+360)%360,normKey=(s)=>(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(",")[0].trim();
+  const fmtDeg=(l)=>{const x=norm360(l)%30,d=Math.floor(x),m=Math.floor((x-d)*60);return `${d}° ${String(m).padStart(2,"0")}′`;};
+  const fmtDt=(dt)=>dt.toLocaleDateString(lang==="en"?"en-GB":"cs-CZ");
+  const jdOf=(y,m,d,h)=>{if(m<=2){y--;m+=12;}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+h/24+B-1524.5;};
+  const ayanOf=(jd)=>23.856+1.396042*((jd-2451545.0)/36525.0);
+  const sunTrop=(d)=>norm360(norm360(280.460+0.9856474*d)+1.915*Math.sin(norm360(357.528+0.9856003*d)*Math.PI/180));
+  const moonTrop=(d)=>norm360(norm360(218.316+13.176396*d)+6.289*Math.sin(norm360(134.963+13.064993*d)*Math.PI/180));
+  const rahuTrop=(d)=>norm360(125.04452-0.0529537648*d);
+  const ascTrop=(jd,lat,lon)=>{const d=jd-2451545.0,LST=norm360(norm360(280.46061837+360.98564736629*d)+lon)*Math.PI/180,eps=23.4393*Math.PI/180,lr=lat*Math.PI/180;return norm360(Math.atan2(Math.cos(LST),-(Math.sin(LST)*Math.cos(eps)+Math.tan(lr)*Math.sin(eps)))*180/Math.PI);};
+  const d9Idx=(lon)=>([0,9,6,3][Math.floor(norm360(lon)/30)%4]+Math.floor((norm360(lon)%30)/(30/9)))%12;
+  const estDst=(ds)=>{if(!ds)return null;const[y,m,d]=ds.split("-").map(Number);if(y<1979)return{isDst:false,note:t().dstPre};const ls=(yr,mi)=>{const dt=new Date(Date.UTC(yr,mi+1,0));dt.setUTCDate(dt.getUTCDate()-dt.getUTCDay());return dt.getUTCDate();};const a=(m>3&&m<10)||(m===3&&d>=ls(y,2))||(m===10&&d<ls(y,9));return{isDst:a,note:t().dstEst(a)};};
+  function calc(inp){const[y,m,d]=inp.dateStr.split("-").map(Number),[hh,mm]=inp.timeStr.split(":").map(Number);const pr=CITY_DB[normKey(inp.placeStr)],clat=parseFloat(inp.customLat),clon=parseFloat(inp.customLon),ctz=parseFloat(inp.customTz),useC=!Number.isNaN(clat)&&!Number.isNaN(clon);const geo={lat:useC?clat:(pr?pr.lat:49.8),lon:useC?clon:(pr?pr.lon:15.5),tz:!Number.isNaN(ctz)?ctz:(pr?pr.tz:1),source:useC?t().srcCustom:(pr?t().srcPreset:t().srcDefault)};const off=geo.tz+(inp.isDst?1:0),jd=jdOf(y,m,d,hh+mm/60-off),days=jd-2451545.0,ay=ayanOf(jd);const sSun=norm360(sunTrop(days)-ay),sMoon=norm360(moonTrop(days)-ay),sRahu=norm360(rahuTrop(days)-ay),sKetu=norm360(sRahu+180),sAsc=norm360(ascTrop(jd,geo.lat,geo.lon)-ay);const nakSize=360/27,nakIdx=Math.floor(sMoon/nakSize),frac=(sMoon%nakSize)/nakSize,pada=Math.floor(frac*4)+1;const birthMs=Date.UTC(y,m-1,d),nowMs=Date.now(),startL=nakIdx%9;let curMs=birthMs;const dashas=[];for(let i=0;i<9;i++){const l=DASHAS[(startL+i)%9],yrs=i===0?l.y*(1-frac):l.y,st=curMs,en=st+yrs*365.2425*86400000;const subs=[];let sc=st;for(let s=0;s<9;s++){const sl=DASHAS[(startL+i+s)%9],se=s===8?en:sc+(en-st)*(sl.y/120);subs.push({l:sl,st:new Date(sc),en:new Date(se)});sc=se;}dashas.push({i,l,yrs,st:new Date(st),en:new Date(en),now:nowMs>=st&&nowMs<en,subs});curMs=en;}return{sSun,sMoon,sRahu,sKetu,sAsc,sunIdx:Math.floor(sSun/30),moonIdx:Math.floor(sMoon/30),rahuIdx:Math.floor(sRahu/30),ketuIdx:Math.floor(sKetu/30),ascIdx:Math.floor(sAsc/30),d9Asc:d9Idx(sAsc),d9Moon:d9Idx(sMoon),d9Sun:d9Idx(sSun),nakIdx,pada,dashas,ay,geo,off};}
+  function renderKundali(res){const map=Array.from({length:12},()=>[]);map[res.ascIdx].push("As");map[res.sunIdx].push("Su");map[res.moonIdx].push("Mo");map[res.rahuIdx].push("Ra");map[res.ketuIdx].push("Ke");if(style==="south"){const g=[[11,0,1,2],[10,-1,-1,3],[9,-1,-1,4],[8,7,6,5]];let c="";for(let r=0;r<4;r++)for(let col=0;col<4;col++){const si=g[r][col];if(si<0)continue;c+=`<rect x="${8+col*96}" y="${8+r*96}" width="96" height="96" fill="${si===res.ascIdx?"var(--h-accent-soft)":"var(--h-surface-2)"}" stroke="var(--h-svg-line)" stroke-width="1.5"/><text x="${16+col*96}" y="${26+r*96}" fill="var(--h-svg-muted)" font-size="11">${RASHI[si].short}</text><text x="${56+col*96}" y="${64+r*96}" text-anchor="middle" fill="var(--h-accent)" font-weight="700" font-size="14">${map[si].join(" ")}</text>`;}document.getElementById("hvKundali").innerHTML=`<svg class="kundali" viewBox="0 0 400 400">${c}<text x="200" y="204" text-anchor="middle" fill="var(--h-svg-text)" font-weight="700">D1</text></svg>`;}else{const pts=[{x:200,y:112},{x:105,y:55},{x:52,y:108},{x:112,y:200},{x:52,y:292},{x:105,y:345},{x:200,y:288},{x:295,y:345},{x:348,y:292},{x:288,y:200},{x:348,y:108},{x:295,y:55}];let txt="";for(let h=0;h<12;h++){const si=(res.ascIdx+h)%12,p=pts[h];txt+=`<text x="${p.x}" y="${p.y-10}" text-anchor="middle" fill="var(--h-svg-muted)" font-size="11">${si+1}</text><text x="${p.x}" y="${p.y+10}" text-anchor="middle" fill="var(--h-accent)" font-weight="700" font-size="13">${map[si].join(" ")}</text>`;}document.getElementById("hvKundali").innerHTML=`<svg class="kundali" viewBox="0 0 400 400"><rect x="8" y="8" width="384" height="384" fill="var(--h-surface-2)" stroke="var(--h-svg-line)" stroke-width="2"/><line x1="8" y1="8" x2="392" y2="392" stroke="var(--h-svg-line)"/><line x1="392" y1="8" x2="8" y2="392" stroke="var(--h-svg-line)"/><polygon points="200,8 392,200 200,392 8,200" fill="none" stroke="var(--h-svg-line)" stroke-width="2"/>${txt}</svg>`;}}
+  function renderDasha(res){if(selDasha===null){const c=res.dashas.find(x=>x.now);selDasha=c?c.i:0;}const d=res.dashas[selDasha]||res.dashas[0];document.getElementById("hv-tab-dasha").innerHTML=`<div class="dasha-list">${res.dashas.map(x=>`<button type="button" class="dasha-item ${x.now?"current":""}" data-di="${x.i}"><strong>${x.l[lang]} ${x.now?`(${t().cur})`:""}</strong><span>${fmtDt(x.st)} – ${fmtDt(x.en)} (${x.yrs.toFixed(1)} ${t().yrs})</span></button>`).join("")}</div><div class="badge-detail" style="margin-top:10px;"><strong>⏳ ${d.l[lang]}</strong> (${fmtDt(d.st)} – ${fmtDt(d.en)})<div class="dasha-subgrid">${d.subs.map(s=>`<div class="dasha-subchip"><strong>${s.l[lang]}</strong><br/><span class="muted">${fmtDt(s.st)} – ${fmtDt(s.en)}</span></div>`).join("")}</div></div>`;document.querySelectorAll("#hv-tab-dasha .dasha-item").forEach(b=>b.addEventListener("click",()=>{selDasha=Number(b.dataset.di);renderDasha(res);}));}
+  function render(res,inp){lastRes=res;lastInp=inp;const moon=RASHI[res.moonIdx],sun=RASHI[res.sunIdx],asc=RASHI[res.ascIdx],nak=NAKS[res.nakIdx],lord=DASHAS[res.nakIdx%9];document.getElementById("hvResultHeading").textContent=t().heading(inp.name);document.getElementById("hvMoonSign").textContent=moon[lang];document.getElementById("hvMoonDeg").textContent=fmtDeg(res.sMoon);document.getElementById("hvSunSign").textContent=sun[lang];document.getElementById("hvSunDeg").textContent=fmtDeg(res.sSun);document.getElementById("hvLagna").textContent=asc[lang];document.getElementById("hvLagnaDeg").textContent=fmtDeg(res.sAsc);document.getElementById("hvNak").textContent=`${nak} (${t().pada} ${res.pada})`;document.getElementById("hvNakLord").textContent=`${t().ruler}: ${lord[lang]}`;document.getElementById("hvMeta").textContent=t().meta(res.geo,res.off,inp.isDst,res.ay);renderKundali(res);document.getElementById("hvPositionsTable").innerHTML=`<thead><tr><th>Bod</th><th>D1</th><th>Pozice</th><th>D9</th></tr></thead><tbody><tr><td>As</td><td>${asc[lang]}</td><td>${fmtDeg(res.sAsc)}</td><td>${RASHI[res.d9Asc].short}</td></tr><tr><td>Mo</td><td>${moon[lang]}</td><td>${fmtDeg(res.sMoon)}</td><td>${RASHI[res.d9Moon].short}</td></tr><tr><td>Su</td><td>${sun[lang]}</td><td>${fmtDeg(res.sSun)}</td><td>${RASHI[res.d9Sun].short}</td></tr><tr><td>Ra</td><td>${RASHI[res.rahuIdx][lang]}</td><td>${fmtDeg(res.sRahu)}</td><td>${RASHI[d9Idx(res.sRahu)].short}</td></tr><tr><td>Ke</td><td>${RASHI[res.ketuIdx][lang]}</td><td>${fmtDeg(res.sKetu)}</td><td>${RASHI[d9Idx(res.sKetu)].short}</td></tr></tbody>`;document.getElementById("hv-tab-sign").innerHTML=`<p><strong>Měsíc:</strong> ${moon[lang]} (${moon.el}, ${moon.r}) · <strong>Nakšatra:</strong> ${nak} (${t().pada} ${res.pada})</p>`;document.getElementById("hv-tab-nature").innerHTML=`<p>${moon.txt}</p>`;document.getElementById("hv-tab-love").innerHTML=`<p>${RASHI[res.d9Moon][lang]} — ${RASHI[res.d9Moon].txt}</p>`;document.getElementById("hv-tab-karma").innerHTML=`<p>☊ ${RASHI[res.rahuIdx][lang]} / ☋ ${RASHI[res.ketuIdx][lang]}</p>`;renderDasha(res);document.getElementById("hv-tab-d9").innerHTML=`<p>Lagna D9: <strong>${RASHI[res.d9Asc][lang]}</strong> · Měsíc D9: <strong>${RASHI[res.d9Moon][lang]}</strong> · Slunce D9: <strong>${RASHI[res.d9Sun][lang]}</strong></p>`;lastTxt=`${t().heading(inp.name)}: Mo ${moon[lang]}, Su ${sun[lang]}, As ${asc[lang]}, ${nak}`;document.getElementById("hvResultCard").classList.remove("hidden");}
+  const getProfs=()=>safeGet("hv_profiles",[]),renderProfs=()=>{const sel=document.getElementById("hvProfileSelect"),list=getProfs();sel.innerHTML=`<option value="">${t().selectPh}</option>`+list.map((p,i)=>`<option value="${i}">${esc(p.name||t().unnamed)} (${p.dateStr})</option>`).join("");};
+  const readInp=()=>({name:document.getElementById("hvName").value.trim(),dateStr:document.getElementById("hvDate").value,timeStr:document.getElementById("hvTime").value,placeStr:document.getElementById("hvPlace").value,isDst:document.getElementById("hvDst").checked,customLat:document.getElementById("hvLat").value,customLon:document.getElementById("hvLon").value,customTz:document.getElementById("hvTz").value});
+  document.getElementById("hvForm").addEventListener("submit",(e)=>{e.preventDefault();selDasha=null;const inp=readInp();render(calc(inp),inp);safeSet("hv_last",inp);});
+  document.getElementById("hvSaveProfile").addEventListener("click",()=>{const inp=readInp();if(!inp.dateStr||!inp.placeStr)return;inp.name=inp.name||t().defaultName;const l=getProfs();const i=l.findIndex(x=>(x.name||"").toLowerCase()===inp.name.toLowerCase());if(i>=0)l[i]=inp;else l.push(inp);safeSet("hv_profiles",l);renderProfs();});
+  document.getElementById("hvLoadProfile").addEventListener("click",()=>{const i=document.getElementById("hvProfileSelect").value;if(i==="")return;const p=getProfs()[Number(i)];if(!p)return;document.getElementById("hvName").value=p.name||"";document.getElementById("hvDate").value=p.dateStr||"";document.getElementById("hvTime").value=p.timeStr||"12:00";document.getElementById("hvPlace").value=p.placeStr||"";document.getElementById("hvDst").checked=!!p.isDst;selDasha=null;render(calc(p),p);});
+  document.getElementById("hvDeleteProfile").addEventListener("click",()=>{const i=document.getElementById("hvProfileSelect").value;if(i==="")return;const l=getProfs();l.splice(Number(i),1);safeSet("hv_profiles",l);renderProfs();});
+  document.getElementById("hvStyleNorth").addEventListener("click",()=>{style="north";safeSet("hv_style",style);if(lastRes)renderKundali(lastRes);});
+  document.getElementById("hvStyleSouth").addEventListener("click",()=>{style="south";safeSet("hv_style",style);if(lastRes)renderKundali(lastRes);});
+  document.getElementById("hvPrintBtn").addEventListener("click",()=>window.print());
+  document.getElementById("hvCopyBtn").addEventListener("click",async()=>{if(!lastTxt)return alert(t().need);try{await navigator.clipboard.writeText(lastTxt);alert(t().copied);}catch{}});
+  document.getElementById("hvLangToggle").addEventListener("click",()=>{lang=lang==="cs"?"en":"cs";safeSet("hv_lang",lang);applyLang();});
+  document.querySelectorAll("#horoVedicRoot .tab-btn").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#horoVedicRoot .tab-btn").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("#horoVedicRoot .tab-panel").forEach(p=>p.classList.toggle("active",p.id==="hv-tab-"+b.dataset.tab));}));
+  document.querySelectorAll("#horoVedicRoot .help-dot").forEach(b=>b.addEventListener("click",()=>{document.getElementById("hvDetailTitle").textContent="?";document.getElementById("hvDetailBody").textContent=t().help[b.dataset.help]||"";document.getElementById("hvDetailBox").classList.remove("hidden");}));
+  document.getElementById("hvCloseDetail").addEventListener("click",()=>document.getElementById("hvDetailBox").classList.add("hidden"));
+  document.getElementById("hvDate").addEventListener("change",(e)=>{const est=estDst(e.target.value);if(est){document.getElementById("hvDst").checked=est.isDst;document.getElementById("hvDstHint").textContent=est.note;}});
+  let pTimer=null,pAbort=null;const pInp=document.getElementById("hvPlace"),pRes=document.getElementById("hvPlaceResults"),pSt=document.getElementById("hvPlaceStatus");
+  pInp.addEventListener("input",()=>{const q=pInp.value.trim();clearTimeout(pTimer);if(q.length<2){pRes.classList.add("hidden");return;}pTimer=setTimeout(async()=>{try{if(pAbort)pAbort.abort();pAbort=new AbortController();const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=cz&limit=6&q=${encodeURIComponent(q)}`,{signal:pAbort.signal});const items=await r.json();if(!items.length){pRes.classList.add("hidden");return;}pRes.innerHTML=items.map((it,i)=>`<button type="button" class="place-item" data-i="${i}">${esc(it.display_name.split(",")[0])}, Česko<small>${esc(it.display_name)}</small></button>`).join("");pRes.classList.remove("hidden");pRes.querySelectorAll(".place-item").forEach(btn=>btn.addEventListener("click",()=>{const it=items[Number(btn.dataset.i)];pInp.value=it.display_name.split(",")[0]+", Česko";document.getElementById("hvLat").value=Number(it.lat).toFixed(4);document.getElementById("hvLon").value=Number(it.lon).toFixed(4);if(!document.getElementById("hvTz").value)document.getElementById("hvTz").value="1";pRes.classList.add("hidden");pSt.textContent=`${Number(it.lat).toFixed(4)}°, ${Number(it.lon).toFixed(4)}°`;}));}catch{}},320);});
+  function applyLang(){document.getElementById("hvLangToggle").textContent=t().langBtn;document.getElementById("hvPrintBtn").textContent=t().printBtn;document.getElementById("hvProfilesTitle").textContent=t().profilesTitle;document.getElementById("hvLoadProfile").textContent=t().load;document.getElementById("hvSaveProfile").textContent=t().save;document.getElementById("hvDeleteProfile").textContent=t().del;document.getElementById("hvLblName").textContent=t().lblName;document.getElementById("hvLblDate").textContent=t().lblDate;document.getElementById("hvLblTime").textContent=t().lblTime;document.getElementById("hvLblPlace").textContent=t().lblPlace;document.getElementById("hvLblDst").textContent=t().lblDst;document.getElementById("hvAdvSummary").textContent=t().advSummary;document.getElementById("hvSubmitBtn").textContent=t().submit;document.getElementById("hvCopyBtn").textContent=t().copy;renderProfs();if(lastRes&&lastInp)render(lastRes,lastInp);}
+  applyLang();
+  const savedLast=safeGet("hv_last",null);
+  if(savedLast?.dateStr&&savedLast?.placeStr){document.getElementById("hvName").value=savedLast.name||"";document.getElementById("hvDate").value=savedLast.dateStr;document.getElementById("hvTime").value=savedLast.timeStr||"12:00";document.getElementById("hvPlace").value=savedLast.placeStr;document.getElementById("hvDst").checked=!!savedLast.isDst;render(calc(savedLast),savedLast);}
+})();
 
-let gSize = 11, gWinLen = 5, gBoard = [], gOver = false;
-function initGomoku() { gSize = Number(document.getElementById('gomokuMode').value || 11); gWinLen = gSize === 3 ? 3 : 5; gBoard = Array.from({length:gSize},()=>Array(gSize).fill('')); gOver = false; document.getElementById('gomokuStatus').textContent = `Piškvorky ${gSize}×${gSize} • Na tahu: X`; renderGomoku(); }
-function checkGomokuWin(sym) {
-  for (let r=0;r<gSize;r++) for (let c=0;c<gSize;c++) if (gBoard[r][c]===sym) for (const [dr,dc] of [[1,0],[0,1],[1,1],[1,-1]]) { let ok=true; for (let k=1;k<gWinLen;k++){const nr=r+dr*k,nc=c+dc*k; if(nr<0||nc<0||nr>=gSize||nc>=gSize||gBoard[nr][nc]!==sym){ok=false;break;}} if(ok) return true; }
-  return false;
-}
-function clickGomoku(r,c) { if (gOver||gBoard[r][c]) return; gBoard[r][c]='X'; if (checkGomokuWin('X')){gOver=true;document.getElementById('gomokuStatus').textContent='Vyhrál jsi! 🎉';renderGomoku();return;} renderGomoku(); setTimeout(gomokuAIMove,180); }
-function gomokuAIMove() {
-  if (gOver) return; const empty=[]; for(let r=0;r<gSize;r++)for(let c=0;c<gSize;c++)if(!gBoard[r][c])empty.push({r,c});
-  if (!empty.length){gOver=true;document.getElementById('gomokuStatus').textContent='Remíza!';return;}
-  const aiLvl = Number(document.getElementById('gomokuAI').value||3); let best=empty[Math.floor(Math.random()*empty.length)], bestScore=-1;
-  if (aiLvl>=2) for (const cell of empty) { let score=Math.random(); for(const sym of['O','X']){gBoard[cell.r][cell.c]=sym;if(checkGomokuWin(sym))score+=sym==='O'?1000:800;gBoard[cell.r][cell.c]='';} if(score>bestScore){bestScore=score;best=cell;} }
-  gBoard[best.r][best.c]='O'; if(checkGomokuWin('O')){gOver=true;document.getElementById('gomokuStatus').textContent='Vyhrála AI (O)';} renderGomoku();
-}
-function renderGomoku() { const el=document.getElementById('gomokuBoard'); el.style.gridTemplateColumns=`repeat(${gSize},1fr)`; el.innerHTML=gBoard.map((row,r)=>row.map((v,c)=>`<button type="button" class="gomoku-cell ${v.toLowerCase()}" style="font-size:${gSize===3?'2.2rem':'1rem'};" onclick="clickGomoku(${r},${c})">${v}</button>`).join('')).join(''); }
-initGomoku();
+// 2. Hvězdný kompas
+(() => {
+  const ZODIAC=[{name:"Beran",sym:"♈",desc:"průbojnost a odvaha."},{name:"Býk",sym:"♉",desc:"stabilita a trpělivost."},{name:"Blíženci",sym:"♊",desc:"komunikace a zvídavost."},{name:"Rak",sym:"♋",desc:"citlivost a domov."},{name:"Lev",sym:"♌",desc:"tvořivost a sebevědomí."},{name:"Panna",sym:"♍",desc:"řád a analýza."},{name:"Váhy",sym:"♎",desc:"rovnováha a diplomacie."},{name:"Štír",sym:"♏",desc:"hloubka a transformace."},{name:"Střelec",sym:"♐",desc:"svoboda a nadhled."},{name:"Kozoroh",sym:"♑",desc:"disciplína a cíle."},{name:"Vodnář",sym:"♒",desc:"originalita a nezávislost."},{name:"Ryby",sym:"♓",desc:"empatie a intuice."}];
+  const PLANETS=[{key:"Sun",name:"Slunce",sym:"☉",l0:280.460,rate:0.9856474,desc:"Jádro osobnosti a vitalita."},{key:"Moon",name:"Měsíc",sym:"☽",l0:218.316,rate:13.176396,desc:"Emoce, návyky a intuice."},{key:"Mercury",name:"Merkur",sym:"☿",l0:252.251,rate:4.09233445,desc:"Myšlení a komunikace."},{key:"Venus",name:"Venuše",sym:"♀",l0:181.979,rate:1.60213034,desc:"Vztahy a hodnoty."},{key:"Mars",name:"Mars",sym:"♂",l0:355.433,rate:0.52403295,desc:"Energie a akce."},{key:"Jupiter",name:"Jupiter",sym:"♃",l0:34.351,rate:0.08309121,desc:"Růst a příležitosti."},{key:"Saturn",name:"Saturn",sym:"♄",l0:50.077,rate:0.03345965,desc:"Řád a zodpovědnost."},{key:"Uranus",name:"Uran",sym:"♅",l0:314.055,rate:0.01172834,desc:"Změny a průlomy."},{key:"Neptune",name:"Neptun",sym:"♆",l0:304.348,rate:0.00598103,desc:"Fantazie a soucit."},{key:"Pluto",name:"Pluto",sym:"♇",l0:238.928,rate:0.00396400,desc:"Proměna a vnitřní síla."}];
+  const ASPECT_DEFS=[{name:"Konjunkce",angle:0,orb:8,score:6,type:"mid",desc:"Spojení sil."},{name:"Sextil",angle:60,orb:6,score:10,type:"good",desc:"Příznivý úhel."},{name:"Kvadratura",angle:90,orb:7,score:-9,type:"warn",desc:"Napěťový aspekt."},{name:"Trigon",angle:120,orb:7,score:12,type:"good",desc:"Harmonický úhel."},{name:"Opozice",angle:180,orb:8,score:-8,type:"warn",desc:"Napětí naproti sobě."}];
+  const CZ_CITIES=[{name:"Brno",lat:49.1951,lon:16.6068},{name:"Praha",lat:50.0755,lon:14.4378},{name:"Ostrava",lat:49.8209,lon:18.2625},{name:"Plzeň",lat:49.7384,lon:13.3736},{name:"Olomouc",lat:49.5938,lon:17.2509},{name:"Měnín",lat:49.0837,lon:16.6941},{name:"Mikulov",lat:48.8056,lon:16.6378}];
+  const STORAGE_PROFILES="hvezdnyKompasProfilesV2",STORAGE_LAST="hvezdnyKompasLastV2";
+  let lastReportText="";
+  const norm=(deg)=>((deg%360)+360)%360,strip=(s)=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),diff=(a,b)=>{const d=Math.abs(norm(a-b));return d>180?360-d:d;};
+  function pos(dateStr,timeStr="12:00"){const[y,m,d]=dateStr.split("-").map(Number),[hh,mm]=(timeStr||"12:00").split(":").map(Number);const days=(Date.UTC(y,m-1,d,hh-1,mm)/86400000)-10957.5;return PLANETS.map(p=>{const deg=norm(p.l0+p.rate*days),si=Math.floor(deg/30);return{...p,deg,sign:ZODIAC[si],signDeg:(deg%30).toFixed(1)};});}
+  function ascOf(dateStr,timeStr,lonDeg){const sun=pos(dateStr,timeStr)[0].deg,[hh,mm]=(timeStr||"12:00").split(":").map(Number);const deg=norm(sun+(hh+mm/60+(lonDeg-15)/15-6)*15);return{deg,sign:ZODIAC[Math.floor(deg/30)],signDeg:(deg%30).toFixed(1)};}
+  function aspectsOf(ns,nm,tr){const targets=[{label:"natální Slunce",deg:ns.deg},{label:"natální Měsíc",deg:nm.deg}],out=[];tr.forEach(p=>targets.forEach(t=>{const d=diff(p.deg,t.deg);for(const a of ASPECT_DEFS)if(Math.abs(d-a.angle)<=a.orb){out.push({p,t:t.label,a,orb:Math.abs(d-a.angle).toFixed(1)});break;}}));return out.slice(0,10);}
+  function phaseOf(s,m){const p=norm(m-s);return p<45?"Novoluní":p<90?"Dorůstající srpek":p<135?"První čtvrť":p<180?"Dorůstající měsíc":p<225?"Úplněk":p<270?"Couvající měsíc":p<315?"Poslední čtvrť":"Ustupující srpek";}
+  function openModal(title,body){document.getElementById("hkModalTitle").textContent=title;document.getElementById("hkModalBody").textContent=body;document.getElementById("hkModal").classList.remove("hidden");}
+  function svgEl(tag,attrs){const el=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));return el;}
+  function drawWheel(id,outer,inner,isT){const svg=document.getElementById(id);svg.innerHTML="";const cx=170,cy=170;[152,122,88].forEach((r,i)=>svg.appendChild(svgEl("circle",{cx,cy,r,fill:"none",stroke:"rgba(154,167,199,0.35)","stroke-width":i===2?1:1.5})));ZODIAC.forEach((z,i)=>{const a=(i*30-90)*Math.PI/180;svg.appendChild(svgEl("line",{x1:cx+Math.cos(a)*122,y1:cy+Math.sin(a)*122,x2:cx+Math.cos(a)*152,y2:cy+Math.sin(a)*152,stroke:"rgba(154,167,199,0.25)"}));const ta=((i*30+15)-90)*Math.PI/180,t=svgEl("text",{x:cx+Math.cos(ta)*137,y:cy+Math.sin(ta)*137+5,"text-anchor":"middle",fill:"currentColor","font-size":14});t.textContent=z.sym;svg.appendChild(t);});outer.forEach(p=>{const a=(p.deg-90)*Math.PI/180,t=svgEl("text",{x:cx+Math.cos(a)*105,y:cy+Math.sin(a)*105+4,"text-anchor":"middle",fill:isT?"#7c9cff":"#f5b942","font-size":13,"font-weight":"bold",class:"svg-clickable"});t.textContent=p.sym;t.addEventListener("click",()=>openModal(`${p.sym} ${p.name} (${p.sign.name})`,`${p.desc}\n${p.sign.desc}`));svg.appendChild(t);});if(inner)inner.forEach(n=>{const a=(n.deg-90)*Math.PI/180,t=svgEl("text",{x:cx+Math.cos(a)*70,y:cy+Math.sin(a)*70+4,"text-anchor":"middle",fill:"#f5b942","font-size":12,"font-weight":"bold",class:"svg-clickable"});t.textContent=n.sym;t.addEventListener("click",()=>openModal(`Natální ${n.name}`,n.desc));svg.appendChild(t);});}
+  const setHkTab=(w)=>{document.getElementById("hkInputCard").classList.toggle("hidden",w!=="input");document.getElementById("hkOutputCard").classList.toggle("hidden",w==="input");};
+  const collect=()=>({userName:document.getElementById("hkUserName").value.trim(),focusTopic:document.getElementById("hkFocusTopic").value,birthDate:document.getElementById("hkBirthDate").value||"1990-05-15",birthTime:document.getElementById("hkBirthTime").value||"12:00",unknownTime:document.getElementById("hkUnknownTime").checked,cityName:document.getElementById("hkCitySearch").value.trim()||"Brno",birthLat:Number(document.getElementById("hkBirthLat").value)||49.1951,birthLon:Number(document.getElementById("hkBirthLon").value)||16.6068,targetDate:document.getElementById("hkTargetDate").value||new Date().toISOString().split("T")[0]});
+  const apply=(d)=>{if(!d)return;document.getElementById("hkUserName").value=d.userName||"";document.getElementById("hkFocusTopic").value=d.focusTopic||"vseobecny";document.getElementById("hkBirthDate").value=d.birthDate||"1990-05-15";document.getElementById("hkBirthTime").value=d.birthTime||"12:00";document.getElementById("hkUnknownTime").checked=!!d.unknownTime;document.getElementById("hkBirthTime").disabled=!!d.unknownTime;document.getElementById("hkCitySearch").value=d.cityName||"Brno";document.getElementById("hkBirthLat").value=d.birthLat??49.1951;document.getElementById("hkBirthLon").value=d.birthLon??16.6068;document.getElementById("hkTargetDate").value=d.targetDate||new Date().toISOString().split("T")[0];document.getElementById("hkSelectedCityLabel").textContent=`Vybráno: ${d.cityName||"Brno"}`;};
+  const getP=()=>safeGet(STORAGE_PROFILES,[]),refP=(s="")=>{const el=document.getElementById("hkProfileSelect"),ps=getP();el.innerHTML=`<option value="">— Nový profil —</option>`+ps.map(p=>`<option value="${esc(p.userName)}" ${p.userName===s?"selected":""}>${esc(p.userName)} (${p.birthDate})</option>`).join("");};
+  function renderHk(d){const tm=d.unknownTime?"12:00":(d.birthTime||"12:00"),natal=pos(d.birthDate,tm),ns=natal[0],nm=natal[1],asc=ascOf(d.birthDate,tm,d.birthLon),tr=pos(d.targetDate,"12:00"),asp=aspectsOf(ns,nm,tr);let sc=55;asp.forEach(x=>sc+=x.a.score);sc=Math.max(15,Math.min(98,sc));document.getElementById("hkResultHeading").textContent=d.userName?`Výklad: ${d.userName}`:"Výklad";document.getElementById("hkResultSub").textContent=`${d.birthDate} (${tm}), ${d.cityName} · ${d.targetDate}`;document.getElementById("hkNatalSun").textContent=`${ns.sign.sym} ${ns.sign.name} (${ns.signDeg}°)`;document.getElementById("hkNatalMoon").textContent=`${nm.sign.sym} ${nm.sign.name} (${nm.signDeg}°)`;document.getElementById("hkNatalAsc").textContent=`${asc.sign.sym} ${asc.sign.name} (${asc.signDeg}°)`;const f=document.getElementById("hkScoreFill");f.style.width=`${sc}%`;f.style.background=sc>=70?"var(--hk-good)":sc>=45?"var(--hk-mid)":"var(--hk-warn)";document.getElementById("hkScoreText").textContent=`${sc} %`;const ph=phaseOf(tr[0].deg,tr[1].deg);document.getElementById("hkDailySummary").textContent=`Harmonie dne pro ${ns.sign.name}: ${sc} %.`;document.getElementById("hkMoonPhaseText").textContent=`Fáze Měsíce: ${ph}`;const al=document.getElementById("hkAspectList");al.innerHTML=asp.length?"":`<div class="item"><span>Bez silného aspektu.</span></div>`;asp.forEach(x=>{const r=document.createElement("div");r.className="item";r.innerHTML=`<div class="item-left"><button type="button" class="info-btn">ℹ️</button><span><strong>${x.p.sym} ${x.p.name}</strong> — ${x.a.name} (${x.t})</span></div><span class="hk-badge b-${x.a.type}">orb ${x.orb}°</span>`;r.querySelector(".info-btn").addEventListener("click",()=>openModal(`${x.p.name} — ${x.a.name}`,`${x.a.desc}\n${x.p.desc}`));al.appendChild(r);});const pl=document.getElementById("hkPlanetList");pl.innerHTML="";tr.forEach(p=>{const r=document.createElement("div");r.className="item";r.innerHTML=`<div class="item-left"><button type="button" class="info-btn">ℹ️</button><span><strong>${p.sym} ${p.name}</strong></span></div><span>${p.sign.sym} ${p.sign.name} (${p.signDeg}°)</span>`;r.querySelector(".info-btn").addEventListener("click",()=>openModal(`${p.sym} ${p.name}`,`${p.desc}\n${p.sign.desc}`));pl.appendChild(r);});drawWheel("hkNatalWheel",natal,null,false);drawWheel("hkTransitWheel",tr,[ns,nm],true);lastReportText=`Hvězdný kompas — ${d.userName||"Profil"}\nSlunce: ${ns.sign.name}, Měsíc: ${nm.sign.name}, ASC: ${asc.sign.name}, Harmonie: ${sc}%`;setHkTab("output");}
+  document.getElementById("hkTargetDate").value=new Date().toISOString().split("T")[0];
+  try{const l=safeGet(STORAGE_LAST,null);if(l)apply(l);}catch{}
+  refP();
+  document.getElementById("hkTabInputBtn").addEventListener("click",()=>setHkTab("input"));
+  document.getElementById("hkTabOutputBtn").addEventListener("click",()=>renderHk(collect()));
+  document.getElementById("hkBackToForm").addEventListener("click",()=>setHkTab("input"));
+  document.getElementById("hkUnknownTime").addEventListener("change",(e)=>document.getElementById("hkBirthTime").disabled=e.target.checked);
+  document.getElementById("hkForm").addEventListener("submit",(e)=>{e.preventDefault();const d=collect();safeSet(STORAGE_LAST,d);renderHk(d);});
+  document.getElementById("hkSaveProfileBtn").addEventListener("click",()=>{const d=collect();if(!d.userName)return alert("Zadejte jméno.");const ps=getP().filter(p=>p.userName!==d.userName);ps.push(d);safeSet(STORAGE_PROFILES,ps);refP(d.userName);});
+  document.getElementById("hkLoadProfileBtn").addEventListener("click",()=>{const f=getP().find(p=>p.userName===document.getElementById("hkProfileSelect").value);if(f)apply(f);});
+  document.getElementById("hkDeleteProfileBtn").addEventListener("click",()=>{const n=document.getElementById("hkProfileSelect").value;if(!n)return;safeSet(STORAGE_PROFILES,getP().filter(p=>p.userName!==n));refP();});
+  document.getElementById("hkPrintBtn").addEventListener("click",()=>window.print());
+  document.getElementById("hkDownloadTxtBtn").addEventListener("click",()=>{const b=new Blob([lastReportText||"Nejprve vygenerujte výklad."],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="hvezdny-kompas.txt";a.click();URL.revokeObjectURL(a.href);});
+  document.getElementById("hkCloseModalBtn").addEventListener("click",()=>document.getElementById("hkModal").classList.add("hidden"));
+  document.getElementById("hkModal").addEventListener("click",(e)=>{if(e.target.id==="hkModal")e.currentTarget.classList.add("hidden");});
+  const ci=document.getElementById("hkCitySearch"),cr=document.getElementById("hkCityResults");
+  const showC=(list)=>{cr.innerHTML="";if(!list.length)return cr.classList.add("hidden");list.slice(0,8).forEach(c=>{const div=document.createElement("div");div.className="city-option";div.textContent=`${c.name} (${c.lat.toFixed(2)}°, ${c.lon.toFixed(2)}°)`;div.addEventListener("click",()=>{ci.value=c.name;document.getElementById("hkBirthLat").value=c.lat.toFixed(4);document.getElementById("hkBirthLon").value=c.lon.toFixed(4);document.getElementById("hkSelectedCityLabel").textContent=`Vybráno: ${c.name}`;cr.classList.add("hidden");});cr.appendChild(div);});cr.classList.remove("hidden");};
+  ci.addEventListener("input",()=>{const q=strip(ci.value);if(!q)return cr.classList.add("hidden");showC(CZ_CITIES.filter(c=>strip(c.name).includes(q)));});
+  document.getElementById("hkOnlineCityBtn").addEventListener("click",async()=>{const q=ci.value.trim();if(!q)return;try{const r=await fetch(`https://nominatim.openstreetmap.org/search?format=json&countrycodes=cz&limit=6&q=${encodeURIComponent(q)}`);const items=await r.json();showC(items.map(it=>({name:it.display_name.split(",")[0],lat:Number(it.lat),lon:Number(it.lon)})));}catch{}});
+  const mc=document.getElementById("hkMapsContainer"),nc=document.getElementById("hkNatalCard"),tc=document.getElementById("hkTransitCard");
+  const setM=(m)=>{["hkViewBothBtn","hkViewNatalBtn","hkViewTransitBtn"].forEach(id=>document.getElementById(id).classList.remove("active"));if(m==="both"){document.getElementById("hkViewBothBtn").classList.add("active");mc.classList.add("both");nc.classList.remove("hidden");tc.classList.remove("hidden");}else if(m==="natal"){document.getElementById("hkViewNatalBtn").classList.add("active");mc.classList.remove("both");nc.classList.remove("hidden");tc.classList.add("hidden");}else{document.getElementById("hkViewTransitBtn").classList.add("active");mc.classList.remove("both");nc.classList.add("hidden");tc.classList.remove("hidden");}};
+  document.getElementById("hkViewBothBtn").addEventListener("click",()=>setM("both"));
+  document.getElementById("hkViewNatalBtn").addEventListener("click",()=>setM("natal"));
+  document.getElementById("hkViewTransitBtn").addEventListener("click",()=>setM("transit"));
+})();
 
-// === Photo Editor ===
-const pCanvas = document.getElementById('photoCanvas'), pCtx = pCanvas.getContext('2d');
-let pImg = null, pRot = 0, pFlip = 1, pDraw = false, pDrawing = false, pOverlays = [], lastPt = null;
-function loadDemoPhoto() {
-  const c = document.createElement('canvas'); c.width = 520; c.height = 320; const ctx = c.getContext('2d');
-  const g = ctx.createLinearGradient(0,0,520,320); g.addColorStop(0,'#1d4ed8'); g.addColorStop(1,'#0ea5e9'); ctx.fillStyle = g; ctx.fillRect(0,0,520,320);
-  ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(410,80,40,0,Math.PI*2); ctx.fill();
-  const img = new Image(); img.onload = () => { pImg = img; pOverlays = []; renderPhoto(); }; img.src = c.toDataURL();
-}
-function handlePhotoUpload(e) { const file = e.target.files?.[0]; if (!file) return; const img = new Image(); img.onload = () => { pImg = img; pOverlays = []; renderPhoto(); }; img.src = URL.createObjectURL(file); }
-function renderPhoto() {
-  pCtx.save(); pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);
-  pCtx.filter = `brightness(${document.getElementById('fBright').value}%) contrast(${document.getElementById('fContrast').value}%) saturate(${document.getElementById('fSat').value}%) sepia(${document.getElementById('fSepia').value}%)`;
-  if (pImg) { pCtx.translate(pCanvas.width/2,pCanvas.height/2); pCtx.rotate(pRot*Math.PI/180); pCtx.scale(pFlip,1); const scale = Math.min(pCanvas.width/pImg.width,pCanvas.height/pImg.height); pCtx.drawImage(pImg,-pImg.width*scale/2,-pImg.height*scale/2,pImg.width*scale,pImg.height*scale); }
-  pCtx.restore();
-  for (const ov of pOverlays) { if (ov.type==='sticker'){pCtx.font='42px sans-serif';pCtx.fillText(ov.text,ov.x,ov.y);} else if(ov.type==='line'){pCtx.strokeStyle=ov.color;pCtx.lineWidth=4;pCtx.lineCap='round';pCtx.beginPath();pCtx.moveTo(ov.x1,ov.y1);pCtx.lineTo(ov.x2,ov.y2);pCtx.stroke();} }
-}
-function rotatePhoto() { pRot = (pRot + 90) % 360; renderPhoto(); }
-function flipPhoto() { pFlip *= -1; renderPhoto(); }
-function togglePhotoDraw() { pDraw = !pDraw; document.getElementById('drawToggleBtn').textContent = `✏️ Kreslit: ${pDraw ? 'Zap' : 'Vyp'}`; }
-function addPhotoSticker(emoji) { pOverlays.push({type:'sticker',text:emoji,x:40+Math.random()*380,y:60+Math.random()*200}); renderPhoto(); }
-function resetPhoto() { pRot=0; pFlip=1; pOverlays=[]; ['fBright','fContrast','fSat'].forEach(id=>document.getElementById(id).value=100); document.getElementById('fSepia').value=0; renderPhoto(); }
-function downloadPhoto() { const a=document.createElement('a'); a.download='upravena-fotka.png'; a.href=pCanvas.toDataURL('image/png'); a.click(); }
-function getCanvasPt(e) { const r=pCanvas.getBoundingClientRect(); return {x:(e.clientX-r.left)*(pCanvas.width/r.width),y:(e.clientY-r.top)*(pCanvas.height/r.height)}; }
-pCanvas.addEventListener('pointerdown', e => { if (!pDraw) return; pDrawing=true; lastPt=getCanvasPt(e); });
-pCanvas.addEventListener('pointermove', e => { if (!pDraw||!pDrawing||!lastPt) return; const pt=getCanvasPt(e); pOverlays.push({type:'line',color:document.getElementById('drawColor').value,x1:lastPt.x,y1:lastPt.y,x2:pt.x,y2:pt.y}); lastPt=pt; renderPhoto(); });
-window.addEventListener('pointerup', () => { pDrawing=false; lastPt=null; });
-loadDemoPhoto();
+// Start
+tickClock(); updateNamedayUI(new Date()); renderAlarms(); renderBirthdays(); nextWisdom(); refreshWeather(false);
+setInterval(tickClock, 1000);
+switchHoroscopeMode(safeGet('moje_appka_horo_mode', 'vedic'));
+setAppLayout(safeGet('moje_appka_layout', 'bento'));
+if (safeGet('moje_appka_theme', 'dark') === 'light') { document.body.classList.add('light'); document.getElementById('themeBtn').textContent = '🌙'; }
+if (weatherCity) document.getElementById('weatherCityInput').value = weatherCity;
 </script>
 </body>
 </html>
-
